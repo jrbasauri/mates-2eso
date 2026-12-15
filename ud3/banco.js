@@ -110,7 +110,9 @@ const pw=(b,e)=>Math.pow(b,e);
 const norm=s=>String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const h14=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)&16383};
 const EXS=new Set(EXH);
-const vetado=(tp,txt)=>EXS.has(h14(tp+'|'+norm(txt)));
+/* Valores de los exámenes reales del 16/12 y del 18/12: solo los vetan los niveles 1 y 3 (VX), para que los códigos antiguos den el mismo simulacro */
+const EXS2=new Set([648,868,1912,2479,3458,4022,4072,5409,5803,6152,6412,8271,8549,10688,11569,13092,13290,13722,14617,14912,14925,15242,15483,15687]);let VX=false;
+const vetado=(tp,txt)=>{const h=h14(tp+'|'+norm(txt));return EXS.has(h)||(VX&&EXS2.has(h))};
 const seed=()=>(Date.now()+Math.floor(Math.random()*1e6))>>>0;
 const mkg=s=>U.mk(s,{wide:true});
 function dibuja(tp,sub,g){let it;for(let i=0;i<120;i++){it=U.G[tp](g,sub);if(!vetado(it.tp,it.txt))return it}return it}
@@ -310,8 +312,6 @@ function simAps(S){const A=[];S.secs.forEach(sec=>sec.items.forEach(it=>A.push({
 /* ============ NIVELES DEL SIMULACRO ============
    1 = Con ayudas · 2 = Tipo examen (el simulacro de siempre, simGen2 sin tocar) · 3 = Reto.
    El nivel viaja en el código: 10 cifras = primera cifra es el nivel (1 o 3); 9 cifras o menos = Tipo examen. */
-/* Valores de los exámenes reales del 16/12 y del 18/12 que los niveles 1 y 3 no deben repetir (hash como EXH) */
-[648,868,1912,2479,3458,4022,4072,5409,5803,6152,6412,8271,8549,10688,11569,13092,13290,13722,14617,14912,14925,15242,15483,15687].forEach(h=>EXS.add(h));
 const NVC=sd=>{const v=sd>=1e9?Math.floor(sd/1e9):2;return v===1||v===3?v:2};
 function dibF(tp,sub,g,pred){for(let i=0;i<400;i++){const it=U.G[tp](g,sub);if(!vetado(it.tp,it.txt)&&(!pred||pred(it)))return it}return dibuja(tp,sub,g)}
 function dibR(f,g,sub){let it;for(let i=0;i<200;i++){it=f(g,sub);if(!vetado(it.tp,it.txt))return it}return it}
@@ -443,7 +443,7 @@ function simGenN(sd,nv){const g=U.mk((Math.imul(sd>>>0,2654435761)^0x9E3779B9)>>
         add(i,'x',it.txt,ex,'rel',PIS.rel)}}
     secs.push({id:s.id,n:s.id,t:s.t,pts:s.pts,nota:s.nota,items:its})});
   return{secs:secs,seed:sd}}
-function simGen(sd){const nv=NVC(sd);const S=nv===2?simGen2(sd):simGenN(sd,nv);S.niv=nv;return S}
+function simGen(sd){const nv=NVC(sd);let S;if(nv===2)S=simGen2(sd);else{VX=true;try{S=simGenN(sd,nv)}finally{VX=false}}S.niv=nv;return S}
 
 H.simulacro({simGen:simGen,simAps:simAps,simEstructura:ESTR,simTot:ESTR.reduce((s,x)=>s+x.pts,0),
   simTitulo:'Simulacro · UD3 Potencias y raíz cuadrada',
