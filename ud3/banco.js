@@ -288,7 +288,7 @@ const ESTR=[
 const PRP={negPar:'pot-signo',sinParen:'pot-signo',expNeg:'pot-neg',negExpNeg:'pot-neg',fracPot:'pot-frac',fracExpNeg:'pot-frac'};
 const PRR={exacta:'raiz-exacta',fraccion:'raiz-frac',entera:'raiz-resto',aprox:'raiz-aprox'};
 const kOf=ex=>ex.kind==='frac'?'frac':ex.kind==='num'?'num':'x';
-function simGen(sd){const g=U.mk((Math.imul(sd>>>0,2654435761)^0x9E3779B9)>>>0,{wide:true});const secs=[];
+function simGen2(sd){const g=U.mk((Math.imul(sd>>>0,2654435761)^0x9E3779B9)>>>0,{wide:true});const secs=[];
   ESTR.forEach(s=>{const n=s.nIt,its=[];const id=i=>s.id+'abcdefgh'[i];
     if(s.k==='vf'){vfSel(g,n).forEach((x,i)=>its.push({id:id(i),k:'vf',enun:x.t,it:{v:x.v,e:x.e},pr:'vf-81'}))}
     else if(s.k==='pot'){const fam=[['negPar','sinParen'],['expNeg','negExpNeg'],['fracPot','fracExpNeg']];for(let i=0;i<n;i++){const sub=g.pick(fam[i%3]);const ex=bPot(dibuja('potdef',sub,g));its.push({id:id(i),k:kOf(ex),enun:ex.txt,ex:ex,pr:PRP[sub]})}}
@@ -307,9 +307,148 @@ function simGen(sd){const g=U.mk((Math.imul(sd>>>0,2654435761)^0x9E3779B9)>>>0,{
   return{secs:secs,seed:sd}}
 function simAps(S){const A=[];S.secs.forEach(sec=>sec.items.forEach(it=>A.push({id:it.id,ej:sec.id,max:sec.pts/sec.items.length,pr:it.pr,k:it.k,it:it.it,ex:it.ex})));return A}
 
+/* ============ NIVELES DEL SIMULACRO ============
+   1 = Con ayudas · 2 = Tipo examen (el simulacro de siempre, simGen2 sin tocar) · 3 = Reto.
+   El nivel viaja en el código: 10 cifras = primera cifra es el nivel (1 o 3); 9 cifras o menos = Tipo examen. */
+const NVC=sd=>{const v=sd>=1e9?Math.floor(sd/1e9):2;return v===1||v===3?v:2};
+function dibF(tp,sub,g,pred){for(let i=0;i<400;i++){const it=U.G[tp](g,sub);if(!vetado(it.tp,it.txt)&&(!pred||pred(it)))return it}return dibuja(tp,sub,g)}
+function dibR(f,g,sub){let it;for(let i=0;i<200;i++){it=f(g,sub);if(!vetado(it.tp,it.txt))return it}return it}
+const frt2=(n,d)=>d===1?sg(n):sg(n)+'/'+d;
+const prat2=(n,d,e)=>e>=0?red(pw(n,e),pw(d,e)):red(pw(d,-e),pw(n,-e));
+const PIS={
+ negPar:'Con paréntesis, el signo menos también se multiplica. Cuenta cuántos factores negativos hay: ¿par o impar?',
+ sinParen:'Sin paréntesis, el exponente solo afecta al número. Calcula la potencia y después pon el signo.',
+ expNeg:'Exponente negativo: se invierte la base (1 dividido entre la potencia con exponente positivo).',
+ negExpNeg:'Primero invierte por el exponente negativo; después mira si el signo sale + o −.',
+ fracPot:'Eleva el numerador y el denominador al exponente.',
+ fracExpNeg:'Da la vuelta a la fracción y pasa el exponente a positivo.',
+ grande:'Pon la coma detrás de la primera cifra y cuenta cuántos lugares la has movido.',
+ pequeno:'Mueve la coma a la derecha hasta dejar una sola cifra distinta de 0 delante; el exponente es negativo.',
+ deNC:'El exponente dice cuántos lugares se mueve la coma a la derecha; rellena con ceros.',
+ prod:'Misma base: se suman los exponentes.',coc:'Misma base: se restan los exponentes (primero menos segundo).',
+ potpot:'Potencia de una potencia: se multiplican los exponentes.',mixta:'Primero el paréntesis (es un producto) y después el cociente.',
+ exacta:'Busca un número que, elevado al cuadrado, dé el de la raíz. Recuerda que hay dos soluciones.',
+ fraccion:'La raíz de una fracción es la raíz del numerador entre la raíz del denominador.',
+ entera:'Busca el mayor número cuyo cuadrado no se pasa; el resto es lo que sobra.',
+ aprox:'Con la calculadora, y corta las cifras que sobran sin redondear.',
+ comb:'Primero potencias y raíces, luego multiplicaciones, y al final sumas y restas.',
+ probCrec:'Cuenta cuántos periodos caben en el tiempo y multiplica por el factor ese número de veces (potencia).',
+ probCuad:'Primero el lado con la raíz, luego el perímetro (4 lados) y al final el precio.',
+ lang:'Escribe «número · 10 elevado a algo» con la equivalencia que te dan en el enunciado.',
+ rel:'Piensa qué te dan y qué te piden: ¿el lado, el área o repetir una multiplicación?'};
+const VF1P={'7⁰ = 1.':'Un número distinto de 0 elevado a 0.','3⁻² = 1/9.':'Un exponente negativo invierte la base.','5² = 10.':'Escribe 5² como producto: ¿cuántas veces se escribe el 5?','(−3)² = −9.':'Con paréntesis la base es −3: multiplica −3 por −3.','(−1)⁹ = −1.':'Cuenta los factores negativos: ¿par o impar?','Las raíces cuadradas de 49 son 7 y −7.':'Busca números que, elevados al cuadrado, den 49.','2³ · 2² = 2⁶.':'Misma base: ¿se suman o se multiplican los exponentes?','10⁻² = 0,01.':'Exponente negativo: 1 dividido entre 10².','4⁻¹ = −4.':'¿Qué hace un exponente negativo: cambia el signo o invierte?'};
+const VF1=VFP.filter(x=>VF1P[x.t]).map(x=>Object.assign({pista:VF1P[x.t]},x));
+const VFR=[
+ {t:'(−2)⁻³ es un número negativo.',v:true,e:'Es verdadera: (−2)⁻³ = 1/(−2)³ = 1/(−8) = −1/8.'},
+ {t:'−3⁻² = 1/9.',v:false,e:'Sin paréntesis el signo menos no se eleva: −3⁻² = −(1/3²) = −1/9.'},
+ {t:'(2/3)⁻² = 9/4.',v:true,e:'Es verdadera: se da la vuelta a la fracción, (3/2)² = 9/4.'},
+ {t:'5³ : 5³ = 0.',v:false,e:'5³ : 5³ = 5⁰ = 1: al dividir se restan los exponentes y 3 − 3 = 0, no el resultado.'},
+ {t:'(3²)⁴ = 3⁶.',v:false,e:'En una potencia de potencia se multiplican los exponentes: 2 · 4 = 8, así que (3²)⁴ = 3⁸.'},
+ {t:'2,5 · 10⁻⁴ = 25 000.',v:false,e:'Un exponente negativo da un número pequeño: 2,5 · 10⁻⁴ = 0,00025.'},
+ {t:'12,5 · 10³ está en notación científica.',v:false,e:'El número de delante debe ser ≥ 1 y < 10: 12,5 · 10³ = 1,25 · 10⁴.'},
+ {t:'La raíz entera de 50 es 7 y el resto es 1.',v:true,e:'Es verdadera: 7² = 49 y 50 − 49 = 1.'},
+ {t:'La raíz entera de 80 es 9 y el resto es −1.',v:false,e:'El resto no puede ser negativo: 9² = 81 se pasa de 80. La raíz entera es 8 (8² = 64) y el resto, 16.'},
+ {t:'√(25/16) = 5/4 (solución positiva).',v:true,e:'Es verdadera: √25 = 5 y √16 = 4.'},
+ {t:'(−5)⁰ = −1.',v:false,e:'Todo número distinto de 0 elevado a 0 vale 1, también si es negativo.'},
+ {t:'(−10)⁻² = 0,01.',v:true,e:'Es verdadera: (−10)⁻² = 1/(−10)² = 1/100 = 0,01.'}].filter(x=>!vetado('vf',x.t));
+function vfSelP(g,n,P){const T=shuf(g,P.filter(x=>x.v)),Fl=shuf(g,P.filter(x=>!x.v));const nt=Math.max(1,Math.min(n-1,Math.round(n/2)));
+  return shuf(g,T.slice(0,nt).concat(Fl.slice(0,n-nt)))}
+
+/* ---- Reto: generadores con números más duros (mismas formas de objeto que los originales) ---- */
+function potR(g,sub){let n,d,txt,b,e,qq=null;
+  if(sub==='negPar'){b=g.pick([2,3,4,5,6,7,8,9]);e=g.pick([2,3,4,5]);if(pw(b,e)>20000)e=3;n=pw(-b,e);d=1;txt=POW(-b,e)}
+  else if(sub==='sinParen'){b=g.pick([2,3,4,5,6,7,8,9]);e=g.pick([2,3,4,5]);if(pw(b,e)>20000)e=3;n=-pw(b,e);d=1;txt=M+b+'<sup>'+e+'</sup>'}
+  else if(sub==='expNeg'){b=g.pick([2,3,4,5,6,7,8,9,10]);e=g.pick([2,3,4]);if(b>5&&e>3)e=3;[n,d]=prat2(b,1,-e);txt=POW(b,-e)}
+  else if(sub==='fracPot'){const q=qq=g.pick([[2,3],[3,4],[2,5],[3,5],[4,3],[5,2],[5,3],[2,7],[4,5],[3,7],[5,4],[7,2],[1,6],[5,6]]);e=g.pick([2,3]);[n,d]=prat2(q[0],q[1],e);txt='('+F(q[0],q[1])+')<sup>'+e+'</sup>'}
+  else if(sub==='fracExpNeg'){const q=qq=g.pick([[2,3],[3,4],[2,5],[3,5],[4,3],[5,2],[5,3],[1,6],[4,5],[2,7],[5,4]]);e=g.pick([2,3]);[n,d]=prat2(q[0],q[1],-e);txt='('+F(q[0],q[1])+')<sup>'+M+e+'</sup>'}
+  else{b=g.pick([2,3,4,5,6,7,8,9]);e=g.pick([2,3,4]);const x=-b;[n,d]=prat2(x,1,-e);txt=POW(-b,-e)}
+  return{b,e,q:qq,tp:'potdef',sub,crit:'1.2',ep:'1',txt:'Calcula '+txt+'.',html:txt,kind:d===1?'num':'frac',sol:d===1?n:[n,d],solTxt:frt2(n,d),errs:[],pasos:''}}
+function ncR(g,sub){const m=g.pick(['2,75','4,08','3,64','7,205','1,93','6,48','8,15','5,05']),dec=m.length-2,k=g.ent(Math.max(dec+1,4),11);
+  const D=m.replace(',','');
+  if(sub==='grande'){const entero=D+'0'.repeat(k-dec);return{tp:'nc',sub,crit:'1.2',ep:'2',txt:'Escribe en notación científica '+mil(+entero)+'.',kind:'txt',check:{val:entero,m,k}}}
+  if(sub==='pequeno'){const k2=g.ent(4,7),dd='0,'+'0'.repeat(k2-1)+D;return{tp:'nc',sub,crit:'1.2',ep:'3.5',txt:'Escribe en notación científica '+dd+'.',kind:'txt',check:{dec:dd,m,k:-k2}}}
+  const entero=D+'0'.repeat(k-dec);return{tp:'nc',sub,crit:'1.2',ep:'2',txt:'Escribe con todas sus cifras '+m+' · 10<sup>'+k+'</sup>.',kind:'num',sol:+entero,solTxt:mil(+entero),check:{val:entero,m,k}}}
+function propR(g,sub){const b=g.pick([2,3,4,5,6,7,8,9]);let a,c,txt,e,dd=null;
+  if(sub==='prod'){a=g.ent(3,9);c=g.ent(3,9);txt=b+'<sup>'+a+'</sup> · '+b+'<sup>'+c+'</sup>';e=a+c}
+  else if(sub==='coc'){do{a=g.ent(3,12);c=g.ent(3,12)}while(a===c);txt=b+'<sup>'+a+'</sup> : '+b+'<sup>'+c+'</sup>';e=a-c}
+  else if(sub==='potpot'){a=g.ent(2,5);c=g.ent(3,6);txt='('+b+'<sup>'+a+'</sup>)<sup>'+c+'</sup>';e=a*c}
+  else{do{a=g.ent(2,6);c=g.ent(4,11);dd=g.ent(2,6)}while(a-dd-c===0);txt='('+b+'<sup>'+a+'</sup> · '+b+'<sup>'+M+dd+'</sup>) : '+b+'<sup>'+c+'</sup>';e=a-dd-c}
+  return{a,c,dd,tp:'prop',sub,crit:'1.2',ep:'3.1',txt:'Escribe como una sola potencia: '+txt+'.',kind:'txt',sol:b+'^'+e,solTxt:b+'<sup>'+sg(e)+'</sup>',base:b,exp:e}}
+function raizR(g,sub){
+  if(sub==='exacta'){const b=g.ent(26,40);return{tp:'raiz',sub,crit:'1.2',ep:'5.1',txt:'Calcula √'+(b*b)+' (con las dos soluciones).',kind:'txt',sol:'±'+b,solTxt:'±'+b,check:{rad:b*b,r:b}}}
+  if(sub==='fraccion'){let n,d;do{n=g.ent(3,13);d=g.ent(4,15)}while(gcd(n,d)!==1||n===d);return{tp:'raiz',sub,crit:'1.2',ep:'6',txt:'Calcula √('+F(n*n,d*d)+') (solución positiva).',kind:'frac',sol:[n,d],solTxt:frt2(n,d)}}
+  if(sub==='entera'){const b=g.ent(16,30),rest=g.ent(1,2*b),rad=b*b+rest;return{tp:'raiz',sub,crit:'1.2',ep:'5.2',txt:'Calcula la raíz entera de '+rad+' y su resto.',kind:'txt',sol:b+' y resto '+rest,solTxt:'raíz '+b+', resto '+rest,check:{rad,r:b,rest}}}
+  const b=g.ent(26,60),rest=g.ent(2*b-3,2*b),rad=b*b+rest;const dec=Math.floor(Math.sqrt(rad)*10)/10;
+  return{tp:'raiz',sub,crit:'1.2',ep:'5.3',txt:'Con la calculadora, calcula √'+rad+' con una cifra decimal, por defecto.',kind:'num',sol:dec,solTxt:cm(dec),check:{rad,dec}}}
+function combR(g,sub){
+  if(sub==='ent'){const c=g.pick([3,4,5]),b=g.pick([3,4,5]),a=g.ent(10,40),d=g.ent(1,9),v=a-b*c*c+d;return{par:{a,b,c,d},tp:'comb',sub,crit:'1.2',ep:'7.1',txt:'Calcula '+a+' − '+b+' · '+c+'<sup>2</sup> + '+d+'.',kind:'num',sol:v,solTxt:sg(v)}}
+  let a,b,m,n,d;do{a=g.ent(2,5);b=g.ent(3,9);m=g.ent(2,8);const num=a*m-b,den=b*m;[n,d]=red(num,den)}while(a>=b||gcd(a,b)!==1||a*m===b||m===b||d===1);
+  return{par:{a,b,m},tp:'comb',sub,crit:'1.2',ep:'7.1',txt:'Calcula ('+F(a,b)+')<sup>2</sup> · √('+F(b*b,a*a)+') − '+F(1,m)+' (raíz positiva).',kind:'frac',sol:[n,d],solTxt:frt2(n,d)}}
+/* Problemas del Reto: dos de crecimiento y cuadrado con datos más duros, y uno nuevo (perímetro → área → precio) */
+function probCrecR(g){const f=g.pick([2,3,4]),per=g.pick([10,15,20,30]),h=g.pick([1,2,3]),n=h*60/per;
+  if(!Number.isInteger(n)||n>8||(f===3&&n>5)||(f===4&&n>4)||n<3)return probCrecR(g);
+  const s=g.pick([15,25,40,60,150,250,300,600]),v=s*pw(f,n),nom=f===2?'se duplica':f===3?'se triplica':'se cuadruplica';
+  const dist=g.pick(['La placa donde crece tiene 9 cm de diámetro. ','El cultivo se guarda a 37 grados. ','Lo observa un equipo de 3 personas. ']);
+  return{tp:'probCrec',crit:'1.1+1.3',ep:'7.2',txt:dist+'Un cultivo de bacterias '+nom+' cada '+per+' minutos. Ahora hay '+s+'. ¿Cuántas habrá dentro de '+h+' '+(h===1?'hora':'horas')+'?',kind:'num',sol:v,solTxt:mil(v),
+    plan:s+' · '+f+'<sup>'+n+'</sup>',datos:{periodos:n,factor:f,inicial:s,h,per}}}
+function probCuadR(g){const k=g.ent(26,45),A=k*k,p=g.pick([8,12,15,25,35]),L=4*k;
+  const dist=g.pick(['El terreno vecino mide 2 hectáreas. ','El vallado lo hacen 3 operarios. ','La valla se compra en rollos. ']);
+  return{tp:'probCuad',crit:'1.1+1.3',ep:'7.2',txt:dist+'Una parcela cuadrada tiene '+mil(A)+' m². Se quiere vallar todo su borde y la valla cuesta '+p+' € el metro. ¿Cuánto cuesta la valla?',kind:'num',sol:L*p,solTxt:mil(L*p)+' €',plan:'4 · √'+A+' · '+p,datos:{lado:k,perimetro:L,A,p}}}
+function probCuad2R(g){const k=g.ent(12,30),L=4*k,p=g.pick([3,4,5,6,8]),A=k*k,v=A*p;
+  return{tp:'probCuad2',crit:'1.1+1.3',ep:'7.2',txt:'Un campo cuadrado tiene un perímetro de '+mil(L)+' m. Se cubre de césped y cada metro cuadrado cuesta '+p+' €. ¿Cuánto cuesta el césped?',kind:'num',sol:v,solTxt:mil(v)+' €',plan:'('+L+' : 4)<sup>2</sup> · '+p,datos:{lado:k,perimetro:L,A,p}}}
+function bProbN(it){const d=it.datos,v=it.sol;
+  if(it.tp==='probCuad2'){const{lado:k,perimetro:L,A,p}=d;
+    return ex2(it,{unit:'€',solTxt:mil(v)+' €',errs:[{v:L*p,m:'El perímetro no es el área: primero hay que hallar el lado (el perímetro entre 4) y luego elevarlo al cuadrado.'},{v:k*p,m:'Falta elevar el lado al cuadrado para tener los metros cuadrados.'},{v:L*L*p,m:'El lado es el perímetro entre 4, no el perímetro entero.'}].filter(x=>x.v!==v),
+      modelo:'<p><b>Compara con lo que has escrito en el cuaderno</b></p><p>Planteamiento: '+it.plan+'</p><p>Frase: «El césped cuesta '+mil(v)+' €.»</p>',
+      pasos:PS([['Lado del cuadrado: el perímetro entre 4.',L+' : 4 = '+k+' m'],['Área: lado al cuadrado.',k+'<sup>2</sup> = '+A+' m²'],['Coste: metros cuadrados por precio.',A+' · '+p+' = <b>'+mil(v)+' €</b>'],['Escribe la respuesta con unidad.','El césped cuesta <b>'+mil(v)+' €</b>.']])})}
+  return bProb(it)}
+function langR(g){const E=[
+  ()=>{const m=g.pick([1.5,2.4,3.6,4.8,7.2,6.5]);return{txt:'La deuda de un país es de '+cm(m)+' billones de euros. Escríbela en notación científica (1 billón = un millón de millones).',m,e:12,unit:'€',noeq:'Un billón es un millón de millones: 10<sup>6</sup> · 10<sup>6</sup> = 10<sup>12</sup>.',eq:'1 billón = 10<sup>12</sup>'}},
+  ()=>{const m=g.pick([2,4,6,8,3,5]);return{txt:'Un disco duro tiene una capacidad de '+m+' TB. Sabiendo que 1 TB = 10<sup>12</sup> bytes, escribe en notación científica cuántos bytes son.',m,e:12,unit:'bytes',noeq:'1 TB son 10<sup>12</sup> bytes: se multiplica el número de TB por 10<sup>12</sup>.',eq:'1 TB = 10<sup>12</sup> bytes'}},
+  ()=>{const m=g.pick([2.5,3,4.2,6,7.5,9]);return{txt:'Un virus mide '+cm(m)+' micras. Sabiendo que 1 micra = 10<sup>'+M+'6</sup> m, escribe su longitud en metros en notación científica.',m,e:-6,unit:'m',noeq:'Una micra es una millonésima de metro: 10<sup>'+M+'6</sup> m. El exponente es negativo porque el resultado es muy pequeño.',eq:'1 micra = 10<sup>'+M+'6</sup> m'}}];
+  const x=g.pick(E)();return{kind:'nc',sol:{m:x.m,e:x.e},solTxt:cm(x.m)+' · 10<sup>'+sg(x.e)+'</sup>',unit:x.unit,txt:x.txt,errs:[],q:function(){return'<p>'+this.txt+'</p>'},noeq:x.noeq,
+    pasos:PS([[x.eq+'.',x.eq],['Se multiplica por la cantidad.',cm(x.m)+' · 10<sup>'+sg(x.e)+'</sup> = <b>'+cm(x.m)+' · 10<sup>'+sg(x.e)+'</sup> '+x.unit+'</b>']])}}
+function relR(g){const l=g.ent(11,30),k=g.ent(11,30),s=g.pick([3,5,7,9]),n=g.ent(3,6),f=g.pick([2,3]);
+  const TA=['Una baldosa cuadrada mide '+l+' cm de lado. ¿Cuántos cm² tiene?','Una pantalla cuadrada tiene '+l+' cm de lado. ¿Cuál es su área en cm²?','Se cubre un patio cuadrado de '+l+' m de lado con césped. ¿Cuántos m² hay que cubrir?'],
+    TB=['Un mantel cuadrado tiene un área de '+(k*k)+' cm². ¿Cuánto mide su lado?','Una parcela cuadrada ocupa '+(k*k)+' m². ¿Cuántos metros mide cada lado?','Un cartel cuadrado tiene '+(k*k)+' cm² de superficie. ¿Cuánto mide de lado?'],
+    TC=['Una noticia la conocen '+s+' personas y cada hora el número de personas que la conocen se multiplica por '+f+'. ¿Cuántas la conocen a las '+n+' horas?','Hay '+s+' enfermos y cada día el número se multiplica por '+f+'. ¿Cuántos habrá a los '+n+' días?','Una app tiene '+s+' usuarios y cada mes el número se multiplica por '+f+'. ¿Cuántos tendrá a los '+n+' meses?'];
+  return{tp:'rel',crit:'5.2',ep:'5-7',ops:['A) '+l+'<sup>2</sup>','B) √'+(k*k),'C) '+s+' · '+f+'<sup>'+n+'</sup>','D) '+f+' · '+n],
+    items:[{txt:g.pick(TA),sol:'A'},{txt:g.pick(TB),sol:'B'},{txt:g.pick(TC),sol:'C'}]}}
+
+/* ---- Generación de los niveles 1 y 3 (el 2 es simGen2, el de siempre) ---- */
+const P1={negPar:it=>it.b<=4&&it.e<=3,sinParen:it=>it.b<=4&&it.e<=3,expNeg:it=>it.b<=5&&it.e<=3,fracPot:it=>it.q[0]<=3&&it.q[1]<=4&&it.e===2,fracExpNeg:it=>it.q[0]<=3&&it.q[1]<=3&&it.e===2,negExpNeg:it=>it.b<=4};
+const N1={grande:it=>it.check.k<=5,pequeno:it=>-it.check.k<=5,deNC:it=>it.check.k<=5};
+const R1={exacta:it=>it.check.r<=15,fraccion:it=>it.sol[1]<=5,entera:it=>it.check.r<=10,aprox:it=>it.check.rad<=160};
+function simGenN(sd,nv){const g=U.mk((Math.imul(sd>>>0,2654435761)^0x9E3779B9)>>>0,{wide:true});const secs=[];const A1=nv===1;
+  ESTR.forEach(s=>{const n=s.nIt,its=[];const id=i=>s.id+'abcdefgh'[i];
+    const add=(i,k,enun,ex,pr,pista)=>{const o={id:id(i),k:k,enun:enun,ex:ex,pr:pr};if(A1)o.pista=pista;its.push(o)};
+    if(s.k==='vf'){vfSelP(g,n,A1?VF1:VFR).forEach((x,i)=>{const o={id:id(i),k:'vf',enun:x.t,it:{v:x.v,e:x.e},pr:'vf-81'};if(A1)o.pista=x.pista;its.push(o)})}
+    else if(s.k==='pot'){const fam=[['negPar','sinParen'],['expNeg','negExpNeg'],['fracPot','fracExpNeg']];for(let i=0;i<n;i++){const sub=g.pick(fam[i%3]);const ex=bPot(A1?dibF('potdef',sub,g,P1[sub]):dibR(potR,g,sub));add(i,kOf(ex),ex.txt,ex,PRP[sub],PIS[sub])}}
+    else if(s.k==='nc'){const L=shuf(g,['grande','pequeno','deNC']);for(let i=0;i<n;i++){const sb=L[i%3];const ex=bNc(A1?dibF('nc',sb,g,N1[sb]):dibR(ncR,g,sb));add(i,kOf(ex),ex.txt,ex,'nc',PIS[sb])}}
+    else if(s.k==='prop'){const L=shuf(g,A1?['prod','coc','potpot']:['prod','coc','potpot','mixta']);for(let i=0;i<n;i++){const sb=L[i%L.length];const ex=bProp(A1?dibF('prop',sb,g,it=>it.base<=5&&Math.abs(it.exp)<=8):dibR(propR,g,sb));add(i,'x',ex.txt,ex,'prop',PIS[sb])}}
+    else if(s.k==='raiz'){const L=shuf(g,['exacta','fraccion','entera','aprox']);for(let i=0;i<n;i++){const sb=L[i%4];const ex=bRaiz(A1?dibF('raiz',sb,g,R1[sb]):dibR(raizR,g,sb));add(i,kOf(ex),ex.txt,ex,PRR[sb],PIS[sb])}}
+    else if(s.k==='comb'){const L=shuf(g,A1?['ent','raiz']:['ent','frac']);for(let i=0;i<n;i++){const sb=L[i%L.length];const ex=bComb(A1?dibF('comb',sb,g):dibR(combR,g,sb));add(i,kOf(ex),ex.txt,ex,'comb',PIS.comb)}}
+    else if(s.k==='prob'){for(let i=0;i<n;i++){let ex,pr,pi;
+      if(A1){const tp=['probCrec','probCuad'][i%2];ex=bProb(dibF(tp,null,g,tp==='probCrec'?it=>it.datos.periodos<=3&&it.datos.factor===2:it=>it.datos.lado<=16));pr=tp==='probCrec'?'prob-crec':'prob-cuad';pi=PIS[tp]}
+      else{const f=i===0?probCrecR:g.pick([probCuadR,probCuad2R]);const raw=dibR(f,g);ex=bProbN(raw);pr=raw.tp==='probCrec'?'prob-crec':'prob-cuad';pi=''}
+      add(i,'num',ex.txt,ex,pr,pi)}}
+    else if(s.k==='lang'){if(A1){const p=shuf(g,bLang(g));for(let i=0;i<n;i++){const ex=exLang(p[i%p.length]);add(i,'x',ex.txt,ex,'lang',PIS.lang)}}
+      else{for(let i=0;i<n;i++){let ex;for(let t=0;t<60;t++){ex=langR(g);if(!vetado('lang',ex.txt))break}add(i,'x',ex.txt,ex,'lang','')}}}
+    else if(s.k==='rel'){let r;for(let t=0;t<200;t++){r=A1?U.G.rel(g):relR(g);if(!r.items.some(x=>vetado('rel',x.txt)))break}
+      const orden=shuf(g,[0,1,2,3]);const letras='ABCD',ops=r.ops.map(o=>o.replace(/^[A-D]\) /,''));
+      for(let i=0;i<n;i++){const it=r.items[i%3],solOrig=letras.indexOf(it.sol),sol=orden.indexOf(solOrig),lab=orden.map((k,j)=>letras[j]+') '+ops[k]);
+        const ex={kind:'opc',sol:sol,solTxt:lab[sol],ops:lab,opM:lab.map((_,j)=>j===sol?'':'Esa operación no resuelve este problema.'),noeq:'Esa no es la operación que resuelve este problema.',errs:[]};
+        add(i,'x',it.txt,ex,'rel',PIS.rel)}}
+    secs.push({id:s.id,n:s.id,t:s.t,pts:s.pts,nota:s.nota,items:its})});
+  return{secs:secs,seed:sd}}
+function simGen(sd){const nv=NVC(sd);const S=nv===2?simGen2(sd):simGenN(sd,nv);S.niv=nv;return S}
+
 H.simulacro({simGen:simGen,simAps:simAps,simEstructura:ESTR,simTot:ESTR.reduce((s,x)=>s+x.pts,0),
   simTitulo:'Simulacro · UD3 Potencias y raíz cuadrada',
-  simCorto:'<b>Simulacro de 45 minutos</b> con ejercicios de todos los tipos de la unidad. Cada vez sale uno distinto.',
+  simCorto:'<b>Simulacro de 45 minutos</b> con ejercicios de todos los tipos de la unidad. Cada vez sale uno distinto. Eliges nivel: Con ayudas, Tipo examen o Reto.',
+  simNiveles:{1:{nom:'Con ayudas',desc:'Pistas 💡 en cada ejercicio y números más sencillos. No da nota.'},2:{nom:'Tipo examen',desc:'El simulacro de siempre, con nota sobre 10. Es el nivel del examen real.'},3:{nom:'Reto',desc:'Más difícil que el examen a propósito: números más grandes, signos y datos trampa.'},
+   aviso:'El examen real será como Tipo examen.',sube:'Vas bien: ya puedes probar el nivel Tipo examen, sin pistas.',repite:'Repite el simulacro fijándote en tus fallos.',practica:'Practica por tipo los ejercicios en rojo y vuelve a intentarlo.',
+   aReto:'Buen resultado. ¿Quieres probar el Reto? Es más difícil que el examen a propósito.',avisoReto:'Más difícil que el examen a propósito: no compares esta nota con la del examen, úsala para ver qué te falta.',sinNota:'Con ayudas no da nota: sirve para practicar con apoyo.'},
   simDesc:'Un simulacro de la unidad con ejercicios de todos los tipos: 45 minutos.',
   simIntro:'<ul class="uso"><li>Hazlo en el cuaderno o en un folio, <b>sin apuntes</b>. Puedes usar calculadora.</li><li>Cuando termines, o se acabe el tiempo, pulsa «He terminado» y escribe tus resultados.</li><li>Solo cuenta el resultado: bien o mal. Una fracción bien calculada pero <b>sin simplificar</b> vale el 75 % de ese apartado.</li><li>El reloj sigue en marcha aunque cambies de pantalla. Al llegar a 0 te avisa, pero puedes seguir: se anota el tiempo extra.</li><li>La nota es orientativa: aquí no se corrige el procedimiento, ni las correcciones de las frases falsas, ni el planteamiento de los problemas.</li></ul>',
   simAviso:'Aquí solo se corrigen resultados. Los pasos, las correcciones y los planteamientos se miran en el cuaderno, así que esta nota es solo una orientación.'});
