@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Repaso · Potencias y raíz cuadrada</title>
+<style>
+:root{--ink:#1d2433;--mut:#5b6577;--bg:#f4f6fb;--card:#fff;--line:#d9deea;--b1:#2e7d6b;--b2:#2f5fb3;--b3:#8a3fb0;--ok:#1b8a4b;--ko:#c0392b;--acc:#2f5fb3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:72px}
+header{background:#1d2a4a;color:#fff;padding:14px 16px 10px}
+header h1{margin:0;font-size:1.15rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
+nav{display:flex;gap:6px;padding:10px 10px 0;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer;line-height:1.2}
+nav button b{display:block;font-size:.95rem}
+nav button small{color:var(--mut);font-size:.75rem}
+nav button.on{color:#fff;border-color:transparent}
+nav button.on small{color:#fff;opacity:.9}
+nav button[data-l="1"].on{background:var(--b1)}nav button[data-l="2"].on{background:var(--b2)}nav button[data-l="3"].on{background:var(--b3)}
+main{padding:10px;max-width:720px;margin:0 auto}
+.intro{background:#fff;border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px;margin:6px 0 12px;font-size:.95rem}
+.intro p{margin:4px 0}
+.ej{margin:18px 4px 6px;font-weight:700;font-size:1.02rem;color:var(--acc)}
+.note{background:#fff7e0;border:1px solid #f0d98a;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:.9rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.card.solved{border-color:var(--ok);background:#f3fbf6}
+.q{margin:0 0 8px}
+.fields{display:flex;flex-wrap:wrap;gap:8px 10px}
+.fld{flex:1 1 140px;min-width:120px}
+.fld label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:2px}
+.fld input,.fld select{width:100%;font:inherit;font-size:17px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--acc)}
+.fld.ok input,.fld.ok select{border-color:var(--ok);background:#eaf8ef}
+.fld.ko input,.fld.ko select{border-color:var(--ko);background:#fdeeee}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{font:inherit;font-size:.95rem;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;padding:9px 14px;cursor:pointer}
+.btns button.sec{background:#fff;color:var(--acc)}
+.msg{margin-top:8px;font-weight:600;font-size:.95rem}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.sol,.hint{margin-top:8px;border-radius:10px;padding:9px 11px;font-size:.93rem}
+.sol{background:#eef3ff;border:1px solid #c8d6f7}
+.hint{background:#fff7e0;border:1px solid #f0d98a}
+.sol[hidden],.hint[hidden]{display:none}
+sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px;font-size:.92em}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.sum{background:#fff;border:2px solid var(--acc);border-radius:14px;padding:12px;margin:16px 0}
+.sum h3{margin:0 0 6px;font-size:1.05rem}
+.sum a{display:inline-block;margin-top:8px;color:#fff;background:var(--acc);padding:9px 14px;border-radius:10px;text-decoration:none}
+.bar{height:10px;background:#e4e8f2;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+#timer{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 10px}
+#timer b{font-size:1.2rem;font-variant-numeric:tabular-nums}
+#timer button{font:inherit;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;padding:6px 12px}
+#kp{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;background:#e9edf6;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:9}
+#kp button{flex:0 0 56px;font:inherit;font-size:1.3rem;border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;color:var(--ink)}
+#send{background:#fff;border:2px solid #1d2a4a;border-radius:14px;padding:12px;margin:16px 0}
+#send h3{margin:0 0 6px;font-size:1.05rem}
+#send ol{margin:6px 0 8px;padding-left:20px;font-size:.93rem}
+#send .btns a,#send .btns button{font:inherit;font-size:.95rem;border-radius:10px;border:2px solid #1d2a4a;background:#1d2a4a;color:#fff;padding:10px 14px;text-decoration:none;cursor:pointer}
+#send .btns button.sec{background:#fff;color:#1d2a4a}
+#send textarea{width:100%;height:5.5em;font:12px/1.3 monospace;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:8px}
+footer{padding:14px;text-align:center;font-size:.8rem;color:var(--mut)}
+footer button{font:inherit;font-size:.8rem;color:var(--mut);background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Repaso · Potencias y raíz cuadrada</h1>
+  <p>Para practicar en casa, a tu ritmo. No se guarda ninguna nota: sirve para saber qué dominas.</p>
+</header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<footer>Material de repaso formativo · UD3 Matemáticas 2.º ESO<br><button id="reset" type="button">Borrar mi progreso</button></footer>
+<div id="kp" aria-label="Teclas rápidas">
+  <button type="button" data-k="−" aria-label="signo menos">−</button>
+  <button type="button" data-k="/" aria-label="barra de fracción">/</button>
+  <button type="button" data-k="," aria-label="coma decimal">,</button>
+</div>
+<script>
+const DATA=[{"lvl":1,"ej":"Potencias","q":"Calcula 6<sup>3</sup>.","f":[{"t":"n","l":"Valor","a":"216"}],"sol":"6<sup>3</sup> = 6 · 6 · 6 = 36 · 6 = <b>216</b>.","recall":"Una potencia es una multiplicación repetida: la base se multiplica por sí misma tantas veces como indica el exponente.","unord":null,"intro":null,"id":0},{"lvl":1,"ej":"Potencias","q":"Calcula (−7)<sup>2</sup>.","f":[{"t":"n","l":"Valor","a":"49"}],"sol":"Con paréntesis, el signo también se eleva: (−7) · (−7) = <b>49</b>. Negativo por negativo, positivo.","recall":null,"unord":null,"intro":null,"id":1},{"lvl":1,"ej":"Potencias","q":"Calcula −7<sup>2</sup>.","f":[{"t":"n","l":"Valor","a":"-49"}],"sol":"Sin paréntesis, el exponente solo afecta al 7: −(7 · 7) = <b>−49</b>.","recall":"Cuidado: (−7)<sup>2</sup> y −7<sup>2</sup> no son lo mismo.","unord":null,"intro":null,"id":2},{"lvl":1,"ej":"Potencias","q":"Calcula (−2)<sup>3</sup>.","f":[{"t":"n","l":"Valor","a":"-8"}],"sol":"(−2) · (−2) · (−2) = 4 · (−2) = <b>−8</b>. Base negativa y exponente impar: sale negativo.","recall":null,"unord":null,"intro":null,"id":3},{"lvl":1,"ej":"Potencias","q":"Calcula 10<sup>−3</sup>. Escríbelo como fracción (por ejemplo 1/8) o como decimal.","f":[{"t":"n","l":"Valor","a":"1/1000"}],"sol":"Exponente negativo: se invierte la base. 10<sup>−3</sup> = 1/10<sup>3</sup> = <b>1/1000</b> = 0,001.","recall":null,"unord":null,"intro":null,"id":4},{"lvl":1,"ej":"Propiedades","q":"Escribe como una sola potencia: 7<sup>4</sup> · 7<sup>3</sup>.","f":[{"t":"n","l":"Base","a":"7"},{"t":"n","l":"Exponente","a":"7"}],"sol":"Misma base: se suman los exponentes. 4 + 3 = 7 → <b>7<sup>7</sup></b>.","recall":"Producto de potencias de la misma base: se suman los exponentes. Cociente: se restan. Potencia de potencia: se multiplican.","unord":null,"intro":null,"id":5},{"lvl":1,"ej":"Propiedades","q":"Escribe como una sola potencia: 9<sup>8</sup> : 9<sup>5</sup>.","f":[{"t":"n","l":"Base","a":"9"},{"t":"n","l":"Exponente","a":"3"}],"sol":"Misma base: se restan los exponentes. 8 − 5 = 3 → <b>9<sup>3</sup></b>.","recall":null,"unord":null,"intro":null,"id":6},{"lvl":1,"ej":"Propiedades","q":"Escribe como una sola potencia: (6<sup>2</sup>)<sup>4</sup>.","f":[{"t":"n","l":"Base","a":"6"},{"t":"n","l":"Exponente","a":"8"}],"sol":"Potencia de una potencia: se multiplican los exponentes. 2 · 4 = 8 → <b>6<sup>8</sup></b>.","recall":null,"unord":null,"intro":null,"id":7},{"lvl":1,"ej":"Notación científica","q":"Escribe en notación científica: 4 300 000.","f":[{"t":"n","l":"Parte decimal (entre 1 y 10)","a":"43/10"},{"t":"n","l":"Exponente de 10","a":"6"}],"sol":"La coma pasa de después del último 0 a después del 4: salta <b>6</b> lugares a la izquierda. → <b>4,3 · 10<sup>6</sup></b>.","recall":"Notación científica: un número entre 1 y 10 (con una sola cifra delante de la coma) multiplicado por una potencia de 10.","unord":null,"intro":null,"id":8},{"lvl":1,"ej":"Notación científica","q":"Escribe en notación científica: 0,0004.","f":[{"t":"n","l":"Parte decimal (entre 1 y 10)","a":"4"},{"t":"n","l":"Exponente de 10","a":"-4"}],"sol":"La coma salta <b>4</b> lugares a la derecha, hasta detrás del 4. Número pequeño: exponente negativo. → <b>4 · 10<sup>−4</sup></b>.","recall":"Número pequeño (menor que 1): el exponente de 10 es negativo.","unord":null,"intro":null,"id":9},{"lvl":1,"ej":"Notación científica","q":"Escribe con todas sus cifras: 3,5 · 10<sup>5</sup>.","f":[{"t":"n","l":"Número","a":"350000"}],"sol":"Exponente 5: la coma salta 5 lugares a la derecha, rellenando con ceros. 3,5 → 350 000. Escríbelo sin espacios: <b>350000</b>.","recall":null,"unord":null,"intro":null,"id":10},{"lvl":1,"ej":"Notación científica","q":"¿Está 0,8 · 10<sup>3</sup> escrito en notación científica?","f":[{"t":"c","l":"Respuesta","o":["Sí","No"],"a":1}],"sol":"No: delante de la coma debe haber una cifra entre 1 y 9, y aquí hay un 0. Bien escrito sería 8 · 10<sup>2</sup>.","recall":null,"unord":null,"intro":null,"id":11},{"lvl":1,"ej":"Raíz cuadrada","q":"Calcula √81 (las dos soluciones).","f":[{"t":"n","l":"Solución positiva","a":"9"},{"t":"n","l":"Solución negativa","a":"-9"}],"sol":"9 · 9 = 81 y también (−9) · (−9) = 81. Soluciones: <b>9 y −9</b>.","recall":"La raíz cuadrada tiene dos soluciones: una positiva y otra negativa.","unord":[[0,1]],"intro":null,"id":12},{"lvl":1,"ej":"Raíz cuadrada","q":"Calcula la raíz entera de 50 y su resto.","f":[{"t":"n","l":"Raíz entera","a":"7"},{"t":"n","l":"Resto","a":"1"}],"sol":"7² = 49 (cabe en 50) y 8² = 64 (se pasa). Raíz entera <b>7</b>. Resto: 50 − 49 = <b>1</b>. Comprobación: 7² + 1 = 50.","recall":"Raíz entera: el mayor número cuyo cuadrado no pasa del radicando. Resto = radicando − cuadrado de la raíz.","unord":null,"intro":null,"id":13},{"lvl":1,"ej":"Raíz cuadrada","q":"Calcula √(<span class=\"fr\"><span>25</span><span>49</span></span>) (las dos soluciones).","f":[{"t":"n","l":"Solución positiva","a":"5/7"},{"t":"n","l":"Solución negativa","a":"-5/7"}],"sol":"Raíz del numerador entre raíz del denominador: √25 = 5 y √49 = 7. Soluciones: <b><span class=\"fr\"><span>5</span><span>7</span></span> y −<span class=\"fr\"><span>5</span><span>7</span></span></b>.","recall":"Raíz de una fracción: raíz del numerador entre raíz del denominador. Escribe la fracción como 5/7.","unord":[[0,1]],"intro":null,"id":14},{"lvl":1,"ej":"Operaciones combinadas","q":"Calcula 5 + 3 · 2<sup>2</sup>.","f":[{"t":"n","l":"Valor","a":"17"}],"sol":"Orden: primero la potencia, luego la multiplicación y al final la suma. 5 + 3 · 4 = 5 + 12 = <b>17</b>.","recall":"Orden: paréntesis, potencias y raíces, multiplicaciones y divisiones, sumas y restas.","unord":null,"intro":null,"id":15},{"lvl":2,"ej":"Ejercicio 1","q":"Resuelve el problema (en el cuaderno: ① Datos ② Operación ③ Cálculo ④ Solución con una frase). Una fábrica tiene 6 naves; cada nave tiene 6 líneas; cada línea, 6 cajas, y en cada caja hay 6<sup>2</sup> piezas. ¿Cuántas piezas hay? Escribe la operación como una sola potencia y calcula su valor.","f":[{"t":"n","l":"Base de la potencia","a":"6"},{"t":"n","l":"Exponente","a":"5"},{"t":"n","l":"Número de piezas","a":"7776"}],"sol":"② Operación: 6 · 6 · 6 · 6<sup>2</sup> = 6<sup>3</sup> · 6<sup>2</sup> = 6<sup>5</sup>. ③ Cálculo: 6<sup>5</sup> = 7776. ④ Solución: «En total hay <b>7776</b> piezas».","recall":null,"unord":null,"intro":"Escribe todos los pasos en el cuaderno antes de poner el resultado.","id":16},{"lvl":2,"ej":"Ejercicio 2","q":"Calcula (−6)<sup>3</sup>. Escribe el valor sin signo, el signo y por qué.","f":[{"t":"n","l":"Valor sin signo","a":"216"},{"t":"c","l":"Signo","o":["+ (positivo)","− (negativo)"],"a":1},{"t":"c","l":"Por qué","o":["Base negativa y exponente impar: sale negativo","Base negativa y exponente par: sale positivo","El signo menos queda fuera del paréntesis: no se eleva, el resultado es negativo","Base positiva: sale positivo"],"a":0}],"sol":"(−6)<sup>3</sup> = (−6) · (−6) · (−6) = <b>−216</b>. Valor sin signo 216; el signo es − porque la base es negativa y el exponente impar.","recall":null,"unord":null,"intro":null,"id":17},{"lvl":2,"ej":"Ejercicio 2","q":"Calcula −4<sup>4</sup>. Escribe el valor sin signo, el signo y por qué.","f":[{"t":"n","l":"Valor sin signo","a":"256"},{"t":"c","l":"Signo","o":["+ (positivo)","− (negativo)"],"a":1},{"t":"c","l":"Por qué","o":["Base negativa y exponente impar: sale negativo","Base negativa y exponente par: sale positivo","El signo menos queda fuera del paréntesis: no se eleva, el resultado es negativo","Base positiva: sale positivo"],"a":2}],"sol":"−4<sup>4</sup> = −(4 · 4 · 4 · 4) = <b>−256</b>. El signo menos no está dentro del paréntesis: no se eleva, y el resultado es negativo.","recall":null,"unord":null,"intro":null,"id":18},{"lvl":2,"ej":"Ejercicio 2","q":"Calcula (−<span class=\"fr\"><span>2</span><span>3</span></span>)<sup>3</sup>. Escribe el valor sin signo, el signo y por qué.","f":[{"t":"n","l":"Valor sin signo","a":"8/27"},{"t":"c","l":"Signo","o":["+ (positivo)","− (negativo)"],"a":1},{"t":"c","l":"Por qué","o":["Base negativa y exponente impar: sale negativo","Base negativa y exponente par: sale positivo","El signo menos queda fuera del paréntesis: no se eleva, el resultado es negativo","Base positiva: sale positivo"],"a":0}],"sol":"(−2/3)<sup>3</sup> = −(2·2·2)/(3·3·3) = <b>−8/27</b>. Base negativa y exponente impar: negativo.","recall":null,"unord":null,"intro":null,"id":19},{"lvl":2,"ej":"Ejercicio 3","q":"Simplifica hasta dejar una sola potencia y calcula su valor: 7<sup>5</sup> · 7<sup>3</sup> : (7<sup>2</sup>)<sup>3</sup>","f":[{"t":"n","l":"Base","a":"7"},{"t":"n","l":"Exponente","a":"2"},{"t":"n","l":"Valor","a":"49"}],"sol":"7<sup>5</sup> · 7<sup>3</sup> = 7<sup>8</sup>; (7<sup>2</sup>)<sup>3</sup> = 7<sup>6</sup>; 7<sup>8</sup> : 7<sup>6</sup> = <b>7<sup>2</sup> = 49</b>.","recall":null,"unord":null,"intro":null,"id":20},{"lvl":2,"ej":"Ejercicio 3","q":"Simplifica hasta dejar una sola potencia y calcula su valor: 6<sup>−4</sup> · 6<sup>9</sup> : 6<sup>2</sup>","f":[{"t":"n","l":"Base","a":"6"},{"t":"n","l":"Exponente","a":"3"},{"t":"n","l":"Valor","a":"216"}],"sol":"6<sup>−4</sup> · 6<sup>9</sup> = 6<sup>−4+9</sup> = 6<sup>5</sup>; 6<sup>5</sup> : 6<sup>2</sup> = <b>6<sup>3</sup> = 216</b>.","recall":null,"unord":null,"intro":null,"id":21},{"lvl":2,"ej":"Ejercicio 3","q":"Simplifica hasta dejar una sola potencia y calcula su valor: (9<sup>3</sup>)<sup>2</sup> : 9<sup>4</sup>","f":[{"t":"n","l":"Base","a":"9"},{"t":"n","l":"Exponente","a":"2"},{"t":"n","l":"Valor","a":"81"}],"sol":"(9<sup>3</sup>)<sup>2</sup> = 9<sup>6</sup>; 9<sup>6</sup> : 9<sup>4</sup> = <b>9<sup>2</sup> = 81</b>.","recall":null,"unord":null,"intro":null,"id":22},{"lvl":2,"ej":"Ejercicio 4","q":"Escribe en notación científica: 67 300 000. (Cuántos lugares salta la coma: ese paso en el cuaderno.)","f":[{"t":"n","l":"Parte decimal","a":"673/100"},{"t":"n","l":"Exponente de 10","a":"7"}],"sol":"La coma salta 7 lugares a la izquierda: <b>6,73 · 10<sup>7</sup></b>.","recall":null,"unord":null,"intro":"Anota en el cuaderno cuántos lugares salta la coma: en el examen, sin ese paso, vale 0.","id":23},{"lvl":2,"ej":"Ejercicio 4","q":"Escribe en notación científica: 0,000092.","f":[{"t":"n","l":"Parte decimal","a":"46/5"},{"t":"n","l":"Exponente de 10","a":"-5"}],"sol":"La coma salta 5 lugares a la derecha, hasta detrás del 9. Número pequeño: <b>9,2 · 10<sup>−5</sup></b>.","recall":null,"unord":null,"intro":null,"id":24},{"lvl":2,"ej":"Ejercicio 4","q":"¿Está 52 · 10<sup>−5</sup> escrito en notación científica? Si no lo está, escríbelo bien.","f":[{"t":"c","l":"¿Está bien escrito?","o":["Sí","No"],"a":1},{"t":"n","l":"Parte decimal correcta","a":"26/5"},{"t":"n","l":"Exponente correcto","a":"-4"}],"sol":"No: delante de la coma hay dos cifras (52). 52 = 5,2 · 10, así que 52 · 10<sup>−5</sup> = 5,2 · 10 · 10<sup>−5</sup> = <b>5,2 · 10<sup>−4</sup></b>.","recall":null,"unord":null,"intro":null,"id":25},{"lvl":2,"ej":"Ejercicio 5","q":"Una célula mide 0,000008 m y una partícula de polvo mide 0,0000003 m. Escribe la medida de la célula en notación científica, con su unidad. (Cuántos lugares salta la coma: en el cuaderno.)","f":[{"t":"n","l":"Parte decimal","a":"8"},{"t":"n","l":"Exponente de 10","a":"-6"},{"t":"c","l":"Unidad","o":["m","cm","m²"],"a":0}],"sol":"La coma salta 6 lugares: <b>8 · 10<sup>−6</sup> m</b>. La unidad es la misma que en el enunciado: metros.","recall":null,"unord":null,"intro":null,"id":26},{"lvl":2,"ej":"Ejercicio 5","q":"Misma situación: escribe la medida de la partícula de polvo (0,0000003 m) en notación científica.","f":[{"t":"n","l":"Parte decimal","a":"3"},{"t":"n","l":"Exponente de 10","a":"-7"}],"sol":"La coma salta 7 lugares: <b>3 · 10<sup>−7</sup> m</b>.","recall":null,"unord":null,"intro":null,"id":27},{"lvl":2,"ej":"Ejercicio 5","q":"¿Cuál es más pequeño: la célula (8 · 10<sup>−6</sup> m) o la partícula de polvo (3 · 10<sup>−7</sup> m)? Fíjate solo en el exponente.","f":[{"t":"c","l":"Más pequeño","o":["La célula","La partícula de polvo"],"a":1}],"sol":"Con exponente negativo, cuanto menor es el exponente (−7 &lt; −6), más pequeño es el número. Es más pequeña <b>la partícula de polvo</b>.","recall":null,"unord":null,"intro":null,"id":28},{"lvl":2,"ej":"Ejercicio 6","q":"Calcula √784 (las dos soluciones) y comprueba en el cuaderno.","f":[{"t":"n","l":"Solución positiva","a":"28"},{"t":"n","l":"Solución negativa","a":"-28"}],"sol":"28 · 28 = 784 → soluciones <b>28 y −28</b>. Comprobación: 28² = 784.","recall":null,"unord":[[0,1]],"intro":null,"id":29},{"lvl":2,"ej":"Ejercicio 6","q":"Calcula la raíz entera de 350 y su resto, y comprueba.","f":[{"t":"n","l":"Raíz entera","a":"18"},{"t":"n","l":"Resto","a":"26"}],"sol":"18² = 324 (cabe) y 19² = 361 (se pasa). Raíz entera <b>18</b>; resto 350 − 324 = <b>26</b>. Comprobación: 18² + 26 = 324 + 26 = 350.","recall":null,"unord":null,"intro":null,"id":30},{"lvl":2,"ej":"Ejercicio 6","q":"Calcula √53 con una cifra decimal, por defecto, y su resto, y comprueba.","f":[{"t":"n","l":"Aproximación por defecto","a":"36/5"},{"t":"n","l":"Resto","a":"29/25"}],"sol":"7,2² = 51,84 (cabe) y 7,3² = 53,29 (se pasa). Aproximación por defecto <b>7,2</b>; resto 53 − 51,84 = <b>1,16</b>. Comprobación: 7,2² + 1,16 = 53.","recall":null,"unord":null,"intro":null,"id":31},{"lvl":2,"ej":"Ejercicio 6","q":"Calcula √(<span class=\"fr\"><span>64</span><span>225</span></span>) (las dos soluciones). Escribe los pasos intermedios: raíz del numerador y del denominador.","f":[{"t":"n","l":"Solución positiva","a":"8/15"},{"t":"n","l":"Solución negativa","a":"-8/15"}],"sol":"√64 = 8 y √225 = 15 → soluciones <b><span class=\"fr\"><span>8</span><span>15</span></span> y −<span class=\"fr\"><span>8</span><span>15</span></span></b>.","recall":null,"unord":[[0,1]],"intro":null,"id":32},{"lvl":2,"ej":"Ejercicio 7","q":"La raíz entera de un número es 11 y el resto es 8. ¿Qué número es? Escribe cómo llegas y la comprobación.","f":[{"t":"n","l":"Número","a":"129"}],"sol":"Número = (raíz entera)² + resto = 11² + 8 = 121 + 8 = <b>129</b>. Comprobación: la raíz entera de 129 es 11, porque 11² = 121 y 12² = 144, y el resto es 129 − 121 = 8.","recall":null,"unord":null,"intro":null,"id":33},{"lvl":2,"ej":"Ejercicio 7","q":"√(□/64) = <span class=\"fr\"><span>5</span><span>8</span></span>. ¿Qué número va en el hueco? Escribe la comprobación.","f":[{"t":"n","l":"Número del hueco","a":"25"}],"sol":"√64 = 8, así que el hueco debe tener raíz 5: 5² = <b>25</b>. Comprobación: √(25/64) = 5/8.","recall":null,"unord":null,"intro":null,"id":34},{"lvl":2,"ej":"Ejercicio 8","q":"Calcula respetando el orden de las operaciones (raíces: solución positiva). Una operación en cada línea del cuaderno. <br><span class=\"fr\"><span>3</span><span>10</span></span> · √(<span class=\"fr\"><span>100</span><span>9</span></span>) + (−<span class=\"fr\"><span>1</span><span>2</span></span>)<sup>3</sup> : (−<span class=\"fr\"><span>1</span><span>2</span></span>)<sup>2</sup>","f":[{"t":"n","l":"Resultado (fracción o decimal)","a":"1/2"}],"sol":"√(100/9) = 10/3 → 3/10 · 10/3 = 1. (−1/2)<sup>3</sup> = −1/8 y (−1/2)<sup>2</sup> = 1/4 → (−1/8) : (1/4) = −1/2. Suma: 1 − 1/2 = <b>1/2</b>.","recall":null,"unord":null,"intro":null,"id":35},{"lvl":2,"ej":"Ejercicio 8","q":"Calcula respetando el orden de las operaciones (raíces: solución positiva). Una operación en cada línea del cuaderno. <br>3<sup>3</sup> − [2 + (1/2)<sup>3</sup> + 3/8] : (√(<span class=\"fr\"><span>9</span><span>4</span></span>) − 1)","f":[{"t":"n","l":"Resultado","a":"22"}],"sol":"Corchete: 2 + 1/8 + 3/8 = 2 + 1/2 = 5/2. Paréntesis: √(9/4) = 3/2 → 3/2 − 1 = 1/2. División: (5/2) : (1/2) = 5. Resultado: 27 − 5 = <b>22</b>.","recall":null,"unord":null,"intro":null,"id":36},{"lvl":2,"ej":"Ejercicio 9","q":"Encuentra el error. Resolución: (2<sup>3</sup>)<sup>4</sup> : 2<sup>5</sup> = 2<sup>7</sup> : 2<sup>5</sup> = 2<sup>2</sup> = 4. ¿En qué paso está el error?","f":[{"t":"c","l":"Paso con error","o":["El primero: (2<sup>3</sup>)<sup>4</sup> = 2<sup>7</sup>","El segundo: 2<sup>7</sup> : 2<sup>5</sup> = 2<sup>2</sup>","El tercero: 2<sup>2</sup> = 4"],"a":0}],"sol":"El error: en una potencia de potencia los exponentes se <b>multiplican</b> (3 · 4 = 12), no se suman. Bien: 2<sup>12</sup> : 2<sup>5</sup> = 2<sup>7</sup> = 128.","recall":null,"unord":null,"intro":"En a y b: encuentra el error, di en qué consiste y escribe el resultado correcto.","id":37},{"lvl":2,"ej":"Ejercicio 9","q":"Escribe el resultado correcto del apartado anterior.","f":[{"t":"n","l":"Resultado correcto","a":"128"}],"sol":"(2<sup>3</sup>)<sup>4</sup> = 2<sup>12</sup>; 2<sup>12</sup> : 2<sup>5</sup> = 2<sup>7</sup> = <b>128</b>.","recall":null,"unord":null,"intro":null,"id":38},{"lvl":2,"ej":"Ejercicio 9","q":"Encuentra el error. Resolución: 53 000 = 5,3 · 10<sup>3</sup>. ¿Qué está mal?","f":[{"t":"c","l":"Error","o":["La parte decimal (5,3)","El exponente de 10","No hay error"],"a":1},{"t":"n","l":"Exponente correcto","a":"4"}],"sol":"5,3 · 10<sup>3</sup> = 5 300, no 53 000. La coma salta 4 lugares: <b>5,3 · 10<sup>4</sup></b>. El error está en el exponente.","recall":null,"unord":null,"intro":null,"id":39},{"lvl":2,"ej":"Ejercicio 9","q":"¿Qué diferencia hay entre 5<sup>−2</sup> y −5<sup>2</sup>? Calcula los dos.","f":[{"t":"n","l":"5<sup>−2</sup> vale","a":"1/25"},{"t":"n","l":"−5<sup>2</sup> vale","a":"-25"}],"sol":"5<sup>−2</sup>: exponente negativo, se invierte la base → 1/5² = <b>1/25</b> (positivo). −5<sup>2</sup>: el menos queda fuera → −(5 · 5) = <b>−25</b>. Son muy distintos: uno es una fracción positiva y el otro un entero negativo.","recall":null,"unord":null,"intro":null,"id":40},{"lvl":3,"ej":"Reto","q":"Un cuadrado tiene un perímetro de 76 m. ¿Cuál es su área en m²?","f":[{"t":"n","l":"Área (m²)","a":"361"}],"sol":"Perímetro = 4 · lado → lado = 76 : 4 = 19 m. Área = 19² = <b>361 m²</b>.","recall":null,"unord":null,"intro":null,"id":41},{"lvl":3,"ej":"Reto","q":"Un cuadrado tiene un área de 1 156 m². ¿Cuál es su perímetro en m?","f":[{"t":"n","l":"Perímetro (m)","a":"136"}],"sol":"Lado = √1156 = 34 m (34 · 34 = 1156). Perímetro = 4 · 34 = <b>136 m</b>.","recall":null,"unord":null,"intro":null,"id":42},{"lvl":3,"ej":"Reto","q":"Tengo 1 100 baldosas y quiero formar el cuadrado más grande posible. ¿Cuántas baldosas hay en cada lado y cuántas sobran?","f":[{"t":"n","l":"Baldosas por lado","a":"33"},{"t":"n","l":"Sobran","a":"11"}],"sol":"33² = 1 089 (cabe) y 34² = 1 156 (se pasa). Lado <b>33</b>; sobran 1 100 − 1 089 = <b>11</b>.","recall":null,"unord":null,"intro":null,"id":43},{"lvl":3,"ej":"Reto","q":"La raíz entera de un número es 14. ¿Cuál es el mayor número posible?","f":[{"t":"n","l":"Número","a":"224"}],"sol":"El mayor resto posible es el doble de la raíz: 2 · 14 = 28 (con 29 la raíz entera sería 15). Número = 14² + 28 = 196 + 28 = <b>224</b>. El siguiente, 225, ya tiene raíz entera 15.","recall":null,"unord":null,"intro":null,"id":44},{"lvl":3,"ej":"Reto","q":"Compara 3<sup>6</sup> y (9<sup>3</sup>). ¿Cuál es mayor?","f":[{"t":"c","l":"Respuesta","o":["3<sup>6</sup> es mayor","9<sup>3</sup> es mayor","Son iguales"],"a":2}],"sol":"3<sup>6</sup> = 729. 9<sup>3</sup> = 9 · 9 · 9 = 729. También: 9 = 3², así que (3<sup>2</sup>)<sup>3</sup> = 3<sup>6</sup>. <b>Son iguales</b>.","recall":null,"unord":null,"intro":null,"id":45},{"lvl":3,"ej":"Reto","q":"Encuentra los exponentes que faltan: 6<sup>□</sup> · 6<sup>3</sup> = 6<sup>11</sup> y 7<sup>9</sup> : 7<sup>△</sup> = 7<sup>4</sup>.","f":[{"t":"n","l":"□ vale","a":"8"},{"t":"n","l":"△ vale","a":"5"}],"sol":"Producto: los exponentes suman: □ + 3 = 11 → □ = <b>8</b>. Cociente: se restan: 9 − △ = 4 → △ = <b>5</b>.","recall":null,"unord":null,"intro":null,"id":46},{"lvl":3,"ej":"Reto","q":"Calcula con mucho cuidado con los signos: −(−2)<sup>4</sup> + (−3)<sup>2</sup> − (−2)<sup>3</sup>","f":[{"t":"n","l":"Valor","a":"1"}],"sol":"(−2)<sup>4</sup> = 16, así que −(−2)<sup>4</sup> = −16. (−3)<sup>2</sup> = 9. (−2)<sup>3</sup> = −8, y restar −8 es sumar 8. Total: −16 + 9 + 8 = <b>1</b>.","recall":null,"unord":null,"intro":null,"id":47},{"lvl":3,"ej":"Reto","q":"¿Cuál es mayor: 8,2 · 10<sup>−6</sup> o 1,5 · 10<sup>−5</sup>?","f":[{"t":"c","l":"Respuesta","o":["8,2 · 10<sup>−6</sup>","1,5 · 10<sup>−5</sup>"],"a":1}],"sol":"Con exponentes negativos, el de exponente mayor es más grande: −5 &gt; −6. Comprobación: 8,2 · 10<sup>−6</sup> = 0,0000082 y 1,5 · 10<sup>−5</sup> = 0,000015. Es mayor <b>1,5 · 10<sup>−5</sup></b>.","recall":null,"unord":null,"intro":null,"id":48},{"lvl":3,"ej":"Reto","q":"Una colonia empieza el lunes con 4 bacterias. Cada día el número se triplica. ¿Cuántas bacterias hay el sábado, 5 días después? Plantea la operación con una potencia.","f":[{"t":"n","l":"Número de bacterias","a":"972"}],"sol":"Cada día se multiplica por 3: en 5 días, 3<sup>5</sup> = 243. Total: 4 · 3<sup>5</sup> = 4 · 243 = <b>972</b>.","recall":null,"unord":null,"intro":null,"id":49},{"lvl":3,"ej":"Reto","q":"Calcula: (<span class=\"fr\"><span>2</span><span>3</span></span>)<sup>−2</sup> : √(<span class=\"fr\"><span>9</span><span>16</span></span>) − (−<span class=\"fr\"><span>1</span><span>2</span></span>)<sup>2</sup> (raíz: solución positiva).","f":[{"t":"n","l":"Resultado","a":"11/4"}],"sol":"(<span class=\"fr\"><span>2</span><span>3</span></span>)<sup>−2</sup> = <span class=\"fr\"><span>9</span><span>4</span></span>. √(9/16) = 3/4. <span class=\"fr\"><span>9</span><span>4</span></span> : <span class=\"fr\"><span>3</span><span>4</span></span> = 3. (−1/2)<sup>2</sup> = 1/4. Resultado: 3 − 1/4 = <b><span class=\"fr\"><span>11</span><span>4</span></span></b>.","recall":null,"unord":null,"intro":null,"id":50},{"lvl":3,"ej":"Reto","q":"Un cuadrado tiene un área de 200 m². Calcula su lado con una cifra decimal, por defecto, y el resto.","f":[{"t":"n","l":"Lado (por defecto)","a":"141/10"},{"t":"n","l":"Resto","a":"119/100"}],"sol":"14,1² = 198,81 (cabe) y 14,2² = 201,64 (se pasa). Lado <b>14,1 m</b>; resto 200 − 198,81 = <b>1,19</b>.","recall":null,"unord":null,"intro":null,"id":51}];
+const LV={
+ 1:{n:'Básico',t:'~15 min',c:'var(--b1)',d:['Una idea por ejercicio. Cada ejercicio tiene una <b>pista</b> con lo que debes recordar y la <b>solución</b> explicada.','Intenta primero tú: la solución está para corregirte, no para copiarla.']},
+ 2:{n:'Nivel examen',t:'~50 min',c:'var(--b2)',d:['Mismo estilo que un examen de la unidad: 9 ejercicios para hacer en <b>50 minutos</b>. Puedes usar calculadora.','<b>Escribe el desarrollo en el cuaderno</b> (todos los pasos) y usa la app solo para comprobar el resultado. En un examen, un resultado sin desarrollo vale 0.','Cuando termines, compara tu cuaderno con el <b>desarrollo modelo</b>.']},
+ 3:{n:'Reto',t:'~25 min',c:'var(--b3)',d:['Problemas con trampa y combinaciones de lo anterior. Si no te sale, mira la solución, entiéndela y vuelve a intentarlo otro día.']}
+};
+const KEY='ud3repaso1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur=+(st.lv||1),last=null;
+st.a=st.a||{};
+const ah=id=>st.a[id]||(st.a[id]={n:0,ok1:0,ok:0,v:0});
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScLu_gna5Y_EeQ9amyW6dyhfYgile5bQbhMGSdqexY4SNM2HA/viewform?usp=pp_url&entry.159878024=';
+const hora=ms=>{const d=new Date(ms),z=x=>String(x).padStart(2,'0');return z(d.getMonth()+1)+z(d.getDate())+z(d.getHours())+z(d.getMinutes())};
+const sum=t=>{let h=5381;t='fpp'+t;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36)};
+/* Resumen para el formulario de deberes: REPASO*<app>.repaso*inicio*fin*aciertos por nivel ~ ítem!intentos!marca ~ … ~ código
+   marcas: A acierto a la primera · R resuelto después · X sin resolver · V ha visto la solución. Fechas MMDDhhmm. Sin nombre: lo escribe el alumno en el formulario. */
+function resumen(corto){
+  const niv=[1,2,3].map(l=>{const it=DATA.filter(x=>x.lvl===l);return 'N'+l+' '+it.filter(x=>st['i'+x.id]).length+'/'+it.length}).join(' ');
+  const filas=DATA.map(it=>{const x=st.a[it.id];if(!x||!(x.n||x.v))return'';return it.id+'!'+x.n+'!'+(x.n?(x.ok1?'A':x.ok?'R':'X'):'-')+(x.v?'V':'')}).filter(Boolean);
+  const cab=['REPASO','mt-ud3.repaso',st.t0?hora(st.t0):'-',hora(Date.now()),niv].join('*');
+  const body=corto?'':'~'+filas.join('~');
+  const t=cab+body;return t+'~'+sum(t)}
+
+/* ---- números: racionales exactos con BigInt ---- */
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+function dr(s){ // decimal -> [n,d]
+  const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(s);if(!m)return null;
+  const f=m[3]||'';let n=BigInt(m[2]+f),d=10n**BigInt(f.length);if(m[1])n=-n;return[n,d]}
+function parse(s){
+  if(s==null)return null;
+  s=String(s).trim().replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/,/g,'.');
+  if(!s)return null;
+  let r;
+  if(s.includes('/')){const p=s.split('/');if(p.length!==2)return null;const a=dr(p[0]),b=dr(p[1]);if(!a||!b||b[0]===0n)return null;r=[a[0]*b[1],a[1]*b[0]]}
+  else r=dr(s);
+  if(!r)return null;
+  let[n,d]=r;if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return[n/g,d/g]}
+const eq=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+function check(it,vals){
+  const res=it.f.map((f,i)=>{const v=vals[i];if(f.t==='c')return v!==''&&+v===f.a;return eq(parse(v),parse(f.a))});
+  (it.unord||[]).forEach(g=>{const used=[];g.forEach(j=>{const pj=parse(vals[j]);let ok=false;for(const k of g){if(!used.includes(k)&&eq(pj,parse(it.f[k].a))){used.push(k);ok=true;break}}res[j]=ok})});
+  return res}
+window.__check=check;window.__DATA=DATA;
+
+/* ---- render ---- */
+function tabs(){
+  const nav=document.getElementById('tabs');nav.innerHTML='';
+  [1,2,3].forEach(l=>{
+    const its=DATA.filter(x=>x.lvl===l),done=its.filter(x=>st['i'+x.id]).length;
+    const b=document.createElement('button');b.dataset.l=l;b.className=l===cur?'on':'';
+    b.innerHTML=`<b>${LV[l].n}</b><small>${done}/${its.length} · ${LV[l].t}</small>`;
+    b.onclick=()=>{cur=l;st.lv=l;save();render();window.scrollTo(0,0)};nav.appendChild(b)})}
+function field(it,f,i){
+  const w=document.createElement('div');w.className='fld';
+  const id=`f${it.id}_${i}`;
+  let inner=`<label for="${id}">${f.l}</label>`;
+  if(f.t==='c')inner+=`<select id="${id}"><option value="">Elige…</option>${f.o.map((o,k)=>`<option value="${k}">${o.replace(/<[^>]+>/g,m=>m)}</option>`).join('')}</select>`;
+  else inner+=`<input id="${id}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">`;
+  w.innerHTML=inner;return w}
+function card(it){
+  const c=document.createElement('div');c.className='card'+(st['i'+it.id]?' solved':'');c.id='c'+it.id;
+  const q=document.createElement('div');q.className='q';q.innerHTML=it.q;c.appendChild(q);
+  const fl=document.createElement('div');fl.className='fields';
+  it.f.forEach((f,i)=>fl.appendChild(field(it,f,i)));c.appendChild(fl);
+  const msg=document.createElement('div');msg.className='msg';c.appendChild(msg);
+  const hint=document.createElement('div');hint.className='hint';hint.hidden=true;hint.innerHTML='<b>Recuerda:</b> '+(it.recall||'');
+  const sol=document.createElement('div');sol.className='sol';sol.hidden=true;sol.innerHTML='<b>'+(it.lvl===2?'Desarrollo modelo':'Solución')+':</b> '+it.sol;
+  const bt=document.createElement('div');bt.className='btns';
+  const bC=document.createElement('button');bC.textContent='Comprobar';
+  bC.onclick=()=>{
+    const vals=it.f.map((f,i)=>document.getElementById(`f${it.id}_${i}`).value);
+    if(vals.some(v=>String(v).trim()==='')){msg.className='msg ko';msg.textContent='Rellena todos los campos.';return}
+    const r=check(it,vals);
+    if(!st.t0)st.t0=Date.now();const h=ah(it.id);h.n++;if(r.every(Boolean)){h.ok=1;if(h.n===1)h.ok1=1}save();
+    r.forEach((ok,i)=>{const e=document.getElementById(`f${it.id}_${i}`).parentNode;e.classList.remove('ok','ko');e.classList.add(ok?'ok':'ko')});
+    if(r.every(Boolean)){msg.className='msg ok';msg.textContent='✔ Correcto';c.classList.add('solved');st['i'+it.id]=1;save();tabs();summary();sendBox()}
+    else{msg.className='msg ko';msg.textContent=r.some(Boolean)?'Casi: revisa los campos en rojo.':'No es correcto. Revisa y prueba otra vez, o mira la solución.'}};
+  bt.appendChild(bC);
+  if(it.recall){const bH=document.createElement('button');bH.className='sec';bH.textContent='Pista';bH.onclick=()=>{hint.hidden=!hint.hidden};bt.appendChild(bH)}
+  const bS=document.createElement('button');bS.className='sec';bS.textContent=it.lvl===2?'Ver desarrollo':'Ver solución';bS.onclick=()=>{sol.hidden=!sol.hidden;if(!sol.hidden){ah(it.id).v=1;save();sendBox()}};bt.appendChild(bS);
+  c.appendChild(bt);c.appendChild(hint);c.appendChild(sol);
+  c.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')last=e.target});
+  return c}
+let tmr=null,t0=0,acc=0;
+function timerBox(){
+  const d=document.createElement('div');d.id='timer';
+  d.innerHTML='<span>⏱</span><b id="tt">00:00</b><span style="color:var(--mut);font-size:.85rem;flex:1">de 50:00</span><button type="button" id="tb">Empezar</button>';
+  const show=()=>{const s=Math.floor((acc+(tmr?Date.now()-t0:0))/1000);document.getElementById('tt').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  setTimeout(()=>{const tb=document.getElementById('tb');if(!tb)return;tb.onclick=()=>{if(tmr){acc+=Date.now()-t0;clearInterval(tmr);tmr=null;tb.textContent='Seguir'}else{t0=Date.now();tmr=setInterval(show,500);tb.textContent='Pausa'}show()};show()},0);
+  return d}
+function summary(){
+  const box=document.getElementById('sum');if(!box)return;
+  const its=DATA.filter(x=>x.lvl===cur),done=its.filter(x=>st['i'+x.id]).length,p=Math.round(100*done/its.length);
+  let t;
+  if(done<its.length)t=`Llevas ${done} de ${its.length} apartados correctos. Los que faltan: repasa la pista o la solución y vuelve a probar.`;
+  else t=cur<3?'¡Nivel completo! Puedes pasar al siguiente.':'¡Reto completo!';
+  if(done===its.length&&cur===1)t+=' Si te ha salido casi todo a la primera, pasa al nivel examen.';
+  if(done>=its.length*0.8&&cur<3)t+=' Con el 80 % o más, ya puedes pasar al siguiente nivel.';
+  box.innerHTML=`<h3>Tu progreso en «${LV[cur].n}»</h3><div class="bar"><i style="width:${p}%"></i></div><div>${t}</div>`+(cur<3&&done>=its.length*0.8?`<a href="#" id="nx">Ir a «${LV[cur+1].n}» →</a>`:'');
+  const nx=document.getElementById('nx');if(nx)nx.onclick=e=>{e.preventDefault();cur++;st.lv=cur;save();render();window.scrollTo(0,0)}}
+function sendBox(){
+  const b=document.getElementById('send');if(!b)return;
+  let t=resumen(),u=FORM+encodeURIComponent(t);if(u.length>1900){t=resumen(true);u=FORM+encodeURIComponent(t)}
+  b.innerHTML=`<h3>Enviar mis respuestas (deberes)</h3><ol><li>Termina lo que puedas de los tres niveles (el nivel examen es lo más importante).</li><li>Pulsa «Enviar al formulario».</li><li>En el formulario <b>escribe tu nombre y primer apellido</b>, no cambies el texto que ya viene escrito y pulsa <b>Enviar</b>.</li></ol><div class="btns"><a href="${u}" target="_blank" rel="noopener">Enviar al formulario</a><button type="button" class="sec" id="cp">Copiar resumen</button></div><textarea id="rs" readonly>${t}</textarea><div class="msg" id="cpm"></div>`;
+  const al=b.querySelector('a');al.addEventListener('click',()=>{let t2=resumen(),u2=FORM+encodeURIComponent(t2);if(u2.length>1900)u2=FORM+encodeURIComponent(resumen(true));al.href=u2});
+  document.getElementById('cp').onclick=()=>{const ta=document.getElementById('rs');ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{document.getElementById('cpm').textContent='Copiado.'},()=>{});
+    document.getElementById('cpm').textContent=ok?'Copiado: pégalo en el formulario si no se ha rellenado solo.':'Selecciona el texto de arriba y cópialo.'}}
+function render(){
+  tabs();const app=document.getElementById('app');app.innerHTML='';
+  const I=document.createElement('div');I.className='intro';I.innerHTML=LV[cur].d.map(x=>'<p>'+x+'</p>').join('');app.appendChild(I);
+  if(cur===2)app.appendChild(timerBox());
+  let ej=null;
+  DATA.filter(x=>x.lvl===cur).forEach(it=>{
+    if(it.ej!==ej){ej=it.ej;const h=document.createElement('div');h.className='ej';h.textContent=ej;app.appendChild(h)}
+    if(it.intro){const n=document.createElement('div');n.className='note';n.innerHTML=it.intro;app.appendChild(n)}
+    app.appendChild(card(it))});
+  const s=document.createElement('div');s.className='sum';s.id='sum';app.appendChild(s);summary();
+  const sd=document.createElement('div');sd.id='send';app.appendChild(sd);sendBox()}
+document.querySelectorAll('#kp button').forEach(b=>{
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{if(!last)return;const k=b.dataset.k,s=last.selectionStart??last.value.length,e=last.selectionEnd??s;last.value=last.value.slice(0,s)+k+last.value.slice(e);last.focus();const p=s+k.length;try{last.setSelectionRange(p,p)}catch(_){}})});
+document.getElementById('reset').onclick=()=>{if(confirm('¿Borrar lo que llevas hecho en este dispositivo?')){st={};save();st.a={};cur=1;render()}};
+render();
+</script>
+</body>
+</html>
