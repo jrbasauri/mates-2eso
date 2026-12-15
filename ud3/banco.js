@@ -310,6 +310,8 @@ function simAps(S){const A=[];S.secs.forEach(sec=>sec.items.forEach(it=>A.push({
 /* ============ NIVELES DEL SIMULACRO ============
    1 = Con ayudas · 2 = Tipo examen (el simulacro de siempre, simGen2 sin tocar) · 3 = Reto.
    El nivel viaja en el código: 10 cifras = primera cifra es el nivel (1 o 3); 9 cifras o menos = Tipo examen. */
+/* Valores de los exámenes reales del 16/12 y del 18/12 que los niveles 1 y 3 no deben repetir (hash como EXH) */
+[648,868,1912,2479,3458,4022,4072,5409,5803,6152,6412,8271,8549,10688,11569,13092,13290,13722,14617,14912,14925,15242,15483,15687].forEach(h=>EXS.add(h));
 const NVC=sd=>{const v=sd>=1e9?Math.floor(sd/1e9):2;return v===1||v===3?v:2};
 function dibF(tp,sub,g,pred){for(let i=0;i<400;i++){const it=U.G[tp](g,sub);if(!vetado(it.tp,it.txt)&&(!pred||pred(it)))return it}return dibuja(tp,sub,g)}
 function dibR(f,g,sub){let it;for(let i=0;i<200;i++){it=f(g,sub);if(!vetado(it.tp,it.txt))return it}return it}
@@ -405,7 +407,7 @@ function bProbN(it){const d=it.datos,v=it.sol;
 function langR(g){const E=[
   ()=>{const m=g.pick([1.5,2.4,3.6,4.8,7.2,6.5]);return{txt:'La deuda de un país es de '+cm(m)+' billones de euros. Escríbela en notación científica (1 billón = un millón de millones).',m,e:12,unit:'€',noeq:'Un billón es un millón de millones: 10<sup>6</sup> · 10<sup>6</sup> = 10<sup>12</sup>.',eq:'1 billón = 10<sup>12</sup>'}},
   ()=>{const m=g.pick([2,4,6,8,3,5]);return{txt:'Un disco duro tiene una capacidad de '+m+' TB. Sabiendo que 1 TB = 10<sup>12</sup> bytes, escribe en notación científica cuántos bytes son.',m,e:12,unit:'bytes',noeq:'1 TB son 10<sup>12</sup> bytes: se multiplica el número de TB por 10<sup>12</sup>.',eq:'1 TB = 10<sup>12</sup> bytes'}},
-  ()=>{const m=g.pick([2.5,3,4.2,6,7.5,9]);return{txt:'Un virus mide '+cm(m)+' micras. Sabiendo que 1 micra = 10<sup>'+M+'6</sup> m, escribe su longitud en metros en notación científica.',m,e:-6,unit:'m',noeq:'Una micra es una millonésima de metro: 10<sup>'+M+'6</sup> m. El exponente es negativo porque el resultado es muy pequeño.',eq:'1 micra = 10<sup>'+M+'6</sup> m'}}];
+  ()=>{const m=g.pick([2.5,3,4.2,6,7.5,9]);return{txt:'Una bacteria mide '+cm(m)+' micras. Sabiendo que 1 micra = 10<sup>'+M+'6</sup> m, escribe su longitud en metros en notación científica.',m,e:-6,unit:'m',noeq:'Una micra es una millonésima de metro: 10<sup>'+M+'6</sup> m. El exponente es negativo porque el resultado es muy pequeño.',eq:'1 micra = 10<sup>'+M+'6</sup> m'}}];
   const x=g.pick(E)();return{kind:'nc',sol:{m:x.m,e:x.e},solTxt:cm(x.m)+' · 10<sup>'+sg(x.e)+'</sup>',unit:x.unit,txt:x.txt,errs:[],q:function(){return'<p>'+this.txt+'</p>'},noeq:x.noeq,
     pasos:PS([[x.eq+'.',x.eq],['Se multiplica por la cantidad.',cm(x.m)+' · 10<sup>'+sg(x.e)+'</sup> = <b>'+cm(x.m)+' · 10<sup>'+sg(x.e)+'</sup> '+x.unit+'</b>']])}}
 function relR(g){const l=g.ent(11,30),k=g.ent(11,30),s=g.pick([3,5,7,9]),n=g.ent(3,6),f=g.pick([2,3]);
