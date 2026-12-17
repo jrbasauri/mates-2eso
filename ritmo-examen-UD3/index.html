@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ritmo del examen · Mates UD3</title>
+<style>
+:root{--bg:#f6f5f2;--fg:#2d2d2d;--mut:#a3a19b;--mid:#6f6d68;--line:#e4e2dc;--ac:#1f4e79;--acbg:#e6eef6;--warn:#b3541e;--warnbg:#fbece2}
+body.osc{--bg:#16181b;--fg:#e8e6e1;--mut:#6c6a65;--mid:#a8a6a0;--line:#2a2d31;--ac:#8fb8e0;--acbg:#1f2a36;--warn:#e8a06b;--warnbg:#33261c}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Arial,sans-serif;padding:1.5vh 3vw;display:flex;flex-direction:column;font-size:clamp(13px,min(3.3vh,3.2vw),44px)}
+.tn{font-variant-numeric:tabular-nums}
+header{flex:none;text-align:center}
+#mainlbl{font-size:.6em;color:var(--mut);letter-spacing:.04em}
+#main{font-size:clamp(48px,min(15vh,22vw),240px);font-weight:800;line-height:1;color:var(--ac)}
+body.w #main{color:var(--warn)}
+#alert{flex:none;height:1.7em;margin:.2em auto;padding:0 1.2em;width:fit-content;border-radius:999px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:.62em;line-height:1.7em;visibility:hidden}
+#tb{flex:1;min-height:0;width:min(100%,1200px);margin:0 auto;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:.25em}
+.row{display:grid;grid-template-columns:1.6em 7.4em 3.6em minmax(0,1fr);align-items:center;column-gap:.5em;padding:0 .8em;border-radius:.6em;min-height:0}
+.row .m{text-align:center}
+.row .c{text-align:right}
+.bar{position:relative;height:.5em;border:2px solid var(--line);border-radius:999px;margin-left:.4em}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--mut);width:0}
+/* hechos: tono medio, sin resaltar */
+.row.done{color:var(--mid)}
+.row.done .bar i{width:0}
+/* actual: resaltado */
+.row.cur{background:var(--acbg);color:var(--ac);font-weight:800;box-shadow:inset .25em 0 0 var(--ac)}
+.row.cur .bar{border-color:var(--ac);height:.6em}
+.row.cur .bar i{background:var(--ac)}
+/* pendientes: más tenues que el actual */
+.row.pen{color:var(--mut)}
+.row.pen .bar i{background:var(--line)}
+#ctl{flex:none;display:flex;flex-wrap:wrap;gap:.6em;align-items:center;justify-content:center;font-size:.55em;color:var(--mut);padding-top:.6em}
+button{font:inherit;padding:.4em .9em;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:.5em;cursor:pointer;opacity:.85}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700;opacity:1}
+input[type=time],input[type=number]{font:inherit;padding:.2em .4em;border:1px solid var(--line);border-radius:.4em;background:transparent;color:var(--fg)}
+input[type=number]{width:4em}
+#cfgp{display:none;position:fixed;inset:0;background:var(--bg);padding:3vh 4vw;overflow:auto;z-index:5;font-size:.7em}
+#cfgp.on{display:block}
+#cfg label{display:block;margin:.5em 0}
+</style></head><body>
+<header><div id="mainlbl">…</div><div id="main" class="tn">--:--</div></header>
+<div id="alert"></div>
+<div id="tb"></div>
+<div id="ctl">
+ <button class="p" id="bAj">Empezar (ajustado)</button>
+ <button id="bMan">Empezar (manual)</button>
+ <label>inicio <input type="time" id="tIni"></label>
+ <button id="bPau">Pausa</button>
+ <button id="bRes">Reiniciar</button>
+ <button id="bTema">Fondo oscuro</button>
+ <button id="bAju">Ajustes</button>
+ <span id="msg"></span>
+</div>
+<div id="cfgp"><h3>Tiempos por ejercicio</h3><p>Base 45 min; se reescalan al tiempo hasta el timbre (fuera de horario lectivo = modo prueba de 50 min).</p><div id="cfg"></div>
+ <button id="bSave">Guardar</button> <button id="bDef">Valores por defecto</button> <button id="bCerrar">Cerrar</button> <span id="tot"></span></div>
+<script>
+/* "b" = momento real del timbre de fin (2 min tarde en 1.ª, 3.ª y 5.ª; exacto en 10:15, 12:20 y 14:25) */
+const PER=[["08:30","09:22"],["09:25","10:15"],["10:35","11:27"],["11:30","12:20"],["12:40","13:32"],["13:35","14:25"]];
+const PRUEBA=50;
+const DEF=[["Ejercicio 1",6],["Ejercicio 2",2],["Ejercicio 3",4],["Ejercicio 4",3],["Ejercicio 5",4],["Ejercicio 6",5],["Ejercicio 7",3],["Ejercicio 8",9],["Ejercicio 9",4],["Revisión final",5]];
+const AVISOS=[1800,900,300]; /* segundos que quedan */
+const KS='ritmoMtUD3_2AB_estado',KC='ritmoMtUD3_2AB_min';
+const $=id=>document.getElementById(id);
+const sim=new URLSearchParams(location.search).get('sim');
+let off=0;
+if(sim){const[h,m,s]=sim.split(':').map(Number);const d=new Date();d.setHours(h,m,s||0,0);off=d-Date.now();}
+const now=()=>Date.now()+off;
+const hm=s=>{const[h,m]=s.split(':').map(Number);return h*3600+m*60};
+const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const f2=n=>String(n).padStart(2,'0');
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return f2(Math.floor(s/60))+':'+f2(s%60)};
+const clk=t=>{const d=new Date(t);return f2(d.getHours())+':'+f2(d.getMinutes())};
+let mins=DEF.map(e=>e[1]);
+try{const c=JSON.parse(localStorage.getItem(KC));if(c&&c.length===DEF.length)mins=c.map(Number)}catch(e){}
+let st=null;try{st=JSON.parse(localStorage.getItem(KS))}catch(e){}
+const save=()=>localStorage.setItem(KS,JSON.stringify(st));
+
+/* Avisos sonoros: suaves, sinusoidales. 30 min = 1 tono grave (recordatorio); 15 min = 2 tonos; 5 min = 3 tonos más agudos y algo más firmes. */
+let AC=null;
+function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC}
+function tono(f,t0,dur,vol){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,a.currentTime+t0+.04);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
+ o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+.05);}
+function aviso(i){window.__av=(window.__av||[]).concat(i);
+ if(i===0)tono(523,0,.7,.16);
+ else if(i===1){tono(659,0,.4,.22);tono(659,.55,.4,.22);}
+ else{tono(880,0,.3,.3);tono(880,.45,.3,.3);tono(880,.9,.45,.3);}}
+
+function nextBell(t){const d0=day0(t),s=(t-d0)/1000;
+ for(const[a,b]of PER){if(s<hm(a))return{at:d0+hm(a)*1000,txt:'Hasta la siguiente clase'};
+  if(s<hm(b))return{at:d0+hm(b)*1000,txt:'Hasta el timbre'};}
+ return null;}
+function endFor(t){const d0=day0(t),s=(t-d0)/1000;
+ for(const[a,b]of PER){if(s<hm(b))return d0+hm(b)*1000;}return null;}
+
+function start(manual){
+ audio();
+ const t=now();let ini=t;
+ if(manual){const v=$('tIni').value;if(!v){$('msg').textContent='Pon la hora de inicio.';return}
+  const[h,m]=v.split(':').map(Number);ini=day0(t)+(h*3600+m*60)*1000;}
+ let fin=endFor(ini),prueba=false;
+ const s0=(ini-day0(ini))/1000;
+ if(!fin||s0<hm(PER[0][0])){fin=ini+PRUEBA*60000;prueba=true;}
+ if(fin-ini<300000){$('msg').textContent='No hay tiempo útil (mín. 5 min).';return}
+ const rem=(fin-t)/1000;
+ st={ini,fin,pau:null,prueba,av:AVISOS.map(x=>rem<=x)};save();$('msg').textContent='';}
+
+function segs(){const tot=mins.reduce((a,b)=>a+b,0)*60;const k=(st.fin-st.ini)/1000/tot;
+ let c=0;return mins.map(m=>{const d=m*60*k;const o={a:c,b:c+d,d};c+=d;return o});}
+
+function build(){
+ $('tb').innerHTML=DEF.map((e,i)=>`<div class="row pen" id="r${i}"><span class="m"></span><span class="n">${e[0]}</span><span class="c tn"></span><div class="bar"><i></i></div></div>`).join('');
+ $('cfg').innerHTML=DEF.map((e,i)=>`<label>${e[0]} <input type="number" min="1" max="30" step="1" id="c${i}" value="${mins[i]}"></label>`).join('');
+ upTot();}
+function upTot(){const t=DEF.reduce((a,_,i)=>a+(Number($('c'+i).value)||0),0);$('tot').textContent='Total: '+t+' min';}
+
+function tick(){
+ const t=now();
+ let nb=nextBell(t);
+ if(st&&st.prueba&&t<st.fin)nb={at:st.fin,txt:'Modo prueba'};
+ if(nb){$('mainlbl').textContent=nb.txt;$('main').textContent=mmss((nb.at-t)/1000);}
+ else{$('mainlbl').textContent='Fuera del horario de clases';$('main').textContent='--:--';}
+ const rem=nb?(nb.at-t)/1000:9999,al=$('alert');
+ const warn=nb&&nb.txt!=='Hasta la siguiente clase'&&rem<=300;
+ document.body.classList.toggle('w',!!warn);
+ al.style.visibility=warn?'visible':'hidden';
+ al.textContent=rem<=60?'Último minuto · entrega':'Quedan menos de 5 minutos';
+ if(st&&st.av){const r=(st.fin-t)/1000;AVISOS.forEach((x,i)=>{if(!st.av[i]&&r<=x){st.av[i]=true;save();aviso(i);}});}
+const rows=DEF.map((_,i)=>$('r'+i));
+ const set=(r,cls,m,c,pc)=>{r.className='row '+cls;r.children[0].textContent=m;r.children[2].textContent=c;r.querySelector('i').style.width=pc+'%';};
+ $('bPau').textContent=st&&st.pau?'Reanudar':'Pausa';
+ if(!st){DEF.forEach((_,i)=>set(rows[i],'pen','○',mins[i]+' min',100));return;}
+ const S=segs(),ref=st.pau||t,e=(ref-st.ini)/1000;
+ S.forEach((s,i)=>{const r=rows[i];
+  if(e>=s.b)set(r,'done','✓','',0);
+  else if(e>=s.a)set(r,'cur','▶',mmss(s.b-e),(s.b-e)/s.d*100);
+  else set(r,'pen','○',mmss(s.d),100);});
+}
+$('bAj').onclick=()=>start(false);
+$('bMan').onclick=()=>start(true);
+$('bPau').onclick=()=>{if(!st)return;if(st.pau){st.ini+=now()-st.pau;st.pau=null}else st.pau=now();save();};
+$('bRes').onclick=()=>{st=null;localStorage.removeItem(KS);$('msg').textContent='';};
+$('bAju').onclick=()=>$('cfgp').classList.add('on');
+$('bCerrar').onclick=()=>$('cfgp').classList.remove('on');
+$('bTema').onclick=()=>document.body.classList.toggle('osc');
+$('cfg').addEventListener('input',upTot);
+$('bSave').onclick=()=>{mins=DEF.map((_,i)=>Math.max(1,Number($('c'+i).value)||1));localStorage.setItem(KC,JSON.stringify(mins));upTot();$('msg').textContent='Tiempos guardados.';};
+$('bDef').onclick=()=>{mins=DEF.map(e=>e[1]);localStorage.removeItem(KC);build();};
+$('tIni').value=clk(now());
+build();tick();setInterval(tick,250);
+</script></body></html>
