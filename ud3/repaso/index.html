@@ -96,12 +96,12 @@ const ah=id=>st.a[id]||(st.a[id]={n:0,ok1:0,ok:0,v:0});
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScLu_gna5Y_EeQ9amyW6dyhfYgile5bQbhMGSdqexY4SNM2HA/viewform?usp=pp_url&entry.159878024=';
 const hora=ms=>{const d=new Date(ms),z=x=>String(x).padStart(2,'0');return z(d.getMonth()+1)+z(d.getDate())+z(d.getHours())+z(d.getMinutes())};
 const sum=t=>{let h=5381;t='fpp'+t;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36)};
-/* Resumen para el formulario de deberes: REPASO*<app>.repaso*inicio*fin*aciertos por nivel ~ ítem!intentos!marca ~ … ~ código
+/* Resumen para el formulario de deberes: REPASO_CASA*<app>.repaso*inicio*fin*aciertos por nivel ~ ítem!intentos!marca ~ … ~ código
    marcas: A acierto a la primera · R resuelto después · X sin resolver · V ha visto la solución. Fechas MMDDhhmm. Sin nombre: lo escribe el alumno en el formulario. */
 function resumen(corto){
   const niv=[1,2,3].map(l=>{const it=DATA.filter(x=>x.lvl===l);return 'N'+l+' '+it.filter(x=>st['i'+x.id]).length+'/'+it.length}).join(' ');
   const filas=DATA.map(it=>{const x=st.a[it.id];if(!x||!(x.n||x.v))return'';return it.id+'!'+x.n+'!'+(x.n?(x.ok1?'A':x.ok?'R':'X'):'-')+(x.v?'V':'')}).filter(Boolean);
-  const cab=['REPASO','mt-ud3.repaso',st.t0?hora(st.t0):'-',hora(Date.now()),niv].join('*');
+  const cab=['REPASO_CASA','mt-ud3.repaso',st.t0?hora(st.t0):'-',hora(Date.now()),niv].join('*');
   const body=corto?'':'~'+filas.join('~');
   const t=cab+body;return t+'~'+sum(t)}
 

@@ -850,13 +850,8 @@ const DEB={
   sum(s){let h=5381;s='fpp'+s;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)},
   /* Resumen compacto: D1*<app>.<deberes>*grupo*-*inicio*fin ~ (sin nombre: el alumno lo escribe en el formulario) ~ ítem!intentos!marcas!primera respuesta fallada ~ … ~ código
      marcas: A acierto a la primera · R resuelto después · X sin resolver · P ha visto el procedimiento · M solución modelo comparada. Fechas: MMDDhhmm */
-  /* Clave de los números propios: nombre sin tildes, mayúsculas ni signos → número de 32 bits. El nombre no se guarda */
-  norm(t){t=String(t||'').toLowerCase();try{t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(_){}return t.replace(/[^a-z]+/g,' ').trim()},
-  /* Clave de los números = grupo + PRIMERA palabra del nombre escrito (+ una inicial suelta si la hay, para distinguir a dos con el mismo nombre en una clase).
-     «Nombre», «Nombre Apellido» y «Nombre Apellido Apellido2» dan la misma clave; «Nombre F» y «Nombre R» dan claves distintas. Devuelve '' si no se ha escrito nada. */
-  nombre(t,g){const w=DEB.norm(t).split(' ').filter(Boolean);if(!w.length)return'';
-    return String(g||'').replace(/[^A-Za-z]/g,'').slice(-1).toLowerCase()+' '+w[0]+(w[1]&&w[1].length===1?' '+w[1]:'')},
-  clave(n){let h=5381;const s='fpn'+n;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h||1},
+  /* Semilla de los números propios: aleatoria, a partir de la hora del dispositivo (con un poco de azar para que dos alumnos que empiezan en el mismo instante no coincidan). No depende del nombre ni de ningún dato del alumno. Número de 32 bits distinto de 0 */
+  semilla(){let h=((Date.now()%4294967296)^Math.floor(Math.random()*4294967296))>>>0;h=Math.imul(h^(h>>>16),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;h=(h^(h>>>16))>>>0;return h||1},
   /* Resumen D2 (deberes con números propios): D2*<app>.<deberes>*grupo*clave*inicio*fin*segundos activos*táctil/wake lock (T/-, W/-)*zona mínima %ancho x %alto*pausas >5 min
      ~ ítem!intentos!marcas!s hasta la 1.ª respuesta!focos perdidos ≥5 s.segundos!ocultaciones.segundos!pegado (N/F/L/T o -)!primera respuesta fallada ~ … ~ código
      marcas: A/R/X y P como en D1, más C (copió texto de ese apartado). Gemelos: ítem + «g» (p. ej. 2cg) */
@@ -945,7 +940,7 @@ function deberes(did,sub){
   const d=debVisibles().find(x=>x.id===did);if(d)return sub==='sol'?deberesSol(d):deberesDia(d);
   limpia();ruta={ses:null,ap:'deberes'};setHash('deberes');
   app.innerHTML='<h1>Deberes</h1>'+
-   '<div class="card stack"><h2>Cómo funciona</h2><ol class="uso"><li>Haz los ejercicios en tu cuaderno, a mano.</li><li>Escribe aquí cada resultado y pulsa «Comprobar».</li><li>En los deberes con números propios, escribe primero tu nombre en la app: cada alumno tiene números distintos. El nombre no se guarda.</li>'+
+   '<div class="card stack"><h2>Cómo funciona</h2><ol class="uso"><li>Haz los ejercicios en tu cuaderno, a mano.</li><li>Escribe aquí cada resultado y pulsa «Comprobar».</li><li>En los deberes con números propios, la app te asigna tus números al abrirlos: cada alumno tiene números distintos y se guardan en este dispositivo.</li>'+
    '<li>Si fallas, sale una pista. Si vuelves a fallar, sale el procedimiento: repítelo en tu cuaderno.</li><li>Al terminar, pulsa «Entregar deberes». En el formulario que se abre, escribe tu correo electrónico y pulsa «Enviar».</li><li><b>Comprueba en tu correo que te ha llegado la copia del formulario.</b> Si no te llega, no has entregado: vuelve a enviarlo.</li><li>Cuando termina el plazo, se abren las soluciones.</li></ol></div>'+
    '<div class="card stack"><h2>Tu grupo</h2>'+identHTML()+'<p class="muted">Se guarda solo en este dispositivo. Tu nombre no se guarda: lo escribes en el formulario al entregar.</p></div>'+
    '<h2>Deberes por fecha</h2>'+
@@ -960,6 +955,7 @@ function deberes(did,sub){
 function deberesDia(d){
   limpia();ruta={ses:null,ap:'deberes'};setHash('deberes-'+d.id);
   const e=EST[d.id]||(EST[d.id]={ini:0,fin:0,it:{}});if(!e.it)e.it={};
+  if(d.gen&&!e.sd){e.sd=DEB.semilla();LS.set(APP.pre+'deb',EST)}
   debSemilla(d);
   const L=[];d.items.forEach(it=>{L.push(it);(d.gems||[]).filter(g=>g.par===it.id).forEach(g=>L.push(g))});
   const conClave=!d.gen||!!e.sd;
@@ -984,7 +980,7 @@ function deberesDia(d){
      (it.tipo==='info'?'<div class="dinfo">'+it.html+'</div>':it.tipo==='modelo'?'<div><button type="button" class="btn" data-ver>Ver solución</button></div><div class="fb sol" hidden>'+(it.proc||'')+'<label class="chk"><input id="deb-'+d.id+'-'+it.id+'" type="checkbox" data-m> La he comparado con la mía</label></div>'
       :(it.ayuda&&d.otro?'<p class="day"><button type="button" class="btn" data-ay>¿Por dónde empiezo?</button> <span class="dayt" hidden><b>Pista:</b> '+(it.pista||'')+'</span></p>':'')+'<form novalidate>'+(CAJA.html(it.tipo,it)?'<div class="cjw"><span>Tu respuesta</span>'+CAJA.html(it.tipo,it)+'</div>':'<label>'+DEB.campo[it.tipo]+((d.otro||d.sgn)?'<span class="cj-sgw" style="display:inline-flex;align-items:center;gap:.4em"><button type="button" class="btn cj-sg" data-sgt title="Cambiar el signo" aria-label="Cambiar el signo">±</button>':'')+'<input id="deb-'+d.id+'-'+it.id+'" type="text" autocomplete="off"'+((d.otro||d.sgn)?' inputmode="decimal" enterkeyhint="done"':'')+'>'+((d.otro||d.sgn)?'</span>':'')+'</label>'+((d.otro||d.sgn)?'<p class="muted dsgt">¿Resultado negativo? Escribe el número y pulsa <b>±</b> para ponerle el signo menos.</p>':''))+'<button class="btn pri" type="submit">Comprobar</button></form><div class="fb" hidden></div>'+(d.otro?'<div class="dotro" hidden></div>':''))+
      '</section>').join('')+'</div>'
-    :'<div class="card"><p><b>Escribe tu nombre arriba, en «Tu nombre», para ver tus ejercicios.</b></p></div>')+
+    :'')+
    (d.sem&&conClave?semHTML:'')+
    '<div class="card stack"><h2>Entrega</h2><div id="deb-ent"></div><p id="deb-estado"></p>'+
    '<p class="presets"><a class="btn pri" id="deb-enviar" target="_blank" rel="noopener">Entregar deberes</a><button type="button" class="btn" id="deb-copiar">Copiar resumen</button></p><p id="deb-aviso" class="dfalta" hidden></p>'+
@@ -998,22 +994,13 @@ function deberesDia(d){
     te.innerHTML='<span class="dfila">'+debChip(d,s)+'</span>'+debPlazoHTML(d,s)+(v?'<button type="button" class="dsol" id="deb-vs">VER SOLUCIONES</button>':'');
     en.innerHTML=debEntHTML(d,s);en.hidden=!en.innerHTML;
     const b=$('#deb-vs');if(b)b.onclick=()=>deberes(d.id,'sol')};
-  /* Clave de los números propios: se escribe el nombre, se guarda solo la clave; no se puede cambiar después del primer «Comprobar» */
+  /* Números propios: la app asigna una semilla aleatoria la primera vez que se abre el deber y la guarda en este dispositivo */
   const AVT='<p class="muted">Mientras tienes abiertos estos deberes, la pantalla no se apaga y la app anota cuánto tardas en cada apartado y si sales de esta página (no ve lo que haces fuera). Esos datos van en tu resumen al entregar.</p>';
-  function pintaClave(){const c=$('#deb-clave');if(!c)return;
-    if(e.sd){const lock=debHechos(d)>0;
-      c.innerHTML='<h2>Tu nombre</h2><p>Cada alumno tiene números distintos. Los tuyos ya están puestos (clave <b>'+e.sd.toString(36)+'</b>).</p>'+
-        '<p class="muted">Si cambias de dispositivo, elige el mismo grupo y escribe el mismo nombre y te saldrán los mismos números.'+(lock?' Ya has empezado: los números no se pueden cambiar.':'')+'</p>'+
-        (lock?'':'<p><button type="button" class="btn" id="deb-otra">Me he equivocado al escribir mi nombre</button></p>')+AVT;
-      const b=$('#deb-otra');if(b)b.onclick=()=>{if(debHechos(d)>0)return;delete e.sd;LS.set(APP.pre+'deb',EST);deberesDia(d)};return}
-    c.innerHTML='<h2>Tu nombre</h2><form class="dclave" id="deb-nf" novalidate><label for="deb-nom">Escribe tu nombre<input id="deb-nom" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"></label><button class="btn pri" type="submit">Ver mis ejercicios</button></form>'+
-      '<p class="muted">Solo tu nombre, por ejemplo: Ana. Si en tu clase hay otra persona con tu mismo nombre, añade la inicial de tu primer apellido (por ejemplo: Ana B). Tu nombre no se guarda: solo sirve para que te salgan tus números, distintos de los de tus compañeros.</p><p id="deb-nmsg" class="dfalta" hidden></p>'+AVT;
-    $('#deb-nf').addEventListener('submit',ev=>{ev.preventDefault();const i=$('#deb-nom'),n=DEB.nombre(i.value,ALU.g),m=$('#deb-nmsg');
-      if(!ALU.g){m.textContent='Elige primero tu grupo (arriba, en «Tu grupo»).';m.hidden=false;return}
-      if(!n){m.textContent='Escribe tu nombre.';m.hidden=false;return}
-      e.sd=DEB.clave(n);i.value='';LS.set(APP.pre+'deb',EST);deberesDia(d)})}
+  function pintaClave(){const c=$('#deb-clave');if(!c||!e.sd)return;
+    c.innerHTML='<h2>Tus números</h2><p>Cada alumno tiene números distintos. Los tuyos ya están puestos (clave <b>'+e.sd.toString(36)+'</b>).</p>'+
+      '<p class="muted">Se guardan solo en este dispositivo: si cambias de móvil u ordenador o borras los datos del navegador, te saldrán otros números y tendrás que empezar de nuevo.</p>'+AVT}
   function estado(){const h=debHechos(d);pintaTop();if(e.sd)pintaClave();
-    falta=!ALU.g?'Falta elegir tu grupo (arriba, en «Tu grupo»).':!conClave?'Falta escribir tu nombre (arriba, en «Tu nombre») para ver tus ejercicios.':!h?'Falta pulsar «Comprobar» en los apartados que hayas hecho (al menos uno).':d.sem&&!e.sem?'Falta marcar cómo te ha ido (semáforo «¿Cómo te ha ido?», justo antes de «Entrega»).':'';
+    falta=!ALU.g?'Falta elegir tu grupo (arriba, en «Tu grupo»).':!h?'Falta pulsar «Comprobar» en los apartados que hayas hecho (al menos uno).':d.sem&&!e.sem?'Falta marcar cómo te ha ido (semáforo «¿Cómo te ha ido?», justo antes de «Entrega»).':'';
     $('#deb-estado').textContent='Has comprobado '+h+' de '+debN(d)+' apartados.'+(falta?' '+falta:'');
     const a=$('#deb-enviar');if(falta)a.removeAttribute('href');else a.href=DEB.enlace(d,ALU,e);a.removeAttribute('aria-disabled');
     $('#deb-estado').className=falta?'dfalta':''
@@ -1056,7 +1043,7 @@ function deberesDia(d){
   $('#deb-volver').onclick=()=>deberes();
   $('#deb-enviar').addEventListener('click',ev=>{
     if(falta){ev.preventDefault();aviso(falta+(ALU.g?(conClave?(debHechos(d)?' Vuelve a pulsar «Entregar deberes» cuando lo tengas.':' Pulsa «Comprobar» en cada apartado que hayas rellenado y vuelve a pulsar «Entregar deberes».'):''):' Elígelo y vuelve a pulsar «Entregar deberes».'));
-      const t=!ALU.g?$('#deb-grupo'):!conClave?$('#deb-nom'):debHechos(d)&&d.sem&&!e.sem?$('.dsem'):([...app.querySelectorAll('.item')].find(s=>!s.hidden&&!s.querySelector('[disabled]')&&[...s.querySelectorAll('input')].some(i=>i.value.trim()))||app.querySelector('.item'));
+      const t=!ALU.g?$('#deb-grupo'):debHechos(d)&&d.sem&&!e.sem?$('.dsem'):([...app.querySelectorAll('.item')].find(s=>!s.hidden&&!s.querySelector('[disabled]')&&[...s.querySelectorAll('input')].some(i=>i.value.trim()))||app.querySelector('.item'));
       if(t)try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){t.scrollIntoView()}return}
     if(d.gen||d.fijo){DT.upd();ev.currentTarget.href=DEB.enlace(d,ALU,e);$('#deb-cod').value=DEB.resumen(d,ALU,e)}
     pintaTop();aviso('En el formulario: escribe tu correo electrónico y pulsa «Enviar». Después, abre tu correo y comprueba que te ha llegado la copia. Si no se ha abierto el formulario, pulsa «Copiar resumen» y pégalo tú.')});
@@ -1084,7 +1071,7 @@ function deberesSol(d){
   app.innerHTML='<div><p class="muted">Soluciones · '+d.titulo+'</p><h1>'+d.ref+'</h1><div class="stack"><span class="dfila">'+debChip(d,s)+'</span>'+debPlazoHTML(d,s)+'</div></div>'+
    '<p class="presets"><button type="button" class="btn" id="sol-dia">◀ Volver a los deberes de este día</button><button type="button" class="btn" id="sol-todos">◀ Todos los deberes</button></p>'+
    '<div class="card"><p>Compara con tu cuaderno. Pulsa cada apartado para ver el procedimiento. Si tu resultado no coincide, busca en qué paso cambia.</p>'+
-   (d.gen?(e.sd?'<p class="muted">Son las soluciones de tus números.</p>':'<p class="muted"><b>Estos no son tus números.</b> Para ver las soluciones de los tuyos, entra en los deberes y escribe tu nombre en «Tu nombre».</p>'):'')+'</div>'+
+   (d.gen?(e.sd?'<p class="muted">Son las soluciones de tus números.</p>':'<p class="muted"><b>Estos no son tus números.</b> Para ver las soluciones de los tuyos, entra primero en los deberes desde este dispositivo.</p>'):'')+'</div>'+
    '<div class="stack">'+L.map((it,k)=>(it.enun?'<p class="enun">'+it.enun+'</p>':'')+'<details class="dsl" data-k="'+k+'"><summary><span>'+(it.par?'Otro igual: ':'')+it.et+'</span>'+(debSolTxt(it)?'<span class="ans">= '+debSolTxt(it)+'</span>':'')+'</summary><div class="dpr"></div></details>').join('')+'</div>';
   $('#sol-dia').onclick=()=>deberesDia(d);$('#sol-todos').onclick=()=>deberes();
   app.querySelectorAll('.dsl').forEach(dt=>{const it=L[+dt.dataset.k],box=$('.dpr',dt);let hecho=false;
