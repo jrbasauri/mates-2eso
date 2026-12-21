@@ -9,7 +9,7 @@
 const {T}=window.UDH;
 const {pot:P,potC:PC}=UDH.L;
 
-/* Generador con semilla (mulberry32): mismo nombre y grupo → mismos números */
+/* Generador con semilla (mulberry32): la semilla es aleatoria (hora del dispositivo), guardada en el dispositivo */
 const rng=s=>()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
 const ent=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const pick=(r,L)=>L[Math.floor(r()*L.length)];
@@ -276,7 +276,7 @@ UDH.deber({id:'d2',titulo:('Bloque 3 y números pequeños'),ref:('Operaciones co
    Diseño (docente, 2/12/2026): el alumnado vuelve a hacer en la app lo que no se corrigió en clase y recibe feedback inmediato.
    2.ºA (d3a): ejercicios 8 a 16 (el 1-7 se corrigió en clase). 2.ºB (d3b): la hoja entera, ejercicios 1 a 15. Las dos hojas no son iguales
    (2.ºB no lleva el error de Marta, tiene 7 reglas y cambian el 7 y el 8f), por eso son dos deberes con grupos distintos.
-   Números FIJOS (la hoja es la misma para todo el grupo): sin «Hacer otro similar» y sin «Tu nombre». Casillas: «potn» (base y exponente con ±),
+   Números FIJOS (la hoja es la misma para todo el grupo): sin «Hacer otro similar» y sin semilla propia. Casillas: «potn» (base y exponente con ±),
    «num» y «frac» con ±; las explicaciones escritas de la hoja pasan a elegir una opción (+ un cálculo). Sin etiquetas de criterio ni «tipo examen».
    Evalúa 9.2 (entrega) y 9.1 (semáforo + frase). Solo en español.
    Cuentas verificadas por script independiente (test_d3.js). */
@@ -563,7 +563,7 @@ UDH.deber(Object.assign({id:'d3b',grupos:['2ºB'],titulo:'Corregir la RP del lun
  items:[].concat([R1],ej1(),ej2(),ej3(),[R2],ej4(),ej5(),ej6(),ej7B(),[R3],ej8('B'),ej9(),ej10(),[R4],ej11(),ej12(),ej13(),ej14(),[RC],cierre(15))},COMUN));
 })();
 /* D4 · Retrieval practice de B1-B4 + raíz cuadrada (5.1, 5.2 y, solo 2.ºA, 5.3). Mandados vie 11/12/2026, plazo dom 13/12/2026 23:59.
-   Números propios por alumno (semilla del nombre) con «Hacer otro similar». Cada apartado ataca un error típico con mensaje propio.
+   Números propios por alumno (semilla aleatoria) con «Hacer otro similar». Cada apartado ataca un error típico con mensaje propio.
    Criterio de cada tipo (interno, no se muestra): todos 1.2. Formativos: solo se registran 9.2 (entrega) y 9.1 (semáforo + frase).
    Valores evitados a propósito: radicandos 14, 20, 21; raíz exacta b∈{7,9,11-15}; raíz entera b 6-15 (solo en el apartado inverso b 6-9, que va al revés);
    (−b)ⁿ solo con n impar; sin raíz de fracción (no dada). Cuentas verificadas por script (d4_test.js). */
