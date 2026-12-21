@@ -679,7 +679,7 @@ if(!EST||typeof EST!=='object')EST={};
    Tiempo activo: página visible y con el foco; a partir de 5 min sin tocar nada deja de sumar (y cuenta una pausa).
    Salidas: pérdida de foco de 5 s o más (bc/bs) y página oculta (hc/hs); se anotan en el siguiente apartado que se comprueba.
    Copiar: en el apartado donde está lo seleccionado. Pegar: en el apartado donde se pega, con el tipo de lo pegado (N número · F fracción · L fórmula · T texto).
-   Además: táctil, mínima zona visible de la ventana (% de ancho x % de alto de la pantalla), pantalla siempre encendida (wake lock) y pausas de más de 5 min. */
+   Además: táctil, mínima zona visible de la ventana (% de ancho x % de alto de la pantalla), pantalla siempre encendida (wake lock: solo en el dispositivo, no se envía) y pausas de más de 5 min. */
 const DT={e:null,L:null,on:false,s0:0,li:0,off0:0,b0:0,h0:0,foc:true,vis:true,wl:null,
   start(e,L){DT.stop();DT.e=e;DT.L=L;const now=Date.now();
     if(!e.tp)e.tp={bc:0,bs:0,hc:0,hs:0,cp:0};
@@ -692,7 +692,7 @@ const DT={e:null,L:null,on:false,s0:0,li:0,off0:0,b0:0,h0:0,foc:true,vis:true,wl
     if(!on)DT.off0=now;else{if(DT.off0&&now-DT.off0>300000)DT.e.pz=(DT.e.pz||0)+1;DT.li=now}DT.on=on;DT.s0=now},
   zona(){const e=DT.e;if(!e)return;try{const sw=screen.width||innerWidth,sh=screen.height||innerHeight,w=Math.min(100,Math.round(100*innerWidth/sw)),h=Math.min(100,Math.round(100*innerHeight/sh));
     e.zw=e.zw===undefined?w:Math.min(e.zw,w);e.zh=e.zh===undefined?h:Math.min(e.zh,h)}catch(_){}},
-  lock(){try{if(navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{if(!DT.e){try{l.release()}catch(_){}return}DT.wl=l;DT.e.wl=1;DT.guarda()},()=>{})}catch(_){}},
+  lock(){try{if(navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{if(!DT.e){try{l.release()}catch(_){}return}DT.wl=l},()=>{})}catch(_){}},
   /* Al comprobar un apartado: recibe lo acumulado desde el último «Comprobar»; en el primer intento, también el tiempo activo que ha llevado (s) */
   marca(e,x){DT.upd();const p=e.tp||{};['bc','bs','hc','hs'].forEach(k=>{x[k]=(x[k]||0)+(p[k]||0)});if(p.cp)x.cp=1;
     if(x.n===1){x.ta=Math.round(((e.act||0)-(e.la||0))/1000);e.la=e.act||0}e.tp={bc:0,bs:0,hc:0,hs:0,cp:0}},
@@ -852,7 +852,7 @@ const DEB={
      marcas: A acierto a la primera · R resuelto después · X sin resolver · P ha visto el procedimiento · M solución modelo comparada. Fechas: MMDDhhmm */
   /* Semilla de los números propios: aleatoria, a partir de la hora del dispositivo (con un poco de azar para que dos alumnos que empiezan en el mismo instante no coincidan). No depende del nombre ni de ningún dato del alumno. Número de 32 bits distinto de 0 */
   semilla(){let h=((Date.now()%4294967296)^Math.floor(Math.random()*4294967296))>>>0;h=Math.imul(h^(h>>>16),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;h=(h^(h>>>16))>>>0;return h||1},
-  /* Resumen D2 (deberes con números propios): D2*<app>.<deberes>*grupo*clave*inicio*fin*segundos activos*táctil/wake lock (T/-, W/-)*zona mínima %ancho x %alto*pausas >5 min
+  /* Resumen D2 (deberes con números propios): D2*<app>.<deberes>*grupo*clave*inicio*fin*segundos activos*táctil (T/-) y un guion fijo (antes wake lock, ya no se envía)*zona mínima %ancho x %alto*pausas >5 min
      ~ ítem!intentos!marcas!s hasta la 1.ª respuesta!focos perdidos ≥5 s.segundos!ocultaciones.segundos!pegado (N/F/L/T o -)!primera respuesta fallada ~ … ~ código
      marcas: A/R/X y P como en D1, más C (copió texto de ese apartado). Gemelos: ítem + «g» (p. ej. 2cg) */
   resumen2(d,alu,e,corto){const I=e.it||{},z=v=>v===undefined||v===null?'-':v;
@@ -860,7 +860,7 @@ const DEB={
       return[it.id,x.n||0,(x.n?(x.ok1?'A':x.ok?'R':'X'):'-')+(x.p?'P':'')+(x.ay?'H':'')+(x.cp?'C':''),z(x.ta),corto===2?'-':(x.bc||0)+'.'+Math.round(x.bs||0),corto===2?'-':(x.hc||0)+'.'+Math.round(x.hs||0),corto===2?'-':x.pg||'-'].concat(!corto&&x.r?[x.r].concat(x.ec?[x.ec]:[]):[]).join('!')}).filter(Boolean);
     if(d.sem&&(e.sem||e.fr))filas.push(['SEM',e.sem||'-'].concat(!corto&&e.fr?[String(e.fr).replace(/[~!*#\s]+/g,'_').slice(0,60)]:[]).join('!'));
     const s=[['D2',APP_ID+'.'+d.id,String(alu.g||'').replace(/[^A-Za-z]/g,'').slice(-1)||'-',e.sd?e.sd.toString(36):'-',e.ini?DEB.hora(e.ini):'-',e.fin?DEB.hora(e.fin):'-',
-      Math.round((e.act||0)/1000),(e.tc?'T':'-')+(e.wl?'W':'-'),z(e.zw)+'x'+z(e.zh),e.pz||0].join('*')].concat(filas).join('~');
+      Math.round((e.act||0)/1000),(e.tc?'T':'-')+'-',z(e.zw)+'x'+z(e.zh),e.pz||0].join('*')].concat(filas).join('~');
     return s+'~'+DEB.sum(s)},
   resumen(d,alu,e,corto){
     e=e||{it:{}};
@@ -995,7 +995,7 @@ function deberesDia(d){
     en.innerHTML=debEntHTML(d,s);en.hidden=!en.innerHTML;
     const b=$('#deb-vs');if(b)b.onclick=()=>deberes(d.id,'sol')};
   /* Números propios: la app asigna una semilla aleatoria la primera vez que se abre el deber y la guarda en este dispositivo */
-  const AVT='<p class="muted">Mientras tienes abiertos estos deberes, la pantalla no se apaga y la app anota cuánto tardas en cada apartado y si sales de esta página (no ve lo que haces fuera). Esos datos van en tu resumen al entregar.</p>';
+  const AVT='<p class="muted">Mientras tienes abiertos estos deberes, la pantalla no se apaga y la app anota, para comprobar que el trabajo es tuyo y para mejorar la app: cuánto tardas en cada apartado, si copias o pegas texto, si sales de esta página o cambias de ventana, tus pausas largas, el tamaño de la ventana y si usas pantalla táctil (no ve lo que haces fuera). Esos datos van en tu resumen al entregar y no cambian tu nota por sí solos.</p>';
   function pintaClave(){const c=$('#deb-clave');if(!c||!e.sd)return;
     c.innerHTML='<h2>Tus números</h2><p>Cada alumno tiene números distintos. Los tuyos ya están puestos (clave <b>'+e.sd.toString(36)+'</b>).</p>'+
       '<p class="muted">Se guardan solo en este dispositivo: si cambias de móvil u ordenador o borras los datos del navegador, te saldrán otros números y tendrás que empezar de nuevo.</p>'+AVT}
