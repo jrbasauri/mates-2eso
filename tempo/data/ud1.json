@@ -1,0 +1,648 @@
+{
+ "n": 1,
+ "titulo": "Estadística",
+ "cerrada": true,
+ "bloques": [
+  {
+   "titulo": "Variables estadísticas",
+   "epigrafes": [
+    {
+     "id": "1",
+     "titulo": "Variables estadísticas"
+    },
+    {
+     "id": "1.1",
+     "titulo": "Población y muestra"
+    },
+    {
+     "id": "1.2",
+     "titulo": "Variable y valor"
+    },
+    {
+     "id": "1.3",
+     "titulo": "Tipos de variables"
+    }
+   ]
+  },
+  {
+   "titulo": "Frecuencias",
+   "epigrafes": [
+    {
+     "id": "2",
+     "titulo": "Frecuencias"
+    },
+    {
+     "id": "2.1",
+     "titulo": "Frecuencia absoluta y número total de datos"
+    },
+    {
+     "id": "2.2",
+     "titulo": "Frecuencia relativa"
+    }
+   ]
+  },
+  {
+   "titulo": "Tablas de frecuencias",
+   "epigrafes": [
+    {
+     "id": "3",
+     "titulo": "Tablas de frecuencias"
+    },
+    {
+     "id": "3.1",
+     "titulo": "Cómo se construye"
+    }
+   ]
+  },
+  {
+   "titulo": "Frecuencias acumuladas",
+   "epigrafes": [
+    {
+     "id": "4",
+     "titulo": "Frecuencias acumuladas"
+    },
+    {
+     "id": "4.1",
+     "titulo": "Qué es una frecuencia acumulada"
+    },
+    {
+     "id": "4.2",
+     "titulo": "Frecuencia absoluta acumulada"
+    },
+    {
+     "id": "4.3",
+     "titulo": "Frecuencia relativa acumulada"
+    }
+   ]
+  },
+  {
+   "titulo": "Medidas de centralización",
+   "epigrafes": [
+    {
+     "id": "5",
+     "titulo": "Medidas de centralización"
+    },
+    {
+     "id": "5.1",
+     "titulo": "Resumir los datos en un número"
+    },
+    {
+     "id": "5.2",
+     "titulo": "Media aritmética"
+    },
+    {
+     "id": "5.3",
+     "titulo": "Mediana"
+    },
+    {
+     "id": "5.4",
+     "titulo": "Moda"
+    },
+    {
+     "id": "5.5",
+     "titulo": "Rango o recorrido"
+    },
+    {
+     "id": "5.6",
+     "titulo": "Ejemplo resuelto"
+    }
+   ]
+  },
+  {
+   "titulo": "Gráficos estadísticos",
+   "epigrafes": [
+    {
+     "id": "6",
+     "titulo": "Gráficos estadísticos"
+    },
+    {
+     "id": "6.0",
+     "titulo": "Por qué representar gráficamente"
+    },
+    {
+     "id": "6.1",
+     "titulo": "Diagrama de barras"
+    },
+    {
+     "id": "6.2",
+     "titulo": "Diagrama de sectores"
+    },
+    {
+     "id": "6.3",
+     "titulo": "Polígono de frecuencias"
+    },
+    {
+     "id": "6.4",
+     "titulo": "Cómo se interpretan los gráficos"
+    },
+    {
+     "id": "6.5",
+     "titulo": "Datos agrupados en intervalos"
+    },
+    {
+     "id": "6.6",
+     "titulo": "Histograma"
+    },
+    {
+     "id": "6.7",
+     "titulo": "Polígono de frecuencias sobre un histograma"
+    }
+   ]
+  },
+  {
+   "titulo": "Calcular con la tabla de frecuencias",
+   "epigrafes": [
+    {
+     "id": "7",
+     "titulo": "Calcular con la tabla de frecuencias"
+    },
+    {
+     "id": "7.1",
+     "titulo": "Media aritmética desde la tabla"
+    },
+    {
+     "id": "7.2",
+     "titulo": "Mediana desde la tabla"
+    },
+    {
+     "id": "7.3",
+     "titulo": "Moda y rango"
+    }
+   ]
+  }
+ ],
+ "grupos": {
+  "2ºA": {
+   "sesiones": [
+    {
+     "fecha": "2026-09-11",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-14",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-15",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-16",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-18",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.1",
+       "estado": "dado"
+      },
+      {
+       "id": "5.2",
+       "estado": "dado"
+      },
+      {
+       "id": "5.3",
+       "estado": "dado"
+      },
+      {
+       "id": "5.4",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-21",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-22",
+     "tipo": [
+      "repaso",
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.4",
+       "estado": "dado"
+      },
+      {
+       "id": "5.5",
+       "estado": "dado"
+      },
+      {
+       "id": "5.6",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-23",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.0",
+       "estado": "dado"
+      },
+      {
+       "id": "6.1",
+       "estado": "dado"
+      },
+      {
+       "id": "6.2",
+       "estado": "dado"
+      },
+      {
+       "id": "6.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-25",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.3",
+       "estado": "dado"
+      },
+      {
+       "id": "6.5",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-28",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-29",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.5",
+       "estado": "dado"
+      },
+      {
+       "id": "6.6",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-30",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.4",
+       "estado": "dado"
+      },
+      {
+       "id": "6.6",
+       "estado": "dado"
+      },
+      {
+       "id": "6.7",
+       "estado": "dado"
+      },
+      {
+       "id": "7.1",
+       "estado": "dado"
+      },
+      {
+       "id": "7.2",
+       "estado": "dado"
+      },
+      {
+       "id": "7.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-02",
+     "tipo": [
+      "trabajo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-05",
+     "tipo": [
+      "trabajo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-06",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-07",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": []
+    }
+   ],
+   "estado": {
+    "1.1": "dado",
+    "1.2": "dado",
+    "1.3": "dado",
+    "2.1": "dado",
+    "2.2": "dado",
+    "3.1": "dado",
+    "4.1": "dado",
+    "4.2": "dado",
+    "4.3": "dado",
+    "5.1": "dado",
+    "5.2": "dado",
+    "5.3": "dado",
+    "5.4": "dado",
+    "5.5": "dado",
+    "5.6": "dado",
+    "6.0": "dado",
+    "6.1": "dado",
+    "6.2": "dado",
+    "6.3": "dado",
+    "6.4": "dado",
+    "6.5": "dado",
+    "6.6": "dado",
+    "6.7": "dado",
+    "7.1": "dado",
+    "7.2": "dado",
+    "7.3": "dado"
+   },
+   "examen": null
+  },
+  "2ºB": {
+   "sesiones": [
+    {
+     "fecha": "2026-09-11",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-14",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-15",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-16",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-18",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.1",
+       "estado": "dado"
+      },
+      {
+       "id": "5.2",
+       "estado": "dado"
+      },
+      {
+       "id": "5.3",
+       "estado": "dado"
+      },
+      {
+       "id": "5.4",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-21",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-22",
+     "tipo": [
+      "repaso",
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.4",
+       "estado": "dado"
+      },
+      {
+       "id": "5.5",
+       "estado": "dado"
+      },
+      {
+       "id": "5.6",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-23",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.0",
+       "estado": "dado"
+      },
+      {
+       "id": "6.1",
+       "estado": "dado"
+      },
+      {
+       "id": "6.2",
+       "estado": "dado"
+      },
+      {
+       "id": "6.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-25",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.3",
+       "estado": "dado"
+      },
+      {
+       "id": "6.5",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-28",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-09-29",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.5",
+       "estado": "dado"
+      },
+      {
+       "id": "6.6",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-09-30",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6.4",
+       "estado": "dado"
+      },
+      {
+       "id": "6.6",
+       "estado": "dado"
+      },
+      {
+       "id": "6.7",
+       "estado": "dado"
+      },
+      {
+       "id": "7.1",
+       "estado": "dado"
+      },
+      {
+       "id": "7.2",
+       "estado": "dado"
+      },
+      {
+       "id": "7.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-02",
+     "tipo": [
+      "trabajo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-05",
+     "tipo": [
+      "trabajo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-06",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-07",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": []
+    }
+   ],
+   "estado": {
+    "1.1": "dado",
+    "1.2": "dado",
+    "1.3": "dado",
+    "2.1": "dado",
+    "2.2": "dado",
+    "3.1": "dado",
+    "4.1": "dado",
+    "4.2": "dado",
+    "4.3": "dado",
+    "5.1": "dado",
+    "5.2": "dado",
+    "5.3": "dado",
+    "5.4": "dado",
+    "5.5": "dado",
+    "5.6": "dado",
+    "6.0": "dado",
+    "6.1": "dado",
+    "6.2": "dado",
+    "6.3": "dado",
+    "6.4": "dado",
+    "6.5": "dado",
+    "6.6": "dado",
+    "6.7": "dado",
+    "7.1": "dado",
+    "7.2": "dado",
+    "7.3": "dado"
+   },
+   "examen": null
+  }
+ }
+}
