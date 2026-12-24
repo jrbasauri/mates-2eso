@@ -1,0 +1,20 @@
+{
+ "asignatura": "Matemáticas 2.º ESO",
+ "uds": [
+  {
+   "n": 1,
+   "titulo": "Estadística",
+   "app": null
+  },
+  {
+   "n": 2,
+   "titulo": "Fracciones y decimales",
+   "app": null
+  },
+  {
+   "n": 3,
+   "titulo": "Potencias y raíz cuadrada",
+   "app": "ud3/"
+  }
+ ]
+}

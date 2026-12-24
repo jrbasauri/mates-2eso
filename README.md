@@ -6,3 +6,8 @@ Para añadir una unidad: copiar `ud3/` como `udN/`, sustituir `config.js` y los 
 Al cambiar archivos de una unidad, subir el parámetro `?v=` de sus `<script>` y `<link>` para evitar la caché.
 
 Prueba local: `python3 -m http.server` en esta carpeta.
+
+## Qué hemos dado (`tempo/`)
+
+`tempo/index.html` no contiene datos. Lee `tempo/data/indice.json` y un `tempo/data/udN.json` por unidad, con una lista cerrada de campos.
+Los archivos de `tempo/data/` se generan fuera de este repositorio y pasan un control de datos personales antes de subirse: no se editan a mano.
