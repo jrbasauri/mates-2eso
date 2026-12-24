@@ -8,14 +8,12 @@
 (function(){
 'use strict';
 const {C}=window.UDH;
-const {L1,hid,tb,col,pot:P,potC:PC,tarjetas}=UDH.L;
+const {L1,hid,tb,col,pot:P,potC:PC,tarjetas,OK,NO,MU}=UDH.L;
 const cB=h=>col('base',h),cE=h=>col('exp',h);
-const OK=h=>'<span style="color:var(--ok);font-weight:700">'+h+'</span>',NO=h=>'<span style="color:var(--no);font-weight:700">'+h+'</span>';
 /* Potencia de una potencia: (5²)⁴, con la base azul y los dos exponentes naranjas */
 const PP=(b,n,m,a,z)=>(a||'(')+PC(b,n)+(z||')')+'<sup>'+cE(m)+'</sup>';
 const FR=(n,d)=>'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .35em"><span style="padding:0 .4em;border-bottom:3px solid currentColor">'+n+'</span><span style="padding:0 .4em">'+d+'</span></span>';
 const X=h=>'<s style="text-decoration-thickness:3px;text-decoration-color:var(--no)">'+h+'</s>';
-const MU=h=>'<p class="muted">'+h+'</p>';
 
 const COP=['3.1.1 Producto de la misma base','3.2.1 Cociente de la misma base','3.3.1 Potencia de una potencia','3.4.1 Potencia de un producto o de un cociente'];
 /* Índice del bloque (opción D, numeración de la app): 1 y 2 encendidos, 3 en curso, 3b «Exponente negativo», 4 «Potencias de fracciones», 5-6 y 7 apagados */

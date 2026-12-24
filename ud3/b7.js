@@ -8,16 +8,11 @@
 (function(){
 'use strict';
 const {C,CP,T}=window.UDH;
-const {hid,tb,col,potC:PC,tarjetas,debT}=UDH.L;
-const OK=h=>'<span style="color:var(--ok);font-weight:700">'+h+'</span>',NO=h=>'<span style="color:var(--no);font-weight:700">'+h+'</span>';
-const RZ=x=>'<span style="white-space:nowrap">√<span style="border-top:.08em solid currentColor;padding:0 .08em">'+x+'</span></span>';
-const RZB=x=>'<span style="display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle"><span style="display:inline-block;font-size:1.25em;line-height:1;transform:scaleY(1.75);transform-origin:50% 55%;margin-right:-.06em">√</span><span style="display:inline-flex;align-items:center;border-top:.07em solid currentColor;padding:.06em .1em 0">'+x+'</span></span>';
+const {hid,tb,col,potC:PC,tarjetas,debT,OK,NO,MU,RZ,RZB,BOX}=UDH.L;
 const FR=(n,d)=>'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3em"><span style="padding:0 .35em .06em;border-bottom:3px solid currentColor">'+n+'</span><span style="padding:.14em .35em 0">'+d+'</span></span>';
 const HL=h=>'<span style="background:#fff4c2;border-radius:.2em;padding:0 .12em">'+h+'</span>';
-const MU=h=>'<p class="muted">'+h+'</p>';
 const LN=(h,s)=>'<p class="xl" style="margin:.35rem 0'+(s?';font-size:'+s:'')+'">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
-const BOX=h=>'<p class="box" style="font-size:1.5rem">'+h+'</p>';
 /* Etiqueta pequeña tras una expresión (qué operación se ha hecho) */
 const LB=h=>' <span class="muted" style="font-size:.75em;font-weight:400;white-space:nowrap">‹ '+h+' ›</span>';
 const L_PAR=('paréntesis'),L_POT=('potencias y raíces'),L_MD=('· y :'),L_SR=('+ y −');

@@ -10,11 +10,11 @@
 (function(){
 'use strict';
 const {C}=window.UDH;
-const {L1,hid,tb,col,pot:P,potC:PC,ES,tarjetas}=UDH.L;
+const {L1,hid,tb,col,pot:P,potC:PC,ES,tarjetas,OK,NO,MU,WRAP}=UDH.L;
+/* Extremos en magenta y medios en verde azulado (una fracción entre otra fracción) */
+const EX=h=>'<span style="color:#a21caf;font-weight:700">'+h+'</span>',ME=h=>'<span style="color:#0f766e;font-weight:700">'+h+'</span>';
 const cB=h=>col('base',h),cE=h=>col('exp',h);
-const OK=h=>'<span style="color:var(--ok);font-weight:700">'+h+'</span>',NO=h=>'<span style="color:var(--no);font-weight:700">'+h+'</span>';
 const FR=(n,d)=>'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .35em"><span style="padding:0 .4em;border-bottom:3px solid currentColor">'+n+'</span><span style="padding:0 .4em">'+d+'</span></span>';
-const MU=h=>'<p class="muted">'+h+'</p>';
 /* Base fraccionaria: paréntesis, signo opcional, numerador, barra y denominador en azul; exponente en naranja */
 const BF=(n,d,sg)=>cB('('+(sg||'')+FR(n,d)+')');
 const PF=(n,d,x,sg)=>BF(n,d,sg)+'<sup>'+cE(x)+'</sup>';
@@ -33,7 +33,6 @@ const MB='¿Misma base? ';
 const TAB=(L,r,st)=>{const H=['Potencia','Valor'];
   const rows=L.map((it,k)=>{const x=ES(L,k,r,st);return'<tr><td data-ek="'+k+'" class="l'+(x.act?' ud-hl':'')+'"><b style="font-size:1.9rem">'+it.q+'</b></td><td class="'+(x.act?'ud-hl':'')+'" style="font-size:1.9rem">'+hid(x.n>=1,it.pasos[0])+'</td></tr>'});
   return'<div class="scroll"><table class="t"><tr><th>'+H[0]+'</th><th>'+H[1]+'</th></tr>'+rows.join('')+'</table></div>'};
-const WRAP=(t,d)=>'<div style="display:flex;gap:2.2rem;align-items:flex-start;flex-wrap:wrap">'+t+'<div style="flex:1;min-width:19rem;align-self:flex-end">'+d+'</div></div>'; /* F4 23/11/2026: la conclusión baja junto a las últimas filas de la tabla, a las que se refiere (atención dividida) */
 
 UDH.bloque({id:'b3',etq:'Bloque 4 · Potencias de fracciones',etqCopia:'Al cuaderno',fecha:'Punto 4',titulo:'Potencias de fracciones',
  resumen:'Potencia de una fracción (se elevan numerador y denominador), signo de la potencia de una fracción y operaciones con base fraccionaria, con el exponente negativo de una fracción como cierre.',
@@ -162,7 +161,6 @@ UDH.bloque({id:'b3',etq:'Bloque 4 · Potencias de fracciones',etqCopia:'Al cuade
    /* 29/11/2026 · Una fracción entre otra fracción. FF: raya principal más larga y gruesa, a la altura del «=» (filas 1fr iguales).
       Extremos en magenta (EX) y medios en verde azulado (ME), siempre además con su nombre. */
    const FF=(n,d)=>'<span style="display:inline-grid;grid-template-rows:1fr auto 1fr;justify-items:center;vertical-align:middle;margin:0 .2em"><span style="align-self:end;padding:0 .8em .12em">'+n+'</span><span style="justify-self:stretch;height:4px;background:currentColor"></span><span style="align-self:start;padding:.12em .8em 0">'+d+'</span></span>';
-   const EX=h=>'<span style="color:#a21caf;font-weight:700">'+h+'</span>',ME=h=>'<span style="color:#0f766e;font-weight:700">'+h+'</span>';
    const TX=h=>'<p style="font-size:1.3rem;margin:.15rem 0">'+h+'</p>';
    const LN=h=>'<p class="xl" style="margin:.2rem 0">'+h+'</p>';
    const CAJA=(v,h)=>'<div style="border:1px solid var(--line);border-radius:.7rem;padding:.2rem .8rem;margin-bottom:.4rem'+(v?'':';visibility:hidden')+'">'+h+'</div>';
@@ -205,7 +203,6 @@ UDH.bloque({id:'b3',etq:'Bloque 4 · Potencias de fracciones',etqCopia:'Al cuade
 
   (()=>{
    const FF=(n,d)=>'<span style="display:inline-grid;grid-template-rows:1fr auto 1fr;justify-items:center;vertical-align:middle;margin:0 .2em"><span style="align-self:end;padding:0 .6em .12em">'+n+'</span><span style="justify-self:stretch;height:4px;background:currentColor"></span><span style="align-self:start;padding:.12em .6em 0">'+d+'</span></span>';
-   const EX=h=>'<span style="color:#a21caf;font-weight:700">'+h+'</span>',ME=h=>'<span style="color:#0f766e;font-weight:700">'+h+'</span>';
    const EM=EX('Extremos')+' arriba, '+ME('medios')+' abajo: ';
    const UNO='El entero lleva denominador 1: ';
    const Y=' y ';
