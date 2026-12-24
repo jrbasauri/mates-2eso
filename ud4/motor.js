@@ -924,6 +924,7 @@ function debBanner(){const d=debVisibles().find(debTiene);if(!d)return'';const s
   return'<div class="dban '+s.k+'"><span class="dbt">'+tit+'</span><span class="dbn">'+d.titulo+' · '+d.ref+'</span>'+debPlazoHTML(d,s)+debEntHTML(d,s)+
     '<span class="dacc"><button type="button" class="btn pri" data-dgo="'+d.id+'">'+(s.k==='ab'?'Hacer los deberes':'Abrir los deberes')+'</button>'+(v?'<button type="button" class="dsol" data-dsol="'+d.id+'">VER SOLUCIONES</button>':'')+'</span></div>'}
 function debHomeCard(){const V=debVisibles(),d=V.find(debTiene);
+  if(!DEBERES.length)return'';   /* sin deberes en la app: los del libro están en la portada de cada bloque */
   if(!d)return'<button type="button" class="card sesion" data-deb><span class="f">Para casa</span><span class="t">Deberes</span><span class="muted">'+(!ALU.g?'Elige tu grupo en «Deberes» para ver los tuyos.':V.length?'Comprueba tus resultados y entrega los deberes. Últimos: '+V[0].titulo+'.':'Todavía no hay deberes. Aquí aparecerán por fecha cuando se manden en clase.')+'</span></button>';
   const s=debEst(d),v=debVencido(d);
   return'<div class="card sesion dcard dhome '+s.k+'" data-deb role="button" tabindex="0"><span class="dtop"><span class="f">Para casa'+(s.k==='ab'?'<span class="dnuevo">NUEVO</span>':'')+'</span>'+debChip(d,s)+'</span><span class="t">Deberes</span>'+
@@ -1099,9 +1100,9 @@ function home(){
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>abrir(b.dataset.s));
   {const he=$('#home-ex',app);if(he)he.onclick=examen}
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>abrir(b.dataset.g,'guion'));
-  $('[data-deb]',app).onclick=ev=>{if(ev.target.closest('[data-dsol]'))return;deberes()};
+  if($('[data-deb]',app))$('[data-deb]',app).onclick=ev=>{if(ev.target.closest('[data-dsol]'))return;deberes()};
   app.querySelectorAll('[data-dsol]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();deberes(b.dataset.dsol,'sol')});
-  {const c=$('[data-deb]',app);c.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target===c){ev.preventDefault();deberes()}}}
+  {const c=$('[data-deb]',app);if(c)c.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target===c){ev.preventDefault();deberes()}}}
 }
 function abrir(sid,aid){
   const k=SESIONES.findIndex(s=>s.id===sid);if(k<0)return home();
