@@ -32,7 +32,7 @@ window.UDH.bloque({id:'b3',etq:'Bloque 3 · Operaciones con monomios',etqCopia:'
  pantallas:[
   {id:'b3-portada',sub:'portada',ep:'3.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 3. Operaciones con monomios',min:1,
    g:['Título del bloque en el cuaderno. Hoy van juntas la suma y el producto a propósito, para no confundirlos.'],
-   cuerpo:idxU('b3',COP)+MU('En el libro: pp. 80-81.')+'<p class="box"><b>Deberes</b> (libro): A80.8 (a, b, d, g, h) · A81.11 (b, c) · AF90.58</p>',
+   cuerpo:idxU('b3',COP)+MU('En el libro: pp. 80-81.')+'<p class="box"><b>Deberes</b> (libro): pág. 80, act. 8 (a, b, d, g, h) · pág. 81, act. 11 (b, c) · pág. 90, act. 58.</p>',
    nota:'Verificado: cuentas con código. Reserva de deberes: A80.9.'},
 
   {id:'b3-abre',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'¿Es lo mismo?',min:3,solo:1,

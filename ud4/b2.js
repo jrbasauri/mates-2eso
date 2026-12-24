@@ -30,7 +30,7 @@ window.UDH.bloque({id:'b2',etq:'Bloque 2 · Monomios',etqCopia:'Al cuaderno',fec
  pantallas:[
   {id:'b2-portada',sub:'portada',ep:'2.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 2. Monomios',min:1,
    g:['Página nueva en el cuaderno con el título del bloque. Hoy: qué es un monomio y cuándo dos monomios son semejantes.'],
-   cuerpo:idxU('b2',COP)+MU('En el libro: p. 79.')+'<p class="box"><b>Deberes</b> (libro): A79.5 (c, d, e, h) · A79.6 · AF90.52</p>',
+   cuerpo:idxU('b2',COP)+MU('En el libro: p. 79.')+'<p class="box"><b>Deberes</b> (libro): pág. 79, act. 5 (c, d, e, h) y 6 · pág. 90, act. 52.</p>',
    nota:'Verificado: cuentas con código. Reserva de deberes: A79.7.'},
 
   {id:'b2-abre',sub:'2.1',ep:'2.1',parte:1,kick:K21,titulo:'El volumen de una caja',min:4,solo:1,
