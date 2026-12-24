@@ -62,6 +62,9 @@ const abre=k=>leer('data/ud'+k+'.json').then(u=>{U=u;n=k;pinta();try{history.rep
 const foco=(id,k)=>{const b=document.querySelector(id+' [data-k="'+k+'"]');if(b)b.focus()};
 $('#grupos').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.k;try{localStorage.setItem('tempo-grupo',g)}catch(x){}pinta();foco('#grupos',g)};
 $('#uds').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.k).then(()=>foco('#uds',n))};
-leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)$/)||[])[1];return abre(i.uds.some(u=>u.n===+h)?+h:i.uds[i.uds.length-1].n)}).catch(fallo);
+leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)$/)||[])[1];if(i.uds.some(u=>u.n===+h))return abre(+h);
+  // Sin unidad en la dirección: la última que ya tenga clases
+  const hay=u=>Object.values(u.grupos).some(x=>x.sesiones.length),busca=k=>leer('data/ud'+i.uds[k].n+'.json').then(u=>hay(u)||!k?abre(u.n):busca(k-1));
+  return busca(i.uds.length-1)}).catch(fallo);
 })();
 </script></body></html>
