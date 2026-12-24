@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:">
-<link rel="icon" href="data:,"><title>Qué hemos dado · Matemáticas 2.º ESO</title>
+<link rel="icon" href="data:,"><title>Qué hemos dado y calendario · Matemáticas 2.º ESO</title>
 <style>
 :root{color-scheme:light;--az:#1d4ed8;--az2:#dbe5ff;--l:#d9dce6;--t:#111;--m:#555b6b;--v:#166534;--v2:#dcf3e3;--a:#854d0e;--a2:#fdf0c8;--r:#b42318}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7fb;color:var(--t)}
@@ -24,20 +24,32 @@ ol,ul{list-style:none;margin:0;padding:0}
 .n{color:var(--m);font-variant-numeric:tabular-nums;margin-right:6px}
 .e{align-self:start;white-space:nowrap;font-size:.875rem;border-radius:6px;padding:1px 8px;background:#eceef4;color:#3d4352}.e.dado{background:var(--v2);color:var(--v)}.e.medias{background:var(--a2);color:var(--a)}
 .pie{color:var(--m);font-size:.9rem}.error{color:var(--r);font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--l);margin:0 0 16px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;background:none;color:var(--m);font-weight:600}.tabs button[aria-selected=true]{color:var(--az);border-bottom-color:var(--az)}
+.aviso{border-left:4px solid #ca8a04;background:var(--a2);color:#5c3a06;border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.prox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:16px}.prox p{margin:0}.prox h2{margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.prox h2 span{font-weight:400;font-size:1rem;color:var(--m)}
+.solo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.solo input{width:20px;height:20px}
+.sem{margin-bottom:20px}.sem h2{margin-bottom:8px}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;line-height:1.4}.cal th,.cal td{border:1px solid var(--l);padding:8px;text-align:left;vertical-align:top;background:#fff}
+.cal thead th{background:#eceef4}.cal .g{width:4.6rem;font-size:1rem;vertical-align:middle;text-align:center}.cal td p{margin:0 0 3px;overflow-wrap:break-word}.cal .s{font-weight:700}.cal .hoy{box-shadow:inset 0 0 0 3px var(--az)}
+.k-dado{background:var(--v2)!important}.k-medias{background:var(--a2)!important}.k-repaso{background:var(--az2)!important}.k-examen{background:#fbd5d5!important}.k-off{background:#eceef4!important;color:var(--m)}.k-previsto{border-style:dashed!important}
+.ley{display:flex;flex-wrap:wrap;gap:8px}.ley li{border:1px solid var(--l);border-radius:6px;padding:2px 10px;font-size:.875rem}
+@media(max-width:760px){.cal,.cal tbody,.cal tr,.cal td{display:block}.cal thead,.cal .g,.cal tr.otro,.cal td.vacio{display:none}.cal td{margin-top:6px;border-radius:8px;font-size:1rem}.cal td:before{content:attr(data-d);display:block;color:var(--m);font-size:.875rem}}
 @media(min-width:1700px){html,body{font-size:20px}main{max-width:1560px}}
 </style></head><body><main>
 <a href="../">← Todas las unidades</a>
-<h1>Qué hemos dado en clase</h1>
+<h1>Qué hemos dado y calendario</h1>
 <div class="fila" id="grupos" role="group" aria-label="Grupo"></div>
 <div class="fila" id="uds" role="group" aria-label="Unidad"></div>
-<div id="vista" aria-live="polite"><p>Cargando…</p></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Vista"><button type="button" role="tab" id="t-cal" data-k="cal" aria-controls="vista">Calendario</button><button type="button" role="tab" id="t-dia" data-k="dia" aria-controls="vista">Día a día</button></div>
+<div id="vista" role="tabpanel" aria-live="polite"><p>Cargando…</p></div>
 <noscript><p class="error">Esta página necesita JavaScript.</p></noscript>
 </main><script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const G=['2ºA','2ºB'],TIPO={practica:'Práctica y repaso',repaso:'Repaso',trabajo:'Trabajo en equipo',examen:'Examen',sinclase:'Sin clase',festivo:'Festivo',sindetalle:'Clase sin detalle publicado'};
 const f=(s,o)=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('es-ES',o)},larga=s=>f(s,{weekday:'long',day:'numeric',month:'long'});
-let I,U,n,g=G[0];try{const x=localStorage.getItem('tempo-grupo');if(G.includes(x))g=x}catch(e){}
+let I,U,n,g=G[0],v='cal',solo=true;try{const x=localStorage.getItem('tempo-grupo');if(G.includes(x))g=x}catch(e){}
 const leer=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('no se encuentra '+p);return r.json()});
 const fallo=e=>{$('#vista').innerHTML='<p class="error" role="alert">No se han podido cargar los datos ('+esc(e.message)+'). Comprueba la conexión y vuelve a abrir la página.</p>'};
 const boton=(k,t,on)=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+on+'">'+esc(t)+'</button>';
@@ -45,7 +57,42 @@ function dia(s,tit){
   const eps=s.epigrafes.map(e=>'<p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+'</p>').join('');
   const tp=s.tipo.filter(t=>TIPO[t]).map(t=>'<p class="'+(/^(sin|fes)/.test(t)?'off':'')+'">'+TIPO[t]+'</p>').join('');
   return'<li class="dia"><time datetime="'+esc(s.fecha)+'"><b>'+f(s.fecha,{day:'numeric',month:'short'})+'</b>'+f(s.fecha,{weekday:'long'})+'</time><div>'+tp+eps+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></li>'}
+// Calendario: una tabla por semana con los dos grupos; en móvil, solo el grupo elegido y un día debajo de otro
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mas=(s,k)=>{const[y,m,d]=s.split('-');return iso(new Date(y,m-1,+d+k))},lunes=s=>{const[y,m,d]=s.split('-');return mas(s,-((new Date(y,m-1,d).getDay()+6)%7))};
+const mayus=t=>t[0].toUpperCase()+t.slice(1);
+function clases(x){ // sesiones dadas y previstas de un grupo, con su número de sesión (S)
+  const d=U.grupos[x],m={};let k=0;
+  [...d.sesiones,...d.previstas.map(s=>({...s,prev:true}))].forEach(s=>{m[s.fecha]={...s,s:/^(sinclase|festivo)$/.test(s.tipo[0])?0:++k}});return m}
+function estado(c,hoy){const t=c.tipo;
+  if(!c.s)return['off',''];
+  if(c.prev)return[t.includes('examen')?'examen':t[0]==='repaso'?'repaso':'previsto',c.fecha<hoy?'Sin registrar todavía':U.provisional&&t.includes('examen')?'Fecha provisional':'Prevista'];
+  if(t.includes('examen'))return['examen','Hecho'];if(t[0]==='sindetalle')return['off',''];
+  if(c.epigrafes.some(e=>e.estado==='medias'))return['medias','A medias'];return[t[0]==='repaso'?'repaso':'dado','Dada']}
+function texto(c,tit){const tp=c.tipo.filter(t=>TIPO[t]).map(t=>TIPO[t]+(t==='repaso'&&c.texto?': '+esc(c.texto):''));
+  return(c.s?'<p class="s">S'+c.s+(tp.length?' · '+tp.join(' · '):'')+'</p>':'<p>'+tp.join(' · ')+'</p>')+
+    c.epigrafes.map(e=>{const k=e.id||e;return'<p><span class="n">'+esc(k)+'</span>'+esc(tit[k]||'')+(e.estado==='medias'?' (a medias)':'')+'</p>'}).join('')}
+function calendario(tit){
+  const hoy=iso(new Date()),C={};G.forEach(x=>C[x]=clases(x));
+  const F=G.flatMap(x=>Object.keys(C[x])).sort();
+  if(!F.length)return'<section class="caja"><p>Todavía no hay fechas publicadas de esta unidad.</p></section>';
+  const S=[];for(let l=lunes(F[0]);l<=F[F.length-1];l=mas(l,7))S.push(l);
+  const L=lunes(hoy),ver=S.filter(l=>l>=L),parte=!U.cerrada&&ver.length&&ver.length<S.length,prev=G.some(x=>U.grupos[x].previstas.length);
+  const prox=G.map(x=>{const c=C[x][Object.keys(C[x]).sort().find(d=>d>=hoy&&C[x][d].s)];if(!c)return'';
+    return'<section class="caja"><h2>'+x.replace('º','.º ')+'<span>'+(c.fecha===hoy?'Hoy':'Próxima clase: '+larga(c.fecha))+'</span></h2>'+texto(c,tit)+'</section>'}).join('');
+  return(prev&&U.provisional?'<p class="aviso"><b>Fechas provisionales.</b> Las próximas clases, los repasos y el examen pueden cambiar.</p>':'')+
+    (prox?'<div class="prox">'+prox+'</div>':'')+
+    (parte?'<label class="solo"><input type="checkbox" id="solo"'+(solo?' checked':'')+'>Solo desde esta semana</label>':'')+
+    (parte&&solo?ver:S).map(l=>{const D=[0,1,2,3,4].map(k=>mas(l,k));
+      return'<section class="sem"><h2>Semana del '+f(l,{day:'numeric',month:'long'})+'</h2><table class="cal"><thead><tr><th class="g" scope="col">Grupo</th>'+D.map(d=>'<th scope="col">'+mayus(f(d,{weekday:'long'}))+' '+f(d,{day:'numeric',month:'numeric'})+'</th>').join('')+'</tr></thead><tbody>'+
+        G.map(x=>'<tr class="'+(x===g?'':'otro')+'"><th class="g" scope="row">'+x.replace('º','.º ')+'</th>'+D.map((d,k)=>{
+          const c=C[x][d],fe=I.festivos[d],dd=' data-d="'+mayus(f(d,{weekday:'long',day:'numeric',month:'long'}))+'"',h=d===hoy?' hoy':'';
+          if(!c)return'<td class="'+(fe?'k-off':(I.dias[x].includes(k+1)?'':'k-off ')+'vacio')+h+'"'+dd+'>'+(fe?'<p>'+esc(fe)+'</p>':'')+'</td>';
+          const e=estado(c,hoy);return'<td class="k-'+e[0]+h+'"'+dd+'>'+texto(c,tit)+(e[1]?'<p class="n">'+e[1]+'</p>':'')+(c.nota?'<p>'+esc(c.nota)+'</p>':'')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></section>'}).join('')+
+    '<ul class="ley" aria-label="Leyenda"><li class="k-dado">Dada</li><li class="k-medias">A medias</li><li class="k-repaso">Repaso</li><li class="k-examen">Examen</li>'+(prev?'<li class="k-previsto">Prevista</li>':'')+'<li class="k-off">Sin clase o sin detalle</li></ul>'+
+    '<p class="pie">S es el número de clase de la unidad en cada grupo.</p>'}
 function pinta(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===v));$('#vista').setAttribute('aria-labelledby','t-'+v);
   $('#grupos').innerHTML=G.map(x=>boton(x,x.replace('º','.º '),x===g)).join('');
   $('#uds').innerHTML=I.uds.map(u=>boton(u.n,'Unidad '+u.n,u.n===n)).join('');
   const d=U.grupos[g],app=I.uds.find(u=>u.n===n).app,tit={};U.bloques.forEach(b=>b.epigrafes.forEach(e=>tit[e.id]=e.titulo));
@@ -55,16 +102,19 @@ function pinta(){
     (d.examen?'<p>Examen<b>'+larga(d.examen)+'</b></p>':'')+
     (U.cerrada?'<p>Estado<b>Unidad terminada</b></p>':ult?'<p>Datos hasta<b>'+larga(ult)+'</b></p>':'')+
     (app&&/^ud\d+\/$/.test(app)?'<a class="app" href="../'+app+'">Repasar en la app</a>':'')+'</section>'+
-    '<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
+    (v==='cal'?calendario(tit):'<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
     '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id]);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+'</p><span class="e '+x[0]+'">'+x[1]+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
-    '<p class="pie">El número de cada punto es el del índice de la unidad.</p>'}
-const abre=k=>leer('data/ud'+k+'.json').then(u=>{U=u;n=k;pinta();try{history.replaceState(null,'','#ud'+k)}catch(e){}}).catch(fallo);
+    '<p class="pie">El número de cada punto es el del índice de la unidad.</p>');
+  const c=$('#solo');if(c)c.onchange=()=>{solo=c.checked;pinta();$('#solo').focus()};
+  try{history.replaceState(null,'','#ud'+n+(v==='dia'?'-dia':''))}catch(e){}}
+const abre=k=>leer('data/ud'+k+'.json').then(u=>{U=u;n=k;pinta()}).catch(fallo);
 const foco=(id,k)=>{const b=document.querySelector(id+' [data-k="'+k+'"]');if(b)b.focus()};
 $('#grupos').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.k;try{localStorage.setItem('tempo-grupo',g)}catch(x){}pinta();foco('#grupos',g)};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){v=b.dataset.k;pinta()}};
 $('#uds').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.k).then(()=>foco('#uds',n))};
-leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)$/)||[])[1];if(i.uds.some(u=>u.n===+h))return abre(+h);
-  // Sin unidad en la dirección: la última que ya tenga clases
-  const hay=u=>Object.values(u.grupos).some(x=>x.sesiones.length),busca=k=>leer('data/ud'+i.uds[k].n+'.json').then(u=>hay(u)||!k?abre(u.n):busca(k-1));
+leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)/)||[])[1];if(/-dia$/.test(location.hash))v='dia';if(i.uds.some(u=>u.n===+h))return abre(+h);
+  // Sin unidad en la dirección: la última que ya tenga clases o fechas publicadas
+  const hay=u=>Object.values(u.grupos).some(x=>x.sesiones.length||x.previstas.length),busca=k=>leer('data/ud'+i.uds[k].n+'.json').then(u=>hay(u)||!k?abre(u.n):busca(k-1));
   return busca(i.uds.length-1)}).catch(fallo);
 })();
 </script></body></html>

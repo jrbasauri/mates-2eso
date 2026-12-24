@@ -2,6 +2,7 @@
  "n": 1,
  "titulo": "Estadística",
  "cerrada": true,
+ "provisional": true,
  "bloques": [
   {
    "titulo": "Variables estadísticas",
@@ -378,6 +379,7 @@
      "epigrafes": []
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1": "dado",
     "1.2": "dado",
@@ -614,6 +616,7 @@
      "epigrafes": []
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1": "dado",
     "1.2": "dado",

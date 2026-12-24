@@ -21,5 +21,39 @@
    "titulo": "Expresiones algebraicas",
    "app": "ud4/"
   }
- ]
+ ],
+ "dias": {
+  "2ºA": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "2ºB": [
+   1,
+   2,
+   3,
+   5
+  ]
+ },
+ "festivos": {
+  "2026-10-12": "Festivo",
+  "2026-11-02": "Festivo",
+  "2026-12-07": "Festivo",
+  "2026-12-08": "Festivo",
+  "2026-12-23": "Vacaciones",
+  "2026-12-24": "Vacaciones",
+  "2026-12-25": "Vacaciones",
+  "2026-12-28": "Vacaciones",
+  "2026-12-29": "Vacaciones",
+  "2026-12-30": "Vacaciones",
+  "2026-12-31": "Vacaciones",
+  "2027-01-01": "Vacaciones",
+  "2027-01-04": "Vacaciones",
+  "2027-01-05": "Vacaciones",
+  "2027-01-06": "Vacaciones",
+  "2027-01-18": "Festivo",
+  "2027-02-18": "Festivo",
+  "2027-02-19": "Festivo"
+ }
 }
