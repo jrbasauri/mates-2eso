@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const {MU,idxU}=window.UDH.L;
-window.UDH.bloque({id:'b7',etq:'Bloque 7 · Programas de cálculo y problemas',etqCopia:'Al cuaderno',fecha:'Bloque 7',titulo:'Programas de cálculo y problemas',
+window.UDH.bloque({id:'b7',etq:'Bloque 7 · Programas de cálculo y problemas',etqCopia:'Al cuaderno',fecha:'pp. 92-95',titulo:'Programas de cálculo y problemas',
  resumen:'En preparación.',
  apartados:[['cuaderno','Cuaderno']],
  pantallas:[

@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const {MU,idxU}=window.UDH.L;
-window.UDH.bloque({id:'b4',etq:'Bloque 4 · Polinomios',etqCopia:'Al cuaderno',fecha:'Bloque 4',titulo:'Polinomios',
+window.UDH.bloque({id:'b4',etq:'Bloque 4 · Polinomios',etqCopia:'Al cuaderno',fecha:'p. 82',titulo:'Polinomios',
  resumen:'En preparación.',
  apartados:[['cuaderno','Cuaderno']],
  pantallas:[

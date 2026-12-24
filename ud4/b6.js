@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const {MU,idxU}=window.UDH.L;
-window.UDH.bloque({id:'b6',etq:'Bloque 6 · Igualdades notables',etqCopia:'Al cuaderno',fecha:'Bloque 6',titulo:'Igualdades notables',
+window.UDH.bloque({id:'b6',etq:'Bloque 6 · Igualdades notables',etqCopia:'Al cuaderno',fecha:'pp. 86 y 88',titulo:'Igualdades notables',
  resumen:'En preparación.',
  apartados:[['cuaderno','Cuaderno']],
  pantallas:[
