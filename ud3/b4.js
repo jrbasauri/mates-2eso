@@ -34,7 +34,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
   {id:'b4-portada',sub:'portada',ep:'-',parte:1,kick:'UD3 · Potencias y raíz cuadrada',titulo:'Bloque 3. Operaciones con potencias',min:1,
    g:['Página nueva en el cuaderno con el título «Bloque 3. Operaciones con potencias». Hoy, qué pasa cuando multiplicamos, dividimos o elevamos potencias. Bolígrafo en la mesa hasta «Al cuaderno».'],
    cuerpo:idx4()+MU('En el libro: punto 4 (págs. 62-63).'),
-   nota:'Verificado: sin cuentas (portada). Portada del bloque 3 de la app (opción D, 18/11/2026). Epígrafe 4 del libro (págs. 62-63): la referencia al libro conserva su número. Índice con la numeración de la app: 1 y 2 encendidos, 3 en curso con sus 4 copias, 3b «Exponente negativo y números muy pequeños» y 4 «Potencias de fracciones» apagados, «5-6» Raíz cuadrada y «7» Combinadas apagados. Cuaderno: página nueva con el título del bloque.'},
+   nota:'Verificado: cuentas con código. Portada del bloque 3 de la app (opción D, 18/11/2026). Epígrafe 4 del libro (págs. 62-63): la referencia al libro conserva su número. Índice con la numeración de la app: 1 y 2 encendidos, 3 en curso con sus 4 copias, 3b «Exponente negativo y números muy pequeños» y 4 «Potencias de fracciones» apagados, «5-6» Raíz cuadrada y «7» Combinadas apagados. Cuaderno: página nueva con el título del bloque.'},
 
   {id:'b4-abre',sub:'3.1',ep:'3.1',parte:1,marca:'3.1',kick:K41,titulo:'Dos potencias de base 2',min:3,solo:1,
    g:['Pregunta en la pizarra: 2 elevado a 5, por 2 elevado a 3. ¿Es 2 elevado a 8 o 2 elevado a 15? Votación a mano alzada, A o B, sin corregir; apunta cuántos votan cada opción.',
@@ -44,7 +44,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
      (r>=1?L1('('+cB('2 · 2 · 2 · 2 · 2')+') · ('+cB('2 · 2 · 2')+') = '+cB('2 · 2 · 2 · 2 · 2 · 2 · 2 · 2'))+'<p class="box">'+'Cuenta los factores: <b>5 + 3 = 8</b> factores iguales a 2.'+'</p>':'')+
      (r>=2?L1(P(2,5)+' · '+P(2,3)+' = '+OK(PC(2,8)+' = 256'))+'<p class="xl">'+NO(P(2,15)+' = 32 768')+' &nbsp;<span style="font-size:1.3rem">'+'no coincide: tendría 15 factores y solo hay 8'+'</span></p>':''),
    rev:['',''],
-   nota:'Verificado: 2⁵ · 2³ = 32 · 8 = 256 = 2⁸; 2¹⁵ = 32 768 ≠ 256; 5 + 3 = 8; 5 · 3 = 15 (origen del error de B). Criterios 1.2 y 8.1 (el porqué). Apertura con votación antes de la regla (plan §2), sin copia. Dónde es fácil equivocarse al explicar: anunciar «se suman los exponentes» antes de que cuenten los factores; el descubrimiento (8 doses) justifica la regla. La opción B (2¹⁵) es la multiplicación de exponentes, el error típico de la capa didáctica; no corregirla hasta contar.'},
+   nota:'Verificado: cuentas con código. Criterios 1.2 y 8.1 (el porqué). Apertura con votación antes de la regla (plan §2), sin copia. Dónde es fácil equivocarse al explicar: anunciar «se suman los exponentes» antes de que cuenten los factores; el descubrimiento (8 doses) justifica la regla. La opción B (2¹⁵) es la multiplicación de exponentes, el error típico de la capa didáctica; no corregirla hasta contar.'},
 
   {id:'b4-prod',sub:'3.1',ep:'3.1',parte:1,marca:'3.1.1',kick:K41,titulo:'Producto de la misma base',min:4,solo:1,
    g:['La regla, con la condición por delante: si la base es la misma, se deja la base y se suman los exponentes. Decid siempre «misma base»: sin esa condición la regla no vale.',
@@ -58,7 +58,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
    rev:['',''],cmin:3,
    cuad:C(COP[0],[['Producto de potencias',['<b>misma base</b> → se deja la base y se <b>suman</b> los exponentes',PC('a','n')+' · '+PC('a','m')+' = '+PC('a','n + m')]]],
      '<p class="xl">'+P(2,5)+' · '+P(2,3)+' = '+PC(2,8)+' &nbsp;<span class="muted" style="font-size:1rem">'+'(no '+P(2,15)+')'+'</span></p>'),
-   nota:'Verificado: 2² · 2³ = 4 · 8 = 32 = 2⁵; (−4)² · (−4) = 16 · (−4) = −64 = (−4)³; 2⁵ · 2³ = 256 = 2⁸ (no 2¹⁵ = 32 768). Criterio 1.2. Dónde es fácil equivocarse al explicar: (1) decir «se suman los exponentes» sin «si la base es la misma» (por eso la práctica siguiente trae 3² · 5³); (2) el exponente 1 invisible en (−4)² · (−4); (3) pedir la justificación: «¿por qué 2³ · 2⁴ es 2⁷? Explícalo sin decir *se suman*» (capa didáctica §6.2). Errores típicos: sumar bases (2³ · 2⁴ = 4⁷) y multiplicar exponentes cruzados. Ejemplos del libro (págs. 62-63). Copia 3.1.1, cmin 3 (F4, 23/11/2026). Cuaderno: aquí no se evalúa.'},
+   nota:'Verificado: cuentas con código. Criterio 1.2. Dónde es fácil equivocarse al explicar: (1) decir «se suman los exponentes» sin «si la base es la misma» (por eso la práctica siguiente trae 3² · 5³); (2) el exponente 1 invisible en (−4)² · (−4); (3) pedir la justificación: «¿por qué 2³ · 2⁴ es 2⁷? Explícalo sin decir *se suman*» (capa didáctica §6.2). Errores típicos: sumar bases (2³ · 2⁴ = 4⁷) y multiplicar exponentes cruzados. Ejemplos del libro (págs. 62-63). Copia 3.1.1, cmin 3 (F4, 23/11/2026). Cuaderno: aquí no se evalúa.'},
 
   (()=>{const S1=b=>'Misma base: '+cB(b),S2=h=>'Sumo: '+h;
    const L=[
@@ -72,7 +72,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
       'Repaso rápido de las cinco. Mirad el cuarto: el último 2 tiene un 1 invisible, 3 + 4 + 1 = 8. Y el quinto no se puede: 3² · 5³ no tiene misma base.'],
    cuerpo:(r,st)=>'<p class="preg">'+RES+'</p>'+tarjetas(L,r,st),
    rev:[''],
-   nota:'Verificado: 3⁴ · 3² = 3⁶; (−2)³ · (−2)⁴ = (−2)⁷; 10² · 10⁵ = 10⁷; 2³ · 2⁴ · 2 = 128 · 2 = 2⁸ (3 + 4 + 1 = 8); 3² · 5³ = 9 · 125 = 1 125, que no es una potencia de 3 ni de 5 con exponentes sumados. Criterio 1.2. Práctica guiada sin actividades del libro (se reservan para deberes): tarjeta por apartado, paso 1 «¿misma base?» y paso 2 «sumo»; el último no se puede. Dónde es fácil equivocarse al explicar: 3² · 5³ no es 15⁵ (ni 15²: aquí los exponentes también difieren; con exponente igual sí hay regla, es el punto 3.4). Error típico: 2³ · 2⁴ · 2 = 2⁷ (olvidar el exponente 1). Formativa: no se registra.'}})(),
+   nota:'Verificado: cuentas con código. Criterio 1.2. Práctica guiada sin actividades del libro (se reservan para deberes): tarjeta por apartado, paso 1 «¿misma base?» y paso 2 «sumo»; el último no se puede. Dónde es fácil equivocarse al explicar: 3² · 5³ no es 15⁵ (ni 15²: aquí los exponentes también difieren; con exponente igual sí hay regla, es el punto 3.4). Error típico: 2³ · 2⁴ · 2 = 2⁷ (olvidar el exponente 1). Formativa: no se registra.'}})(),
 
   {id:'b4-coc',sub:'3.2',ep:'3.2',parte:1,kick:K42,titulo:'Cociente de la misma base',min:4,solo:1,
    g:['3 elevado a 5 entre 3 elevado a 2, escrito como fracción: cinco treses arriba y dos abajo. ¿Qué pasa con los treses de arriba y de abajo? Que lo digan antes de pulsar.',
@@ -86,7 +86,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
      (r>=2?L1(PC('(−5)',3)+' : '+PC('(−5)',2)+' = '+PC('(−5)','3 − 2')+' = '+PC('(−5)',1)+' = −5')+'<p class="box" style="font-size:1.5rem">'+'Misma base: se deja la base y se <b>restan</b> los exponentes (por ahora, n ≥ m).'+'</p>'+L1(PC('a','n')+' : '+PC('a','m')+' = '+PC('a','n − m')):'')+
      (r>=3?L1(P(7,8)+' : '+P(7,2)+' = '+OK(PC(7,6))+' &nbsp;<span style="font-size:1.3rem">'+NO('≠ '+P(7,4))+' '+'(8 : 2 = 4: se restan, no se dividen)'+'</span>'):'')},
    rev:['','',''],
-   nota:'Verificado: 3⁵ : 3² = 243 : 9 = 27 = 3³ (5 − 2 = 3); (−5)³ : (−5)² = −125 : 25 = −5 = (−5)¹ (3 − 2 = 1); 7⁸ : 7² = 7⁶ y 7⁶ ≠ 7⁴ (8 : 2 = 4 es el error típico). Criterio 1.2. Sin copia en esta pantalla: la copia 3.2.1 va tras el exponente 0. Dónde es fácil equivocarse al explicar: (1) dividir los exponentes (8 : 2) en lugar de restarlos; (2) la regla n ≥ m: si n < m aparece el exponente negativo, que no se da en este bloque (el cierre deja la pregunta abierta); (3) otra vez decir «misma base». Los treses tachados son un apoyo visual: el resultado sale de la resta. No se usa la errata del ejemplo 9 del libro («productos» en el cociente).'},
+   nota:'Verificado: cuentas con código. Criterio 1.2. Sin copia en esta pantalla: la copia 3.2.1 va tras el exponente 0. Dónde es fácil equivocarse al explicar: (1) dividir los exponentes (8 : 2) en lugar de restarlos; (2) la regla n ≥ m: si n < m aparece el exponente negativo, que no se da en este bloque (el cierre deja la pregunta abierta); (3) otra vez decir «misma base». Los treses tachados son un apoyo visual: el resultado sale de la resta. No se usa la errata del ejemplo 9 del libro («productos» en el cociente).'},
 
   {id:'b4-cero',sub:'3.2',ep:'3.2',parte:1,marca:'3.2.1',kick:K42,titulo:'Exponente 0 y exponente 1',min:3,solo:1,
    g:['Pregunta: 5 a la cuarta entre 5 a la cuarta. Un número dividido entre sí mismo, ¿cuánto da? Que contesten antes de pulsar.',
@@ -99,7 +99,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
    rev:['',''],cmin:3,
    cuad:C(COP[1],[['Cociente de potencias',['<b>misma base</b> → se deja la base y se <b>restan</b> los exponentes (n ≥ m)',PC('a','n')+' : '+PC('a','m')+' = '+PC('a','n − m')]],['Exponentes 0 y 1',[PC('a',0)+' = 1 &nbsp;·&nbsp; '+PC('a',1)+' = a']]],
      '<p class="xl">'+P(7,8)+' : '+P(7,2)+' = '+PC(7,6)+' &nbsp;<span class="muted" style="font-size:1rem">'+'(no '+P(7,4)+')'+'</span></p><p class="xl">'+P(5,4)+' : '+P(5,4)+' = '+PC(5,0)+' = 1</p>'),
-   nota:'Verificado: 5⁴ : 5⁴ = 625 : 625 = 1 = 5⁴⁻⁴ = 5⁰; (−7)¹ = −7. Criterios 1.2 y 8.1 (el porqué de a⁰ = 1: dos caminos que deben coincidir). Dónde es fácil equivocarse al explicar: (1) 0⁰ no está definido y el libro no pone «a ≠ 0»: en pantalla solo hay bases distintas de 0 y en voz alta se dice «un número distinto de 0»; no afirmar que vale para todo número [VERIFICAR con la coordinación si lo precisa en el cuaderno]; (2) (−5)⁰ = 1 pero −5⁰ = −1 (contraste de B1): preparado, no va en pantalla; (3) el exponente 1 invisible. Copia 3.2.1, cmin 3: regla de la resta, a⁰ y a¹ y dos ejemplos (el contraste 7⁸ : 7² = 7⁶ y 5⁴ : 5⁴ = 5⁰ = 1).'},
+   nota:'Verificado: cuentas con código. Criterios 1.2 y 8.1 (el porqué de a⁰ = 1: dos caminos que deben coincidir). Dónde es fácil equivocarse al explicar: (1) 0⁰ no está definido y el libro no pone «a ≠ 0»: en pantalla solo hay bases distintas de 0 y en voz alta se dice «un número distinto de 0»; no afirmar que vale para todo número [VERIFICAR con la coordinación si lo precisa en el cuaderno]; (2) (−5)⁰ = 1 pero −5⁰ = −1 (contraste de B1): preparado, no va en pantalla; (3) el exponente 1 invisible. Copia 3.2.1, cmin 3: regla de la resta, a⁰ y a¹ y dos ejemplos (el contraste 7⁸ : 7² = 7⁶ y 5⁴ : 5⁴ = 5⁰ = 1).'},
 
   (()=>{const R=h=>'Resto: '+h;
    const L=[
@@ -112,7 +112,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
       'Repaso rápido. El tercero da exponente 0: vale 1. El cuarto tiene el 1 invisible: 4⁵ : 4¹, 5 − 1 = 4.'],
    cuerpo:(r,st)=>'<p class="preg">'+RES+'</p>'+tarjetas(L,r,st),
    rev:[''],
-   nota:'Verificado: 6⁷ : 6³ = 6⁴ (7 − 3 = 4); (−3)⁵ : (−3)² = (−243) : 9 = −27 = (−3)³; 9⁴ : 9⁴ = 9⁰ = 1; 4⁵ : 4 = 1 024 : 4 = 256 = 4⁴. Criterio 1.2. Sin actividades del libro (se reservan para deberes). Dónde es fácil equivocarse al explicar: en el segundo, el signo −27 sale de (−3)³ (exponente impar, contenido de B1); en el cuarto, el 1 invisible. Error típico: dividir exponentes (7 : 3). Formativa: no se registra.'}})(),
+   nota:'Verificado: cuentas con código. Criterio 1.2. Sin actividades del libro (se reservan para deberes). Dónde es fácil equivocarse al explicar: en el segundo, el signo −27 sale de (−3)³ (exponente impar, contenido de B1); en el cuarto, el 1 invisible. Error típico: dividir exponentes (7 : 3). Formativa: no se registra.'}})(),
 
   {id:'b4-potpot',sub:'3.3',ep:'3.3',parte:1,marca:'3.3.1',kick:K43,titulo:'Potencia de una potencia',min:4,solo:1,
    g:['(5 al cuadrado) elevado a 4. ¿Qué quiere decir? Cuatro factores iguales a 5 al cuadrado. Que lo digan antes de pulsar.',
@@ -125,7 +125,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
    rev:['',''],cmin:2,
    cuad:C(COP[2],[['Regla',['se deja la base y se <b>multiplican</b> los exponentes',PP('a','n','m')+' = '+PC('a','n · m')]]],
      '<p class="xl">'+PP(5,2,4)+' = '+PC(5,8)+'</p>'),
-   nota:'Verificado: (5²)⁴ = 25⁴ = 390 625 = 5⁸; 5² · 5² · 5² · 5² = 5⁸ (2 + 2 + 2 + 2 = 8 = 2 · 4). Criterio 1.2. Dónde es fácil equivocarse al explicar: (1) confundir con el producto de la misma base (se suman) y con (a · b)ⁿ del punto 3.4; (2) el desarrollo con cuatro factores es la justificación: sin él la regla «se multiplican» parece arbitraria; (3) 5²⁺²⁺²⁺² se lee como suma de cuatro exponentes, no como un exponente de cuatro cifras. Errores típicos: (5²)⁴ = 5⁶ (sumar) y 5²⁴ o 25⁴ (mal leídos). Copia 3.3.1, cmin 2.'},
+   nota:'Verificado: cuentas con código. Criterio 1.2. Dónde es fácil equivocarse al explicar: (1) confundir con el producto de la misma base (se suman) y con (a · b)ⁿ del punto 3.4; (2) el desarrollo con cuatro factores es la justificación: sin él la regla «se multiplican» parece arbitraria; (3) 5²⁺²⁺²⁺² se lee como suma de cuatro exponentes, no como un exponente de cuatro cifras. Errores típicos: (5²)⁴ = 5⁶ (sumar) y 5²⁴ o 25⁴ (mal leídos). Copia 3.3.1, cmin 2.'},
 
   (()=>{const M=h=>'Multiplico: '+h;
    const L=[
@@ -138,7 +138,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
       'Repaso rápido. El segundo lleva corchete: la base es (−2). El último da exponente 0: vale 1.'],
    cuerpo:(r,st)=>'<p class="preg">'+RES+'</p>'+tarjetas(L,r,st),
    rev:[''],
-   nota:'Verificado: (2³)² = 2⁶ (3 · 2 = 6); [(−2)²]³ = (−2)⁶ (2 · 3 = 6); (10⁴)³ = 10¹² (4 · 3 = 12); (3⁵)⁰ = 3⁰ = 1 (5 · 0 = 0). Criterio 1.2. VÁLVULA: si el 18/11 falta tiempo, esta pantalla se pasa al viernes (plan §9). Sin actividades del libro. Dónde es fácil equivocarse al explicar: [(−2)²]³ = (−2)⁶ = 64 (positivo, exponente par); no confundir con −2⁶. Los corchetes marcan el paréntesis interior; la base sigue siendo (−2). Formativa: no se registra.'}})(),
+   nota:'Verificado: cuentas con código. Criterio 1.2. VÁLVULA: si el 18/11 falta tiempo, esta pantalla se pasa al viernes (plan §9). Sin actividades del libro. Dónde es fácil equivocarse al explicar: [(−2)²]³ = (−2)⁶ = 64 (positivo, exponente par); no confundir con −2⁶. Los corchetes marcan el paréntesis interior; la base sigue siendo (−2). Formativa: no se registra.'}})(),
 
   (()=>{const OPT=[['A',PC(2,7),true,''],['B',PC(2,12),false,'has multiplicado los exponentes (3 · 4)'],['C',PC(4,7),false,'has multiplicado las bases (2 · 2)'],['D',PC(4,12),false,'has hecho las dos cosas']];
    return{id:'b4-bisagra',sub:'3.3',ep:'3.3',parte:1,kick:K43,titulo:'Pregunta bisagra',min:3,solo:1,
@@ -148,7 +148,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;max-width:62rem">'+OPT.map(o=>{const v=r>=1,st=v?(o[2]?'background:var(--ok-bg);border-color:var(--ok-line)':'background:var(--no-bg);border-color:var(--no)'):'border-color:var(--line)';
        return'<div style="border:2px solid;border-radius:.8rem;padding:.7rem 1rem;'+st+'"><p style="margin:0;font-size:2.2rem"><b>'+o[0]+')</b> '+o[1]+(v?' &nbsp;'+(o[2]?OK('✓'):NO('✗')):'')+'</p><p class="muted" style="margin:.2rem 0 0;font-size:1.1rem">'+hid(v,o[2]?'misma base: 3 + 4 = 7':o[3])+'</p></div>'}).join('')+'</div>',
    rev:[''],
-   nota:'Verificado: 2³ · 2⁴ = 8 · 16 = 128 = 2⁷; B 2¹² = 4 096 (3 · 4 = 12); C 4⁷ = 16 384 (2 · 2 = 4); D 4¹² = 16 777 216; solo A vale 128. Criterio 1.2. Pregunta bisagra del plan (capa didáctica §6.2): cada distractor es un error típico identificable (B multiplica exponentes, C multiplica bases, D ambos). Decisión: si falla más de 1/3, repaso el viernes antes de 3.4. Dónde es fácil equivocarse al explicar: no corregir antes de contar las letras; B es el error de la apertura (2¹⁵). Formativa: no se registra.'}})(),
+   nota:'Verificado: cuentas con código. Criterio 1.2. Pregunta bisagra del plan (capa didáctica §6.2): cada distractor es un error típico identificable (B multiplica exponentes, C multiplica bases, D ambos). Decisión: si falla más de 1/3, repaso el viernes antes de 3.4. Dónde es fácil equivocarse al explicar: no corregir antes de contar las letras; B es el error de la apertura (2¹⁵). Formativa: no se registra.'}})(),
 
   /* ---------- PARTE 2 · viernes 20/11 ---------- */
   {id:'b4-prodpot',sub:'3.4',ep:'3.4',parte:2,marca:'3.4.1',kick:K44,titulo:'Potencia de un producto o de un cociente',min:5,solo:1,
@@ -167,7 +167,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
    rev:['','',''],cmin:3,
    cuad:C(COP[3],[['Producto y cociente elevados',['se eleva <b>cada factor</b> al exponente','('+cB('a')+' · '+cB('b')+')<sup>'+cE('n')+'</sup> = '+PC('a','n')+' · '+PC('b','n'),'('+cB('a')+' : '+cB('b')+')<sup>'+cE('n')+'</sup> = '+PC('a','n')+' : '+PC('b','n')]]],
      '<p class="xl">('+cB('5')+' · '+cB('2')+')<sup>'+cE('4')+'</sup> = '+PC(5,4)+' · '+PC(2,4)+' = 10 000</p>'),
-   nota:'Verificado: (5 · 2)⁴ = 10⁴ = 10 000; 5⁴ · 2⁴ = 625 · 16 = 10 000; (6 : 2)³ = 3³ = 27; 6³ : 2³ = 216 : 8 = 27. Cambio F4 (23/11/2026): el cociente de la introducción pasa de (8 : (−4))³ a (6 : 2)³ para no juntar dos novedades (cociente y signo); la conclusión sale al completar la tabla; copia a cmin 3. Criterio 1.2. Dónde es fácil equivocarse al explicar: (1) la regla vale para productos y cocientes, NO para sumas: (2 + 3)² = 25 ≠ 2² + 3² = 13 (capa didáctica §7.3); no va en pantalla pero hay que decirlo; (2) si alguien prueba un cociente con negativo, el paréntesis: (−4)³ = −64, no −4³ (ya no está en pantalla); (3) en la lectura inversa (3⁴ · 2⁴ = 6⁴) hace falta el MISMO exponente. Los dos caminos del cociente se calculan antes de ver el resultado (pulsación aparte). Copia 3.4.1, cmin 3 (F4, 23/11/2026).'},
+   nota:'Verificado: cuentas con código. Cambio F4 (23/11/2026): el cociente de la introducción pasa de (8 : (−4))³ a (6 : 2)³ para no juntar dos novedades (cociente y signo); la conclusión sale al completar la tabla; copia a cmin 3. Criterio 1.2. Dónde es fácil equivocarse al explicar: (1) la regla vale para productos y cocientes, NO para sumas: (2 + 3)² = 25 ≠ 2² + 3² = 13 (capa didáctica §7.3); no va en pantalla pero hay que decirlo; (2) si alguien prueba un cociente con negativo, el paréntesis: (−4)³ = −64, no −4³ (ya no está en pantalla); (3) en la lectura inversa (3⁴ · 2⁴ = 6⁴) hace falta el MISMO exponente. Los dos caminos del cociente se calculan antes de ver el resultado (pulsación aparte). Copia 3.4.1, cmin 3 (F4, 23/11/2026).'},
 
   (()=>{const E=h=>'Elevo cada factor: '+h;
    const L=[
@@ -181,7 +181,7 @@ UDH.bloque({id:'b4',etq:'Bloque 3 · Operaciones con potencias',etqCopia:'Al cua
       'Repaso rápido. El cuarto: mismo exponente, se agrupan las bases. El quinto no se puede: no hay ni misma base ni mismo exponente.'],
    cuerpo:(r,st)=>'<p class="preg">'+RES+'</p>'+tarjetas(L,r,st),
    rev:[''],
-   nota:'Verificado: (3 · 5)² = 3² · 5² = 9 · 25 = 225; [(−2) · 5]³ = (−10)³ = −1 000 = (−2)³ · 5³ = (−8) · 125; (12 : 4)³ = 3³ = 27 = 12³ : 4³ = 1 728 : 64; 2⁴ · 5⁴ = (2 · 5)⁴ = 10⁴; 3² · 5³ = 1 125, no se agrupa (bases y exponentes distintos). Criterio 1.2. Sin actividades del libro (se reservan para deberes). Dónde es fácil equivocarse al explicar: el cuarto es la regla leída al revés y exige el MISMO exponente (2⁴ · 5³ no se agrupa); el quinto repite la trampa de 3.1 (3² · 5³), ahora con la razón completa. Formativa: no se registra.'}})(),
+   nota:'Verificado: cuentas con código. Criterio 1.2. Sin actividades del libro (se reservan para deberes). Dónde es fácil equivocarse al explicar: el cuarto es la regla leída al revés y exige el MISMO exponente (2⁴ · 5³ no se agrupa); el quinto repite la trampa de 3.1 (3² · 5³), ahora con la razón completa. Formativa: no se registra.'}})(),
 
 ]});
 })();

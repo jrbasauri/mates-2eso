@@ -33,7 +33,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
      (r>=1?L1('2 · 2 · 2 · 2 · 2 = <b>32</b> '+'capas'):'')+
      (r>=2?L1('2 · 2 · 2 · 2 · 2 = <b>'+P(2,5)+'</b>')+'<p class="muted">'+'Con 10 dobleces: '+P(2,10)+' = 1 024 '+'capas'+'.</p>':''),
    rev:['',''],
-   nota:'Verificado: 2⁵ = 32; 2¹⁰ = 1 024. Apertura con problema antes de la regla. Sin copia. Si sobra tiempo, contar en voz alta los dobleces 1 a 5 (2, 4, 8, 16, 32). Donde es fácil equivocarse al explicar: decir «multiplicar el 2 cinco veces» invita a contar multiplicaciones (hay 4) en lugar de factores (hay 5).'},
+   nota:'Verificado: cuentas con código. Apertura con problema antes de la regla. Sin copia. Si sobra tiempo, contar en voz alta los dobleces 1 a 5 (2, 4, 8, 16, 32). Donde es fácil equivocarse al explicar: decir «multiplicar el 2 cinco veces» invita a contar multiplicaciones (hay 4) en lugar de factores (hay 5).'},
 
   {id:'b1-def',sub:'1.1',ep:'1',parte:1,acs:'1.1.1',kick:K1,titulo:'Base y exponente',min:4,solo:1,
    g:['En 2 elevado a 5, el número grande, en azul, es la base: el factor que se repite. El número pequeño de arriba, en naranja, es el exponente: cuenta cuántos factores iguales hay. Ojo: factores, no multiplicaciones.',
@@ -50,7 +50,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
    rev:['',''],cmin:2,
    cuad:C('1.1.1 Potencia',[['Qué es',['Multiplicación de <b>factores iguales</b>: '+cB('base')+', el factor; '+cE('exponente')+', cuántos hay']]],
      '<p class="xl">'+PC('2','5')+' = <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:top">'+cB('2 · 2 · 2 · 2 · 2')+'<span style="align-self:stretch;height:.35em;border:2px solid;border-top:0;border-radius:0 0 .5em .5em"></span><span style="font-size:.55em">5 factores → '+cE('exponente 5')+'</span></span></p>'),
-   nota:'Verificado: (+3)² = 9; (−8)³ = −512; 7⁵ = 16 807 (los valores no se muestran: aquí solo se escribe la potencia). Colores: base azul y exponente naranja en la fórmula, en el texto, en la tabla y en la copia (verde y rojo quedan para correcto/incorrecto). Ejemplo 1 del libro (pág. 58). OJO al explicar: el libro dice en la pág. 58 que el exponente es «el número de veces que se multiplica ese número entero»; la app dice «cuántos factores iguales hay», porque la frase del libro lleva a contar multiplicaciones (en 3⁴ hay 4 factores y 3 multiplicaciones). Copia recortada el 10/11/2026 (copias mínimas en UD3 para dejar sitio a las RP de inicio): solo definición y un ejemplo; la lectura («al cuadrado», «al cubo») y la tabla del libro se dicen en voz alta y no se copian. Actividades 1 y 2 del libro (A58.1, A58.2).'},
+   nota:'Verificado: cuentas con código. Colores: base azul y exponente naranja en la fórmula, en el texto, en la tabla y en la copia (verde y rojo quedan para correcto/incorrecto). Ejemplo 1 del libro (pág. 58). OJO al explicar: el libro dice en la pág. 58 que el exponente es «el número de veces que se multiplica ese número entero»; la app dice «cuántos factores iguales hay», porque la frase del libro lleva a contar multiplicaciones (en 3⁴ hay 4 factores y 3 multiplicaciones). Copia recortada el 10/11/2026 (copias mínimas en UD3 para dejar sitio a las RP de inicio): solo definición y un ejemplo; la lectura («al cuadrado», «al cubo») y la tabla del libro se dicen en voz alta y no se copian. Actividades 1 y 2 del libro (A58.1, A58.2).'},
 
   (()=>{const L=[
      {q:'Escribe como potencia: 6 · 6 · 6',pasos:['Factor que se repite: '+cB('6'),'Cuántos hay: '+cE('3'),'= '+PC('6','3')]},
@@ -62,7 +62,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
       'Repaso rápido de las cuatro soluciones. Si alguien ha puesto 12 en la última, ha multiplicado la base por el exponente.'],
    cuerpo:(r,st)=>lista(L,r,st,'Resuelve uno a uno:'),
    rev:[''],
-   nota:'Verificado: 6³ = 216; (−2)³ = −8; 5⁶ = 15 625; 3⁴ = 81. Práctica guiada sin copia, un ejercicio cada vez con «Paso ▶» y el ejercicio en curso resaltado. Error típico 1 (capa didáctica): 3⁴ = 12, multiplicar base por exponente; se corrige escribiendo los factores antes del resultado. Error típico 2: contar mal los factores (5⁶ con cinco cincos; A57.1 b). Actividades A57.1, A58.2 y AF68.38 del libro.'}})(),
+   nota:'Verificado: cuentas con código. Práctica guiada sin copia, un ejercicio cada vez con «Paso ▶» y el ejercicio en curso resaltado. Error típico 1 (capa didáctica): 3⁴ = 12, multiplicar base por exponente; se corrige escribiendo los factores antes del resultado. Error típico 2: contar mal los factores (5⁶ con cinco cincos; A57.1 b). Actividades A57.1, A58.2 y AF68.38 del libro.'}})(),
 
   (()=>{const E=[1,2,3,4,5,6],f=v=>(v<0?'−':'+')+Math.abs(v);
    const L=E.map(n=>({q:P('(−2)',n),pasos:[f(Math.pow(-2,n)),n%2?'impar':'par']}));
@@ -76,7 +76,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
       '<div class="ud-tab ud-narrow">'+tb([['<th>'+H[0]+'</th><th>'+H[1]+'</th><th>'+H[2]+'</th>']].concat(L.map((it,k)=>['<td data-ek="'+k+'"'+cl(k)+'>'+it.q+'</td>','<td'+cl(k)+'>'+hid(S[k].n>=1,'<b>'+it.pasos[0]+'</b>')+'</td>','<td'+cl(k)+'>'+hid(S[k].n>=2,it.pasos[1])+'</td>'])))+'</div>'+
       (r>=1?'<p class="box">'+'Base <b>positiva</b> → potencia <b>positiva</b>.<br>Base <b>negativa</b> → exponente <b>par</b>: positiva · exponente <b>impar</b>: negativa.'+'</p>':'')},
    rev:[''],
-   nota:'Verificado: (−2)¹ … (−2)⁶ = −2, 4, −8, 16, −32, 64. Columna a columna con «Paso ▶» (valor, después par/impar); «Siguiente» destapa lo que falte y la regla. Representación «tabla de patrones» de la capa didáctica: el alumnado descubre la regla par/impar. Error típico: (−2)³ positivo, por generalizar (−2)² = 4. Sin copia: la regla va dentro de la copia 1.2.1. Ejemplo 2 del libro (pág. 58).'}})(),
+   nota:'Verificado: cuentas con código. Columna a columna con «Paso ▶» (valor, después par/impar); «Siguiente» destapa lo que falte y la regla. Representación «tabla de patrones» de la capa didáctica: el alumnado descubre la regla par/impar. Error típico: (−2)³ positivo, por generalizar (−2)² = 4. Sin copia: la regla va dentro de la copia 1.2.1. Ejemplo 2 del libro (pág. 58).'}})(),
 
   (()=>{const L=[
      {q:'<b>'+P('(−3)',4)+'</b>',pasos:['= (−3) · (−3) · (−3) · (−3)','exponente par'+' → <b>+81</b>']},
@@ -87,7 +87,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
    cuerpo:(r,st)=>lista(L,r,st,'¿Valen lo mismo?')+
      (r>=1?'<p class="box">'+'El exponente afecta <b>solo a lo que tiene justo delante</b>: el 3, o el paréntesis entero.'+'</p>':''),
    rev:[''],
-   nota:'Verificado: (−3)⁴ = 81; −3⁴ = −81. Recuadros «Ten en cuenta que» (pág. 58) y nota amarilla (pág. 59). Es el error MÁS persistente de la unidad (capa didáctica): reaparece en las combinadas. Donde es fácil equivocarse al explicar: leer «menos 3 a la cuarta» para los dos casos. Para −3⁴, «el opuesto de 3 a la cuarta»; para (−3)⁴, «menos tres, entre paréntesis, a la cuarta». Usar este contraste en las RP de inicio de varias sesiones.'}})(),
+   nota:'Verificado: cuentas con código. Recuadros «Ten en cuenta que» (pág. 58) y nota amarilla (pág. 59). Es el error MÁS persistente de la unidad (capa didáctica): reaparece en las combinadas. Donde es fácil equivocarse al explicar: leer «menos 3 a la cuarta» para los dos casos. Para −3⁴, «el opuesto de 3 a la cuarta»; para (−3)⁴, «menos tres, entre paréntesis, a la cuarta». Usar este contraste en las RP de inicio de varias sesiones.'}})(),
 
   (()=>{const L=[[P(3,2),'9','<b>+9</b> · base positiva'],[P('(−3)',3),'27','<b>−27</b> · base negativa, exponente impar'],[P('(−3)',4),'81','<b>+81</b> · base negativa, exponente par'],['−'+P(3,4),'81','<b>−81</b> · signo − delante, base 3']].map(x=>({q:x[0],pasos:[x[1],x[2]]}));
    return{id:'b1-valor',sub:'1.2',ep:'1',parte:1,acs:'1.2.1',kick:'1 · Valor de una potencia',titulo:'Cómo se calcula el valor',min:5,solo:1,ej:L,ejHasta:0,
@@ -102,7 +102,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
        ['Signo <b>−</b> si: base negativa y exponente impar, o <b>−</b> delante sin paréntesis']],
      '<p class="xl">'+P('(−3)',4)+' = <b>+81</b> &nbsp;<span class="muted" style="font-size:1rem">'+'(base −3, exponente par)'+'</span></p>'+
      '<p class="xl">−'+P(3,4)+' = <b>−81</b> &nbsp;<span class="muted" style="font-size:1rem">'+'(el − va delante: la base es 3)'+'</span></p>'),
-   nota:'Verificado: 3² = 9; (−3)³ = −27; (−3)⁴ = 81; −3⁴ = −81. Fila a fila con «Paso ▶» (paso 1 y paso 2), fila en curso resaltada. Procedimiento «Cómo se calcula el valor de la potencia de un número entero» (pág. 59), redactado en 2 pasos. El paso 2 añade el caso «signo − delante», que el libro trata en la nota amarilla aparte. Copia recortada el 10/11/2026 a lo mínimo: dos pasos cortos y el contraste (−3)⁴ = 81 / −3⁴ = −81 como ejemplo, que es el error más persistente (decisión del docente: cmin 3). Actividades A59.5, A59.6, A59.8 y A59.10 del libro.'}})(),
+   nota:'Verificado: cuentas con código. Fila a fila con «Paso ▶» (paso 1 y paso 2), fila en curso resaltada. Procedimiento «Cómo se calcula el valor de la potencia de un número entero» (pág. 59), redactado en 2 pasos. El paso 2 añade el caso «signo − delante», que el libro trata en la nota amarilla aparte. Copia recortada el 10/11/2026 a lo mínimo: dos pasos cortos y el contraste (−3)⁴ = 81 / −3⁴ = −81 como ejemplo, que es el error más persistente (decisión del docente: cmin 3). Actividades A59.5, A59.6, A59.8 y A59.10 del libro.'}})(),
 
   (()=>{const W={par:'par',impar:'impar',del:'− delante'};
    const L=[[P('(−2)',4),'16','+',W.par,'16'],[P('(−1)',7),'1','−',W.impar,'−1'],[P('(−7)',3),'343','−',W.impar,'−343'],['−'+P(7,3),'343','−',W.del,'−343'],[P('(−6)',2),'36','+',W.par,'36'],['−'+P(9,2),'81','−',W.del,'−81']]
@@ -115,7 +115,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 · Potencias',etqCopia:'Al cuaderno',fecha:'Pu
       (r>=1?'<p class="preg">'+'¿Qué es mayor: '+'<b>−'+P(2,3)+'</b> '+'o'+' <b>'+P('(−2)',3)+'</b>?</p>':'')+
       (r>=2?L1('−'+P(2,3)+' = <b>−8</b> &nbsp;&nbsp; '+P('(−2)',3)+' = <b>−8</b> → <b>'+'son iguales'+'</b>'):''),
    rev:['',''],
-   nota:'Verificado: (−2)⁴ = 16; (−1)⁷ = −1; (−7)³ = −343; −7³ = −343; (−6)² = 36; −9² = −81; −2³ = (−2)³ = −8. Seis apartados de A59.5 (a, c, e, g, h, i), corregidos uno a uno con «Paso ▶»: tarjeta por apartado, paso 1 (número sin signo) y paso 2 (signo y motivo) en líneas separadas con su número en un círculo, y el resultado junto al enunciado al terminar. La pregunta bisagra sale de la capa didáctica (6.2): detecta a quien responde por patrón («con paréntesis sale positivo») sin mirar el exponente. Formativa: no se registra.'}})(),
+   nota:'Verificado: cuentas con código. Seis apartados de A59.5 (a, c, e, g, h, i), corregidos uno a uno con «Paso ▶»: tarjeta por apartado, paso 1 (número sin signo) y paso 2 (signo y motivo) en líneas separadas con su número en un círculo, y el resultado junto al enunciado al terminar. La pregunta bisagra sale de la capa didáctica (6.2): detecta a quien responde por patrón («con paréntesis sale positivo») sin mirar el exponente. Formativa: no se registra.'}})(),
 
 ]});
 })();
