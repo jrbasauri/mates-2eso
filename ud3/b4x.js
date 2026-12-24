@@ -8,11 +8,9 @@
 (function(){
 'use strict';
 const {C,CP}=window.UDH;
-const {L1,hid,tb,col,pot:P,potC:PC,ES,tarjetas}=UDH.L;
+const {L1,hid,tb,col,pot:P,potC:PC,ES,tarjetas,OK,NO,MU,WRAP}=UDH.L;
 const cB=h=>col('base',h),cE=h=>col('exp',h);
-const OK=h=>'<span style="color:var(--ok);font-weight:700">'+h+'</span>',NO=h=>'<span style="color:var(--no);font-weight:700">'+h+'</span>';
 const FR=(n,d)=>'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .35em"><span style="padding:0 .4em;border-bottom:3px solid currentColor">'+n+'</span><span style="padding:0 .4em">'+d+'</span></span>';
-const MU=h=>'<p class="muted">'+h+'</p>';
 const NB=h=>h.replace(/ /g,'&nbsp;');
 /* Una sola tarjeta de pasos numerados (sin letra de apartado) */
 const STEPS=(L,k,r,st,sz)=>{const x=ES(L,k,r,st);
@@ -32,8 +30,6 @@ const PAT=(base,V,L,r,st)=>{const S=L.map((_,k)=>ES(L,k,r,st)),H=['Potencia','Pa
   const rows=V.map((v,i)=>fila(v[0],i?': '+base:'',v[1],'')).concat(L.map((it,k)=>fila(it.q,': '+base,hid(S[k].n>=1,it.pasos[0]),S[k].act?' ud-hl':'',k)));
   return'<div class="scroll"><table class="t"><tr><th>'+H[0]+'</th><th>'+H[1]+'</th><th>'+H[2]+'</th></tr>'+rows.join('')+'</table></div>'};
 
-/* Tabla a la izquierda y lo que se va destapando a la derecha (en móvil, debajo) */
-const WRAP=(t,d)=>'<div style="display:flex;gap:2.2rem;align-items:flex-start;flex-wrap:wrap">'+t+'<div style="flex:1;min-width:19rem;align-self:flex-end">'+d+'</div></div>'; /* F4 23/11/2026: la conclusión baja junto a las últimas filas de la tabla, a las que se refiere (atención dividida) */
 
 UDH.bloque({id:'b4x',etq:'Bloque 3b · Exponente negativo y números muy pequeños',etqCopia:'Al cuaderno',fecha:'Punto 3.5',titulo:'Exponente negativo y números muy pequeños',
  resumen:'Qué significa un exponente negativo (a⁻ⁿ = 1/aⁿ, con bases enteras), cómo escribir en notación científica un número menor que 1 y cómo operar con las reglas del punto 3 cuando sale un exponente negativo.',

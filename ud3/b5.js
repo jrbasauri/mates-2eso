@@ -11,20 +11,13 @@
 (function(){
 'use strict';
 const {C,CP,T}=window.UDH;
-const {hid,tb,col,potC:PC,tarjetas,debT}=UDH.L;
+const {hid,tb,col,potC:PC,tarjetas,debT,OK,NO,MU,RZ,RZB,BOX}=UDH.L;
 const cB=h=>col('base',h);
-const OK=h=>'<span style="color:var(--ok);font-weight:700">'+h+'</span>',NO=h=>'<span style="color:var(--no);font-weight:700">'+h+'</span>';
-/* Raíz cuadrada con la raya sobre el radicando */
-const RZ=x=>'<span style="white-space:nowrap">√<span style="border-top:.08em solid currentColor;padding:0 .08em">'+x+'</span></span>';
 const SQ=b=>PC(b,2),SN=b=>PC('(−'+b+')',2);
-const MU=h=>'<p class="muted">'+h+'</p>';
 const LN=(h,s)=>'<p class="xl" style="margin:.35rem 0'+(s?';font-size:'+s:'')+'">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:34em">'+h+'</p>';
-const BOX=h=>'<p class="box" style="font-size:1.5rem">'+h+'</p>';
 const NOEX=('no existe');
 const FR=(n,d)=>'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3em"><span style="padding:0 .35em .06em;border-bottom:3px solid currentColor">'+n+'</span><span style="padding:.14em .35em 0">'+d+'</span></span>';
-/* Raíz sobre una fracción (contenido alto): la raya va por encima de toda la fracción */
-const RZB=x=>'<span style="display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle"><span style="display:inline-block;font-size:1.25em;line-height:1;transform:scaleY(1.75);transform-origin:50% 55%;margin-right:-.06em">√</span><span style="display:inline-flex;align-items:center;border-top:.07em solid currentColor;padding:.06em .1em 0">'+x+'</span></span>';
 
 const COP=[('5.1.1 Raíz cuadrada exacta'),('5.2.1 Raíz entera y resto'),('5.3.1 Aproximación decimal por defecto'),('6.1.1 Raíz cuadrada de una fracción')];
 /* Índice del bloque: 1, 2, 3, 3b y 4 encendidos · 5 en curso con sus copias · 7 apagado */

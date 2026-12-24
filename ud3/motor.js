@@ -2120,7 +2120,7 @@ UDH.lang='es';
 UDH.T=o=>o==null?'':typeof o!=='object'?o:o.es;
 
 /* ===== LIBRERÍA DE PANTALLAS UD (canon v2, 10/11/2026). Generalizada desde el piloto UD3 Mt b1. Solo añade: no cambia nada de UD2. =====
-   El contenido la usa con: const {L1,hid,tb,idxB,pot,potC,col,fac,ES,PS,lista,tarjetas}=UDH.L;
+   El contenido la usa con: const {L1,hid,tb,idxB,pot,potC,col,fac,ES,PS,lista,tarjetas,OK,NO,MU,BOX,RZ,RZB,WRAP}=UDH.L;
    Colores con significado: APP.colores = {nombre:'#hex'} (UD3 Mt: base azul, exp naranja). */
 UDH.L=(()=>{
   const L1=h=>'<p class="xl">'+h+'</p>';
@@ -2147,7 +2147,16 @@ UDH.L=(()=>{
   /* Ejercicios para el tiempo de copia (alumnado con traducción): lista numerada y soluciones plegadas */
   /* Deberes del libro traducidos (alumnado con traducción): [[n.º de actividad, enunciado, [apartados…]], …] */
   const debT=L=>'<div class="ud-deb">'+L.map(x=>'<p class="ud-dq"><b>'+x[0]+'.</b> '+x[1]+'</p>'+(x[2]&&x[2].length?'<p class="ud-di">'+x[2].map((h,j)=>'<span><b>'+'abcdefghij'[j]+')</b> '+h+'</span>').join('')+'</p>':'')).join('')+'</div>';
-  return{L1,hid,tb,idxB,col,pot,potC,fac,ES,PS,lista,tarjetas,debT};
+  /* Texto y maquetación comunes a los bloques: correcto/incorrecto, texto atenuado y recuadro */
+  const OK=h=>'<span style="color:var(--ok);font-weight:700">'+h+'</span>',NO=h=>'<span style="color:var(--no);font-weight:700">'+h+'</span>';
+  const MU=h=>'<p class="muted">'+h+'</p>';
+  const BOX=h=>'<p class="box" style="font-size:1.5rem">'+h+'</p>';
+  /* Raíz cuadrada con la raya sobre el radicando; RZB, sobre una fracción (contenido alto): la raya va por encima de toda la fracción */
+  const RZ=x=>'<span style="white-space:nowrap">√<span style="border-top:.08em solid currentColor;padding:0 .08em">'+x+'</span></span>';
+  const RZB=x=>'<span style="display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle"><span style="display:inline-block;font-size:1.25em;line-height:1;transform:scaleY(1.75);transform-origin:50% 55%;margin-right:-.06em">√</span><span style="display:inline-flex;align-items:center;border-top:.07em solid currentColor;padding:.06em .1em 0">'+x+'</span></span>';
+  /* Tabla a la izquierda y lo que se va destapando a la derecha, junto a las últimas filas (en móvil, debajo) */
+  const WRAP=(t,d)=>'<div style="display:flex;gap:2.2rem;align-items:flex-start;flex-wrap:wrap">'+t+'<div style="flex:1;min-width:19rem;align-self:flex-end">'+d+'</div></div>';
+  return{L1,hid,tb,idxB,col,pot,potC,fac,ES,PS,lista,tarjetas,debT,OK,NO,MU,BOX,RZ,RZB,WRAP};
 })();
 Object.assign(UDH,{$,AP,C,CAJA,CP,Controls,DEBERES,EJ,EXT,F,FA,FB,Fc,M,MN,Player,Q,SESIONES,b3k,b3l,b3p,b3t,b3w,b3wl,b3y,b3z,bars,decTab,ejIrr,erres,ev,ex8Fan,exErrs,exFit,exGenComb,exGenComb2,exGenMcm,exGenProb,exGenProbResto,exGenProbTotal,exGenProd,exGenSig,exGenSimp,exGenSuma,exLn,exN,exPasos,exPick,exR,exStepsTxt,exprVal,fila,infoPant,ladder,leeFr,lista,nP,nT,nf,primosGrid,prod,pw,razon,sextos,shell,sob,tablaDiv,vf});UDH.vars={get MODO(){return MODO},set MODO(x){MODO=x},get activo(){return activo},set activo(x){activo=x},get exRnd(){return exRnd},set exRnd(x){exRnd=x}};
 })();
