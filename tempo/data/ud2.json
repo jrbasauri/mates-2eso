@@ -2,6 +2,7 @@
  "n": 2,
  "titulo": "Fracciones y decimales",
  "cerrada": true,
+ "provisional": true,
  "bloques": [
   {
    "titulo": "Repaso: divisibilidad",
@@ -451,6 +452,7 @@
      "epigrafes": []
     }
    ],
+   "previstas": [],
    "estado": {
     "R1": "dado",
     "R2": "dado",
@@ -774,6 +776,7 @@
      "epigrafes": []
     }
    ],
+   "previstas": [],
    "estado": {
     "R1": "dado",
     "R2": "dado",
