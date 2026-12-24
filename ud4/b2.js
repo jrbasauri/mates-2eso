@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const {MU,idxU}=window.UDH.L;
-window.UDH.bloque({id:'b2',etq:'Bloque 2 · Monomios',etqCopia:'Al cuaderno',fecha:'Bloque 2',titulo:'Monomios',
+window.UDH.bloque({id:'b2',etq:'Bloque 2 · Monomios',etqCopia:'Al cuaderno',fecha:'p. 79',titulo:'Monomios',
  resumen:'En preparación.',
  apartados:[['cuaderno','Cuaderno']],
  pantallas:[
