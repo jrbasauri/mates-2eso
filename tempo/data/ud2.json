@@ -416,9 +416,18 @@
     {
      "fecha": "2026-11-10",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": []
+     "epigrafes": [
+      {
+       "id": "8.1",
+       "estado": "dado"
+      },
+      {
+       "id": "8.2",
+       "estado": "dado"
+      }
+     ]
     },
     {
      "fecha": "2026-11-11",
@@ -464,8 +473,8 @@
     "6": "dado",
     "7.1": "dado",
     "7.2": "dado",
-    "8.1": "medias",
-    "8.2": "pendiente"
+    "8.1": "dado",
+    "8.2": "dado"
    },
    "examen": null
   },
@@ -734,9 +743,14 @@
     {
      "fecha": "2026-11-10",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": []
+     "epigrafes": [
+      {
+       "id": "8.1",
+       "estado": "medias"
+      }
+     ]
     },
     {
      "fecha": "2026-11-11",
@@ -782,7 +796,7 @@
     "6": "dado",
     "7.1": "dado",
     "7.2": "dado",
-    "8.1": "pendiente",
+    "8.1": "medias",
     "8.2": "pendiente"
    },
    "examen": null
