@@ -2,6 +2,7 @@
  "n": 4,
  "titulo": "Expresiones algebraicas",
  "cerrada": false,
+ "provisional": true,
  "bloques": [
   {
    "titulo": "Expresiones algebraicas",
@@ -132,6 +133,7 @@
  "grupos": {
   "2ºA": {
    "sesiones": [],
+   "previstas": [],
    "estado": {
     "1.1": "pendiente",
     "1.2": "pendiente",
@@ -158,6 +160,7 @@
   },
   "2ºB": {
    "sesiones": [],
+   "previstas": [],
    "estado": {
     "1.1": "pendiente",
     "1.2": "pendiente",
