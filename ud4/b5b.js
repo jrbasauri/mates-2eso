@@ -8,7 +8,7 @@ const C_=t=>X(t,{col:1});
 const LN=(h,s)=>'<p class="xl" style="margin:.35rem 0'+(s?';font-size:'+s:'')+'">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
 const COP=['5.5.1 Sacar factor común'];
-const K='5.5 · Factor común';
+const K='5.5 Factor común';
 
 const CUAD=CP(COP[0],[
   ['<b>Número</b>: el mayor que divide a todos los coeficientes.'],
@@ -18,8 +18,8 @@ const CUAD=CP(COP[0],[
   '<p class="xl">'+C_('12x^4-18x^3+6x^2')+' = '+C_('6x^2*(2x^2-3x+1)')+'</p>');
 
 const PR=[
-  {q:X('20x^3-12x^2-4x'),fin:X('4x*(5x^2-3x-1)'),pasos:['Número: <b>4</b> · letra: '+C_('x'),X('4x*(5x^2-3x-1)'),'Compruebo: '+X('20x^3-12x^2-4x')+' '+OK('✓')]},
-  {q:X('15a^3b-10ab^2'),fin:X('5ab*(3a^2-2b)'),pasos:['Número: <b>5</b> · letras: '+C_('a')+' y '+C_('b'),X('5ab*(3a^2-2b)'),'Compruebo: '+X('15a^3b-10ab^2')+' '+OK('✓')]},
+  {q:X('20x^3-12x^2-4x'),fin:X('4x*(5x^2-3x-1)'),pasos:['Número: <b>4</b>; letra: '+C_('x'),X('4x*(5x^2-3x-1)'),'Compruebo: '+X('20x^3-12x^2-4x')+' '+OK('✓')]},
+  {q:X('15a^3b-10ab^2'),fin:X('5ab*(3a^2-2b)'),pasos:['Número: <b>5</b>; letras: '+C_('a')+' y '+C_('b'),X('5ab*(3a^2-2b)'),'Compruebo: '+X('15a^3b-10ab^2')+' '+OK('✓')]},
   {q:X('5x^2+9y'),fin:'no hay',pasos:['Número: 5 y 9 solo comparten el <b>1</b>','Letras: no hay ninguna en los dos','No hay factor común: <b>se queda así</b>']}];
 
 const OPT=[
@@ -31,15 +31,15 @@ const OPT=[
 /* el resultado, entero en su línea */
 PR.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 
-window.UDH.bloque({id:'b5b',etq:'Bloque 5b · Factor común',etqCopia:'Al cuaderno',fecha:'pp. 84-85',titulo:'Factor común',
+window.UDH.bloque({id:'b5b',etq:'Bloque 5b: Factor común',etqCopia:'Al cuaderno',fecha:'pp. 84-85',titulo:'Factor común',
  resumen:'Factor común: la distributiva al revés, mayor número y menor exponente, el 1 que queda dentro y comprobación multiplicando.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'5.5':'Factor común'},
  pantallas:[
-  {id:'b5b-portada',sub:'portada',ep:'5.5',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 5b. Factor común',min:1,
+  {id:'b5b-portada',sub:'portada',ep:'5.5',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 5b. Factor común',min:1,
    g:['Página nueva en el cuaderno con el título del bloque. Los deberes, anotados ahora en la agenda.'],
    cuerpo:idxU('b5b',COP)+MU('En el libro: pp. 84-85.')+
-     '<p class="box"><b>Deberes</b> (libro): pág. 85, 24 (a, c, g) y 25 (b, c) · pág. 92, 79 d).</p>',
+     '<p class="box"><b>Deberes</b> (libro): pág. 85, 24 (a, c, g) y 25 (b, c); pág. 92, 79 d).</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 85, 26 (a, b). En la 92, 79 a) y b) no sirven: son semejantes y se suman.'},
 
   {id:'b5b-abre',sub:'5.5',ep:'5.5',parte:1,kick:K,titulo:'La distributiva al revés',min:3,solo:1,
