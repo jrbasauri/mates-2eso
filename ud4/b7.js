@@ -8,7 +8,7 @@ const M=t=>X(t,{col:1});
 const LN=h=>'<p class="xl" style="margin:.35rem 0">'+h+'</p>';
 const PREG=h=>'<p class="preg">'+h+'</p>';
 const COP=['7.1.1 Interpretar y cambiar un programa'];
-const K71='7.1 · Programas de cálculo',K72='7.2 · ¿Tiene sentido el resultado?';
+const K71='7.1 Programas de cálculo',K72='7.2 ¿Tiene sentido el resultado?';
 
 const CUAD1=CP(COP[0],[['Empieza con '+M('x')+' y escribe cada paso (paréntesis al multiplicar)'],['<b>Simplifica</b>: así ves qué hace'],['Para cambiarlo, ajusta el último paso y comprueba con un número']],
   '<p class="xl">'+M('2*(x+7)-14')+' = '+M('2x')+'</p><p class="xl">Para '+M('2x+5')+': réstale 9, no 14</p>');
@@ -19,12 +19,12 @@ const FILAS=PROG.map(f=>({pasos:[f[1]]}));
 const tablaProg=(r,st)=>{const vis=FILAS.map((_,k)=>r>=1||(st?st.n[k]:0)>0?k:-1).filter(k=>k>=0);
   let k=0;return prog(PROG,['Con x'],{vis,col:1}).replace(/<tr><td/g,()=>{const j=k++;return'<tr data-ek="'+j+'"'+(r<1&&st&&st.cur===j&&st.n[j]>0?' class="ud-hl"':'')+'><td'})};
 
-UDH.bloque({id:'b7',etq:'Bloque 7 · Programas de cálculo y problemas',etqCopia:'Al cuaderno',fecha:'pp. 92-95',titulo:'Programas de cálculo y problemas',
+UDH.bloque({id:'b7',etq:'Bloque 7: Programas de cálculo y problemas',etqCopia:'Al cuaderno',fecha:'pp. 92-95',titulo:'Programas de cálculo y problemas',
  resumen:'Interpretar y modificar programas de cálculo; decidir si un resultado tiene sentido en el contexto.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'7.1':'Programas de cálculo','7.2':'¿Tiene sentido el resultado?'},
  pantallas:[
-  {id:'b7-portada',sub:'portada',ep:'7.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 7. Programas de cálculo y problemas',min:1,
+  {id:'b7-portada',sub:'portada',ep:'7.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 7. Programas de cálculo y problemas',min:1,
    g:['Página nueva en el cuaderno con el título del bloque.'],
    cuerpo:idxU('b7',COP)+MU('Problemas en el libro: pp. 92-95.')+
      '<p class="box"><b>Deberes</b>: en «Practica por tipo», dos programas y dos situaciones.</p>',

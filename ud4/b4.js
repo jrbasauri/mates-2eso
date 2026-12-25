@@ -10,27 +10,27 @@ const LN=h=>'<p class="xl" style="margin:.4rem 0">'+h+'</p>';
 const PR=h=>'<p class="preg">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
 const COP='4.1.1 Reducir y ordenar un polinomio';
-const K41='4.1 · Reducir, ordenar y grado',K42='4.2 · Valor numérico y sentido';
+const K41='4.1 Reducir, ordenar y grado',K42='4.2 Valor numérico y sentido';
 
 const CUAD1=CP(COP,[
     ['Junta los <b>términos semejantes</b>, cada uno con su signo'],
     ['Ordena de <b>mayor a menor grado</b>'],
     ['Lee el <b>grado</b> y el <b>término independiente</b> (sin letra)']],
-  '<p class="xl">'+XC('6x-4+2x^3-9x+x^2+7')+'</p><p class="xl">= '+XC('2x^3+x^2-3x+3')+'</p><p class="xl">grado <b>3</b> · término independiente <b>3</b></p>');
+  '<p class="xl">'+XC('6x-4+2x^3-9x+x^2+7')+'</p><p class="xl">= '+XC('2x^3+x^2-3x+3')+'</p><p class="xl">grado <b>3</b>; término independiente <b>3</b></p>');
 
 /* Polinomio de partida con las familias marcadas (r≥1) */
 const MARCA=v=>{const T=[['','6x',0],['− ','4',1],['+ ','2x^3',null],['− ','9x',0],['+ ','x^2',null],['+ ','7',1]];
   return T.map(t=>{const h=t[0]+X(t[1]);return v&&t[2]!=null?fam(t[2],h):h}).join(' ')};
 
-UDH.bloque({id:'b4',etq:'Bloque 4 · Polinomios',etqCopia:'Al cuaderno',fecha:'p. 82',titulo:'Polinomios',
+UDH.bloque({id:'b4',etq:'Bloque 4: Polinomios',etqCopia:'Al cuaderno',fecha:'p. 82',titulo:'Polinomios',
  resumen:'Polinomio y términos, reducir y ordenar, grado y término independiente, valor numérico P(x) y si el resultado tiene sentido en la situación.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'4.1':'Reducir, ordenar y grado','4.2':'Valor numérico y sentido del resultado'},
  pantallas:[
 
-  {id:'b4-portada',sub:'portada',ep:'4.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 4. Polinomios',min:1,
+  {id:'b4-portada',sub:'portada',ep:'4.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 4. Polinomios',min:1,
    g:['Página nueva en el cuaderno con el título del bloque. Un polinomio es una suma o resta de monomios; un monomio solo también vale, es un polinomio de un término.'],
-   cuerpo:idxU('b4',[COP])+MU('En el libro: p. 82.')+'<p class="box"><b>Deberes</b> (libro): pág. 82: act. 15 a) y c), act. 16 a) · pág. 92: act. 86.</p>',
+   cuerpo:idxU('b4',[COP])+MU('En el libro: p. 82.')+'<p class="box"><b>Deberes</b> (libro): pág. 82: act. 15 a) y c), act. 16 a); pág. 92: act. 86.</p>',
    nota:'Verificado: cuentas con código. El libro define polinomio como suma de monomios no semejantes; decir que un polinomio puede tener uno, dos, tres o más términos. Libro: p. 82.'},
 
   {id:'b4-reduce',sub:'4.1',ep:'4.1',parte:1,kick:K41,titulo:'Reducir y ordenar',min:5,solo:1,
@@ -41,7 +41,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 · Polinomios',etqCopia:'Al cuaderno',fecha:'p
       'Al cuaderno: los tres pasos y el ejemplo. Tres minutos.'],
    cuerpo:r=>PR('Reduce y ordena:')+LN(MARCA(r>=1))+
      LN(hid(r>=2,'= '+XC('2x^3+x^2-3x+3')))+
-     hid(r>=3,LN('Grado <b>3</b> · término independiente <b>3</b>')),
+     hid(r>=3,LN('Grado <b>3</b>; término independiente <b>3</b>')),
    rev:['','',''],cmin:3,cuad:CUAD1,
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: el signo forma parte del término (−9x, no 9x); el grado se mira después de reducir; el término independiente es el que no tiene letra (si no aparece, es 0). Error típico: juntar x² con x. Formativa.'},
 
@@ -49,7 +49,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 · Polinomios',etqCopia:'Al cuaderno',fecha:'p
      {q:XC('-2x+3x^3+7-5x^2+5x+2x^2'),fin:XC('3x^3-3x^2+3x+7'),pasos:[
        'Junto las x²: '+XC('-5x^2+2x^2')+' = '+XC('-3x^2'),
        'Junto las x: '+XC('-2x+5x')+' = '+XC('3x'),
-       'Ordeno: '+XC('3x^3-3x^2+3x+7')+' · grado 3']},
+       'Ordeno: '+XC('3x^3-3x^2+3x+7')+'; grado 3']},
      {q:XC('4x^5+x^2-4x^5'),fin:XC('x^2'),pasos:[
        'Junto las x⁵: '+EQ('4x^5-4x^5','0'),
        'Queda '+XC('x^2'),

@@ -7,7 +7,7 @@ const {X,idxU,opciones,tarjetas,hid,col,ES,tb,OK,NO,BOX,MU}=window.UDH.L;
 const Xc=t=>X(t,{col:1}),cK=h=>col('coef',h),cL=h=>col('lit',h);
 const BIG=h=>'<p class="xl" style="margin:.5rem 0">'+h+'</p>';
 const COP=['3.1.1 Sumar y restar monomios','3.2.1 Multiplicar y dividir monomios'];
-const K31='3.1 · Suma y resta',K32='3.2 · Producto y división';
+const K31='3.1 Suma y resta',K32='3.2 Producto y división';
 
 /* x + x (dos segmentos seguidos) y x · x (cuadrado de lado x) */
 const FIG=()=>{const c=(window.APP.colores||{}).lit;
@@ -25,14 +25,14 @@ const CUAD2=CP(COP[1],[['Pongo el <b>signo</b>.'],['Multiplico o divido los '+cK
   '<p class="xl">'+Xc('3x^2*4x^3')+' = '+Xc('12x^5')+'</p><p class="xl">'+Xc('12x^5y^2:(4x^2y)')+' = '+Xc('3x^3y')+'</p>',
   'Para multiplicar o dividir no hace falta que sean semejantes.');
 
-window.UDH.bloque({id:'b3',etq:'Bloque 3 · Operaciones con monomios',etqCopia:'Al cuaderno',fecha:'pp. 80-81',titulo:'Operaciones con monomios',
+window.UDH.bloque({id:'b3',etq:'Bloque 3: Operaciones con monomios',etqCopia:'Al cuaderno',fecha:'pp. 80-81',titulo:'Operaciones con monomios',
  resumen:'Suma y resta de monomios semejantes; producto y división de monomios; contraste entre las cuatro operaciones.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'3.1':'Suma y resta','3.2':'Producto y división'},
  pantallas:[
-  {id:'b3-portada',sub:'portada',ep:'3.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 3. Operaciones con monomios',min:1,
+  {id:'b3-portada',sub:'portada',ep:'3.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 3. Operaciones con monomios',min:1,
    g:['Título del bloque en el cuaderno. Hoy van juntas la suma y el producto a propósito, para no confundirlos.'],
-   cuerpo:idxU('b3',COP)+MU('En el libro: pp. 80-81.')+'<p class="box"><b>Deberes</b> (libro): pág. 80, act. 8 (a, b, d, g, h) · pág. 81, act. 11 (b, c) · pág. 90, act. 58.</p>',
+   cuerpo:idxU('b3',COP)+MU('En el libro: pp. 80-81.')+'<p class="box"><b>Deberes</b> (libro): pág. 80, act. 8 (a, b, d, g, h); pág. 81, act. 11 (b, c); pág. 90, act. 58.</p>',
    nota:'Verificado: cuentas con código. Reserva de deberes: A80.9.'},
 
   {id:'b3-abre',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'¿Es lo mismo?',min:3,solo:1,
