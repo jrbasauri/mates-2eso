@@ -1,1 +1,29 @@
-/* Voz para casa, b6b: textos pendientes. Una pantalla sin texto no muestra recuadro. */
+/* Voz para casa, Bloque 6b. Un texto por pulsación; ej: 'k.n' al destapar el paso n del ejercicio k. */
+window.UDH.voz({
+ 'b6b-portada':{v:['En este bloque recorrerás las igualdades notables al revés: te dan el resultado y tienes que reconocer de dónde sale.']},
+ 'b6b-abre':{v:['Fíjate en el primer término y en el último. Escribe en un papel qué paréntesis al cuadrado los daría.',
+   'Los extremos te proponen quiénes son a y b. Todavía falta comprobar el término del medio.',
+   'El del medio tiene que ser dos veces a por b. Si no coincidiera, la propuesta no valdría.',
+   'Desarrolla el cuadrado en tu papel: si vuelves a la expresión del principio, está bien.']},
+ 'b6b-tres':{v:['Antes de seguir, busca los dos términos que son cuadrados de algo y apunta de qué.',
+   'Ya tienes a y b. Calcula en tu papel el doble producto y compáralo con el término del medio.',
+   'El del medio coincide, y su signo te dice si dentro del paréntesis se suma o se resta.',
+   'Puedes desarrollarlo para revisarlo: tienen que salir los tres términos de partida.',
+   'Esta se parece mucho a la anterior. Haz las mismas comprobaciones en tu papel y decide.',
+   'Compara los dos términos del medio. Antes de seguir, decide si el candidato sirve.',
+   'Manda el término del medio: los extremos solo proponen un candidato, y hay que comprobarlo.',
+   'Compara esta copia con la de tu cuaderno. Si no la tienes, cópiala ahora.']},
+ 'b6b-tres-pr':{v:['En cada apartado, busca los dos cuadrados y calcula el doble producto antes de pulsar «Paso ▶».',
+   'Si has fallado, mira si comprobaste el término del medio, con su número y con su signo.'],
+   ej:{'0.2':'El signo menos del medio indica que dentro del paréntesis habrá una resta.','1.2':'Los extremos son cuadrados, pero el del medio no coincide. Eso basta para descartarlo.'}},
+ 'b6b-dos':{v:['Con dos términos no hay doble producto. Pregúntate en cada caso si es una resta de cuadrados.',
+   'Se deshace la suma por diferencia: los dos paréntesis llevan lo que estaba elevado al cuadrado.',
+   'Los dos son cuadrados, pero se suman. Desarrolla una suma por diferencia y mira qué signo sale.',
+   'Para que sirva, los dos tienen que ser cuadrados de algo sencillo, también el número de delante.',
+   'Compara esta copia con la de tu cuaderno. Si no la tienes, cópiala ahora.']},
+ 'b6b-clasifica':{v:['Cuenta primero los términos. Escribe en cada caso cuál es, o ninguna, y el motivo.',
+   'Acertar el nombre no basta: compara también tus motivos. Si fallaste, repasa «Tres términos» y «Dos términos».'],
+   ej:{'0.1':'Dos cuadrados restando: es la única forma de dos términos que sirve.','1.1':'Mira el signo que hay entre los dos cuadrados.','2.1':'Los extremos engañan. Lo que descarta este caso es el término del medio.','3.1':'El doble producto coincide, así que el signo menos va dentro del paréntesis.'}},
+ 'b6b-bis':{v:['Elige una letra antes de pasar la página. Desarrolla en tu papel la opción que te convenza.',
+   '¿Has fallado? Lee el motivo que hay junto a tu letra. Después vuelve a «Tres términos».']}
+});

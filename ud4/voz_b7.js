@@ -1,1 +1,25 @@
-/* Voz para casa, b7: textos pendientes. Una pantalla sin texto no muestra recuadro. */
+/* Voz para casa, Bloque 7. Un texto por pulsación; ej: 'k.n' al destapar el paso n del ejercicio k. */
+window.UDH.voz({
+ 'b7-portada':{v:['En este bloque usarás las letras para averiguar qué hace un truco con números y para decidir si un resultado sirve.']},
+ 'b7-prog':{v:['Escribe el programa en un papel empezando con x. Después pulsa «Paso ▶» y compara fila a fila.',
+   'La x representa cualquier número, así que lo que obtengas al simplificar vale para todos a la vez.',
+   'Probar varios números solo te hace sospecharlo, porque siempre quedan otros sin probar. Simplificar con x lo demuestra.'],
+   ej:{'1.1':'Todavía no hace falta paréntesis: solo se suma.','2.1':'El paréntesis hace que se doble todo lo que llevas, también el 7.','3.1':'Se resta al final, así que el 14 queda fuera del paréntesis.'}},
+ 'b7-cambia':{v:['Simplifica en tu papel lo que hay antes del último paso y piensa cuánto hay que quitar.',
+   'Se compara con lo que ya llevabas sumado, no solo con el número que quieres que quede.',
+   'Probar un número no lo demuestra, pero si fallara sabrías que hay un error.',
+   'Compara esta copia con la de tu cuaderno. Si no la tienes, cópiala ahora.']},
+ 'b7-prog-pr':{v:['Haz los dos apartados en tu papel: escribe con x, simplifica y luego decide. Compara con «Paso ▶».',
+   'Si has fallado, revisa el paréntesis de «multiplica por 5» y simplifica antes de cambiar ningún paso.'],
+   ej:{'0.1':'El 5 multiplica a x y también al 3 que habías sumado.','0.2':'Los dos términos sin letra son opuestos: por eso desaparecen.','1.2':'Compara los dos números sin letra: la parte con x ya coincide.'}},
+ 'b7-equipo':{v:['En casa puedes hacerlo por tu cuenta: inventa un programa, simplifícalo con x y pruébalo con un número.']},
+ 'b7-sentido':{v:['La letra cuenta pulseras y el resultado son euros. Calcula en un papel qué pasa con ese valor.',
+   'Un resultado negativo aquí tiene significado: se ha gastado más de lo que se ha cobrado. Prueba el siguiente.',
+   'Antes de calcular con este valor, piensa en qué está contando la letra.',
+   'La cuenta se puede hacer, pero el valor de la letra no es posible en esta situación.']},
+ 'b7-sentido-pr':{v:['En cada caso calcula primero y después pregúntate si eso puede existir. Pulsa «Paso ▶» para comparar.',
+   'Si has fallado, repasa qué representa cada número: medidas, objetos o personas no admiten cualquier valor.'],
+   ej:{'0.1':'Un perímetro positivo no garantiza nada: mira también cuánto mide cada lado.','0.3':'Con ese valor de b no se puede dibujar el rectángulo.','1.3':'Un cromo no se parte, así que ese reparto exacto no se puede hacer.'}},
+ 'b7-bis':{v:['Elige una letra antes de pasar la página. Calcula cuántos litros quedan con cada valor.',
+   '¿Has fallado? Lee el motivo que hay junto a tu letra. Piensa si las horas admiten decimales.']}
+});
