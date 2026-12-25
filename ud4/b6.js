@@ -9,7 +9,7 @@ const LN=(h,s)=>'<p class="xl" style="margin:.3rem 0'+(s?';font-size:'+s:'')+'">
 const TX=h=>'<p style="font-size:1.45rem;margin:.3rem 0;max-width:36em">'+h+'</p>';
 const DOS=(f,t)=>'<div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start"><div style="flex:0 1 24rem;min-width:min(16rem,100%)">'+f+'</div><div style="flex:1 1 22rem;min-width:0">'+t+'</div></div>';
 const COP=['6.1.1 Cuadrado de una suma','6.2.1 Cuadrado de una diferencia','6.3.1 Suma por diferencia'];
-const K1='6.1 · Cuadrado de una suma',K2='6.2 · Cuadrado de una diferencia',K3='6.3 · Suma por diferencia';
+const K1='6.1 Cuadrado de una suma',K2='6.2 Cuadrado de una diferencia',K3='6.3 Suma por diferencia';
 const SUM='('+A('a')+' + '+B('b')+')²',DIF='('+A('a')+' − '+B('b')+')²';
 const FSUM=A('a²')+' + 2'+A('a')+B('b')+' + '+B('b²'),FDIF=A('a²')+' − 2'+A('a')+B('b')+' + '+B('b²'),FSPD=A('a²')+' − '+B('b²');
 const SPD='('+A('a')+' + '+B('b')+') · ('+A('a')+' − '+B('b')+')';
@@ -49,7 +49,7 @@ const E=(q,med,fin)=>({q:X(q),fin:X(fin),pasos:[med,X(fin)]});
 const PR1=[E('(x+6)^2',X('x^2+2*x*6+6^2'),'x^2+12x+36'),E('(3x+2)^2',X('(3x)^2+2*3x*2+2^2'),'9x^2+12x+4'),E('(x^2+5)^2',X('(x^2)^2+2*x^2*5+5^2'),'x^4+10x^2+25')];
 const PR2=[E('(x-7)^2',X('x^2-2*x*7+7^2'),'x^2-14x+49'),E('(2x-7)^2',X('(2x)^2-2*2x*7+7^2'),'4x^2-28x+49')];
 const PR3=[E('(x+8)*(x-8)',X('x^2-8^2'),'x^2-64'),E('(4x+3)*(4x-3)',X('(4x)^2-3^2'),'16x^2-9'),
-  {q:X('(-x+6)*(x+6)'),fin:X('36-x^2'),pasos:['Igual: <b>6</b> · cambia de signo: <b>x</b> → '+X('6^2-x^2'),X('36-x^2')]}];
+  {q:X('(-x+6)*(x+6)'),fin:X('36-x^2'),pasos:['Igual: <b>6</b>; cambia de signo: <b>x</b> → '+X('6^2-x^2'),X('36-x^2')]}];
 const M=(q,tipo,med,fin)=>({q:X(q),fin:X(fin),pasos:['<b>'+tipo+'</b>',med,X(fin)]});
 const PR4=[M('(2x+5)^2','Cuadrado de una suma',X('(2x)^2+2*2x*5+5^2'),'4x^2+20x+25'),M('(3x-4)^2','Cuadrado de una diferencia',X('(3x)^2-2*3x*4+4^2'),'9x^2-24x+16'),M('(3x+1)*(3x-1)','Suma por diferencia',X('(3x)^2-1^2'),'9x^2-1')];
 
@@ -62,15 +62,15 @@ PR2.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 PR3.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 PR4.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 
-window.UDH.bloque({id:'b6',etq:'Bloque 6 · Igualdades notables',etqCopia:'Al cuaderno',fecha:'pp. 86 y 88',titulo:'Igualdades notables',
+window.UDH.bloque({id:'b6',etq:'Bloque 6: Igualdades notables',etqCopia:'Al cuaderno',fecha:'pp. 86 y 88',titulo:'Igualdades notables',
  resumen:'Cuadrado de una suma y de una diferencia (con áreas y multiplicando) y suma por diferencia; distinguir cuál es cada una.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'6.1':'Cuadrado de una suma','6.2':'Cuadrado de una diferencia','6.3':'Suma por diferencia'},
  pantallas:[
-  {id:'b6-portada',sub:'portada',ep:'6.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 6. Igualdades notables',min:1,
+  {id:'b6-portada',sub:'portada',ep:'6.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 6. Igualdades notables',min:1,
    g:['Página nueva en el cuaderno. Los deberes van en dos tandas: anotar las dos.'],
    cuerpo:idxU('b6',COP)+MU('En el libro: pp. 86 y 88.')+
-     '<p class="box"><b>Deberes</b> (libro)<br><b>1.ª tanda</b>, tras el cuadrado de una diferencia: pág. 86, 28 (a, d, f) y 29.<br><b>2.ª tanda</b>, tras la suma por diferencia: pág. 88, 35 (a, c) y 36 (a, b) · pág. 89, 42.</p>',
+     '<p class="box"><b>Deberes</b> (libro)<br><b>1.ª tanda</b>, tras el cuadrado de una diferencia: pág. 86, 28 (a, d, f) y 29.<br><b>2.ª tanda</b>, tras la suma por diferencia: pág. 88, 35 (a, c) y 36 (a, b); pág. 89, 42.</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 86, 28 b) (1.ª tanda) y pág. 88, 37 (2.ª). Son identidades: valen para cualquier número, no se resuelven.'},
 
   {id:'b6-abre',sub:'6.1',ep:'6.1',parte:1,kick:K1,titulo:'¿Es lo mismo?',min:4,solo:1,

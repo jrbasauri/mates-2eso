@@ -7,7 +7,7 @@ const {X,idxU,opciones,tarjetas,hid,fam,col,ES,tb,OK,NO,BOX,MU}=window.UDH.L;
 const Xc=t=>X(t,{col:1}),cK=h=>col('coef',h),cL=h=>col('lit',h);
 const BIG=h=>'<p class="xl" style="margin:.4rem 0">'+h+'</p>';
 const COP=['2.1.1 Monomio','2.2.1 Semejantes y opuestos'];
-const K21='2.1 · Partes y grado',K22='2.2 · Semejantes y opuestos';
+const K21='2.1 Partes y grado',K22='2.2 Semejantes y opuestos';
 
 /* Caja de medidas 3x (ancho), x (fondo) e y (alto) */
 const CAJA3=()=>'<svg viewBox="0 0 440 250" role="img" aria-label="Caja de ancho 3x, fondo x y alto y" fill="currentColor" font-size="28" font-weight="700" style="display:block;width:100%;max-width:34rem;height:auto">'+
@@ -18,19 +18,19 @@ const CAJA3=()=>'<svg viewBox="0 0 440 250" role="img" aria-label="Caja de ancho
 
 const CUAD1=C(COP[0],[['Qué es',['un <b>número</b> multiplicado por <b>letras</b> (exponentes naturales)']],
   ['Partes',[cK('coeficiente')+': el número, <b>con su signo</b>',cL('parte literal')+': las letras con sus exponentes','<b>grado</b>: suma de los exponentes de las letras']]],
-  '<p class="xl">'+Xc('-7x^3y')+'</p><p>coeficiente '+cK('−7')+' · parte literal '+cL(X('x^3y'))+' · grado 3 + 1 = <b>4</b></p>');
+  '<p class="xl">'+Xc('-7x^3y')+'</p><p>coeficiente '+cK('−7')+'; parte literal '+cL(X('x^3y'))+'; grado 3 + 1 = <b>4</b></p>');
 const CUAD2=C(COP[1],[['Semejantes',['la <b>misma</b> parte literal (mismas letras, mismos exponentes)']],
   ['Opuestos',['semejantes con <b>coeficientes opuestos</b>','su suma es 0']]],
   '<p class="xl">'+Xc('4ab')+' y '+Xc('-9ba')+': semejantes</p><p class="xl">'+Xc('8x^2')+' y '+Xc('-8x^2')+': opuestos</p>');
 
-window.UDH.bloque({id:'b2',etq:'Bloque 2 · Monomios',etqCopia:'Al cuaderno',fecha:'p. 79',titulo:'Monomios',
+window.UDH.bloque({id:'b2',etq:'Bloque 2: Monomios',etqCopia:'Al cuaderno',fecha:'p. 79',titulo:'Monomios',
  resumen:'Monomio, coeficiente, parte literal y grado; monomios semejantes y opuestos.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'2.1':'Partes y grado','2.2':'Semejantes y opuestos'},
  pantallas:[
-  {id:'b2-portada',sub:'portada',ep:'2.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 2. Monomios',min:1,
+  {id:'b2-portada',sub:'portada',ep:'2.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 2. Monomios',min:1,
    g:['Página nueva en el cuaderno con el título del bloque. Hoy: qué es un monomio y cuándo dos monomios son semejantes.'],
-   cuerpo:idxU('b2',COP)+MU('En el libro: p. 79.')+'<p class="box"><b>Deberes</b> (libro): pág. 79, act. 5 (c, d, e, h) y 6 · pág. 90, act. 52.</p>',
+   cuerpo:idxU('b2',COP)+MU('En el libro: p. 79.')+'<p class="box"><b>Deberes</b> (libro): pág. 79, act. 5 (c, d, e, h) y 6; pág. 90, act. 52.</p>',
    nota:'Verificado: cuentas con código. Reserva de deberes: A79.7.'},
 
   {id:'b2-abre',sub:'2.1',ep:'2.1',parte:1,kick:K21,titulo:'El volumen de una caja',min:4,solo:1,
@@ -52,7 +52,7 @@ window.UDH.bloque({id:'b2',etq:'Bloque 2 · Monomios',etqCopia:'Al cuaderno',fec
       'Al cuaderno: la definición, las tres partes y el ejemplo. Tres minutos.'],
    cuerpo:r=>'<p class="preg">¿Qué es el <b>número</b> y qué son las <b>letras</b>?</p>'+
      '<p class="xl" style="font-size:3rem;margin:.3rem 0">'+Xc('-7x^3y')+'</p>'+
-     BIG(hid(r>=1,'coeficiente '+cK('−7')+' · parte literal '+cL(X('x^3y'))))+
+     BIG(hid(r>=1,'coeficiente '+cK('−7')+'; parte literal '+cL(X('x^3y'))))+
      BIG(hid(r>=2,'grado: 3 + 1 = <b>4</b>'))+
      hid(r>=3,tb([['<th>Monomio</th>','<th>Se lee</th>','<th>Fíjate</th>'],
        ['<td>'+Xc('x^2y')+'</td>','<td>1 · '+X('x^2y')+'</td>','<td>coeficiente '+cK('1')+'</td>'],
@@ -108,8 +108,8 @@ window.UDH.bloque({id:'b2',etq:'Bloque 2 · Monomios',etqCopia:'Al cuaderno',fec
       'Opuestos: semejantes con coeficientes opuestos. 8x² y menos 8x². Sumados dan 0.',
       'Al cuaderno: las dos definiciones y los ejemplos. Tres minutos.'],
    cuerpo:r=>'<p class="preg">Tápate los números de delante: ¿queda <b>lo mismo</b>?</p>'+
-     BIG(Xc('4ab')+' y '+Xc('-9ba')+hid(r>=1,' → '+cL('ab')+' = '+cL('ba')+' · '+OK('semejantes ✓')))+
-     BIG(Xc('5x^2y')+' y '+Xc('5xy^2')+hid(r>=2,' → '+cL(X('x^2y'))+' y '+cL(X('xy^2'))+' · '+NO('no semejantes ✗')))+
+     BIG(Xc('4ab')+' y '+Xc('-9ba')+hid(r>=1,' → '+cL('ab')+' = '+cL('ba')+'; '+OK('semejantes ✓')))+
+     BIG(Xc('5x^2y')+' y '+Xc('5xy^2')+hid(r>=2,' → '+cL(X('x^2y'))+' y '+cL(X('xy^2'))+'; '+NO('no semejantes ✗')))+
      BIG(hid(r>=3,Xc('8x^2')+' y '+Xc('-8x^2')+' → <b>opuestos</b>: '+X('8x^2+(-8x^2)')+' = 0')),
    rev:['','',''],cmin:3,cuad:CUAD2,
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: semejantes mira solo la parte literal; el coeficiente da igual. Todos los opuestos son semejantes, pero casi ningún par de semejantes es opuesto. Error típico: 5x²y y 5xy² como semejantes por tener el mismo 5 y las mismas letras.'},

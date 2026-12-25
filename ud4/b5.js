@@ -12,7 +12,7 @@ const FACT=(a,b)=>'<span style="display:inline-block">'+XC(a)+' ·</span> <span 
 const PR=h=>'<p class="preg">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
 const COP=['5.1.1 Restar polinomios','5.2.1 Monomio por polinomio','5.3.1 Producto de polinomios'];
-const K51='5.1 · Suma y resta',K52='5.2 · Monomio por polinomio',K53='5.3 · Producto de polinomios',K54='5.4 · División entre un monomio';
+const K51='5.1 Suma y resta',K52='5.2 Monomio por polinomio',K53='5.3 Producto de polinomios',K54='5.4 División entre un monomio';
 
 const CUAD1=CP(COP[0],[
     ['Escribe el segundo polinomio <b>entre paréntesis</b>'],
@@ -30,15 +30,15 @@ const CUAD3=CP(COP[2],[
 
 const P_='4x^3-x+6',Q_='3x^2-5x+2';
 
-UDH.bloque({id:'b5',etq:'Bloque 5 · Operaciones con polinomios',etqCopia:'Al cuaderno',fecha:'pp. 83-84',titulo:'Operaciones con polinomios',
+UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuaderno',fecha:'pp. 83-84',titulo:'Operaciones con polinomios',
  resumen:'Suma y resta de polinomios, monomio por polinomio, producto de polinomios, cierre del programa de cálculo y división de un polinomio entre un monomio.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'5.1':'Suma y resta','5.2':'Monomio por polinomio','5.3':'Producto de polinomios','5.4':'División entre un monomio'},
  pantallas:[
 
-  {id:'b5-portada',sub:'portada',ep:'5.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 5. Operaciones con polinomios',min:1,
+  {id:'b5-portada',sub:'portada',ep:'5.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 5. Operaciones con polinomios',min:1,
    g:['Página nueva en el cuaderno con el título del bloque. Los deberes van en dos tandas: la primera al acabar la resta y la segunda al acabar el producto. De reserva: pág. 92, act. 74 a) y c), tras la primera; pág. 84, act. 21 d), tras la segunda.'],
-   cuerpo:idxU('b5',COP)+MU('En el libro: pp. 83-84.')+'<p class="box"><b>Deberes</b> (libro)<br>Tras la suma y la resta: pág. 83: act. 18 a) y b).<br>Tras el producto: pág. 92: act. 75 a) · pág. 84: act. 21 a) · pág. 83: act. 18 c).</p>',
+   cuerpo:idxU('b5',COP)+MU('En el libro: pp. 83-84.')+'<p class="box"><b>Deberes</b> (libro)<br>Tras la suma y la resta: pág. 83: act. 18 a) y b).<br>Tras el producto: pág. 92: act. 75 a); pág. 84: act. 21 a); pág. 83: act. 18 c).</p>',
    nota:'Verificado: cuentas con código. Todo sale de la distributiva: restar, multiplicar y lo que viene después. Libro: pp. 83-84.'},
 
   {id:'b5-resta-abre',sub:'5.1',ep:'5.1',parte:1,kick:K51,titulo:'Un menos delante de un paréntesis',min:2,solo:1,
@@ -58,7 +58,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5 · Operaciones con polinomios',etqCopia:'Al cu
       'Junto los semejantes y ordeno.',
       'Comprobamos con x = 3: P vale 111 y Q vale 14, así que el resultado tiene que valer 97. Si no coincide, hay un error seguro; si coincide, es buena señal, no una demostración.',
       'Al cuaderno: los tres pasos y el ejemplo. Tres minutos.'],
-   cuerpo:r=>LN('P = '+XC(P_)+' · Q = '+XC(Q_))+PR('Calcula <b>P − Q</b>')+
+   cuerpo:r=>LN('P = '+XC(P_)+'; Q = '+XC(Q_))+PR('Calcula <b>P − Q</b>')+
      LN(hid(r>=1,XC(P_)+' − ('+XC(Q_)+')'))+
      LN(hid(r>=2,'= '+XC('4x^3-x+6-3x^2+5x-2')))+
      LN(hid(r>=3,'= '+XC('4x^3-3x^2+4x+4')))+
@@ -78,7 +78,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5 · Operaciones con polinomios',etqCopia:'Al cu
    return{id:'b5-resta-pr',sub:'5.1',ep:'5.1',parte:1,kick:K51,titulo:'Practica: sumar y restar',min:5,solo:1,ej:L,ejHasta:0,
     g:['Primero la suma y después la resta, paso a paso. Pizarrita antes de cada «Paso ▶». En la resta, pedir que escriban el paréntesis.',
        'En la resta las x desaparecen: menos 2x más 2x es cero. No hay que poner 0x.'],
-    cuerpo:(r,st)=>PR('P = '+XC('2x^3+5x^2-2x+5')+' · Q = '+XC('4x^2-2x+4'))+tarjetas(L,r,st)+(r>=1?BOX('Al <b>restar</b>, cambian <b>todos</b> los signos del segundo.'):''),
+    cuerpo:(r,st)=>PR('P = '+XC('2x^3+5x^2-2x+5')+'; Q = '+XC('4x^2-2x+4'))+tarjetas(L,r,st)+(r>=1?BOX('Al <b>restar</b>, cambian <b>todos</b> los signos del segundo.'):''),
     rev:[''],
     nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: en la resta los términos en x se anulan. Error típico: cambiar solo el signo de 4x² y dejar −2x y +4. Formativa: no se registra.'}})(),
 

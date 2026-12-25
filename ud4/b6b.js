@@ -8,7 +8,7 @@ const A=h=>col('a',h),B=h=>col('b',h);
 const LN=(h,s)=>'<p class="xl" style="margin:.3rem 0'+(s?';font-size:'+s:'')+'">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.3rem 0;max-width:36em">'+h+'</p>';
 const COP=['6.4.1 ¿Es un cuadrado perfecto?','6.4.2 ¿Es suma por diferencia?'];
-const K='6.4 · Reconocer el patrón';
+const K='6.4 Reconocer el patrón';
 
 const CUAD1=CP(COP[0],[
   ['Busca <b>dos cuadrados</b> con signo +: '+A('a²')+' y '+B('b²')+'.'],
@@ -38,15 +38,15 @@ const OPT=[['A',X('(2x+5)^2'),false,'Tendría que ser 20x, no 10x.'],['B','ningu
 PR1.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 PR2.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 
-window.UDH.bloque({id:'b6b',etq:'Bloque 6b · Reconocer el patrón',etqCopia:'Al cuaderno',fecha:'pp. 87 y 89',titulo:'Reconocer el patrón',
+window.UDH.bloque({id:'b6b',etq:'Bloque 6b: Reconocer el patrón',etqCopia:'Al cuaderno',fecha:'pp. 87 y 89',titulo:'Reconocer el patrón',
  resumen:'Reconocer un cuadrado perfecto comprobando el doble producto y una resta de cuadrados como suma por diferencia; casos que no son ninguna.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'6.4':'Reconocer el patrón'},
  pantallas:[
-  {id:'b6b-portada',sub:'portada',ep:'6.4',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 6b. Reconocer el patrón',min:1,
+  {id:'b6b-portada',sub:'portada',ep:'6.4',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 6b. Reconocer el patrón',min:1,
    g:['Página nueva en el cuaderno. Ahora las igualdades notables, al revés.'],
    cuerpo:idxU('b6b',COP)+MU('En el libro: pp. 87 y 89.')+
-     '<p class="box"><b>Deberes</b> (libro): pág. 87, 33 (a, b) y 31 d) · pág. 89, 38 (a, b, d).</p>',
+     '<p class="box"><b>Deberes</b> (libro): pág. 87, 33 (a, b) y 31 d); pág. 89, 38 (a, b, d).</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 87, 32 y pág. 89, 43. En la pág. 89, 40 d) tiene una errata: no usar sin corregir.'},
 
   {id:'b6b-abre',sub:'6.4',ep:'6.4',parte:1,kick:K,titulo:'¿De qué cuadrado sale?',min:3,solo:1,
@@ -72,9 +72,9 @@ window.UDH.bloque({id:'b6b',etq:'Bloque 6b · Reconocer el patrón',etqCopia:'Al
       'Al cuaderno: los cuatro pasos y los dos ejemplos. Tres minutos.'],
    cuerpo:r=>'<p class="preg">¿Es un <b>cuadrado perfecto</b>?</p>'+
      LN(X('64x^2+48x+9')+(r>=3?' = '+OK(X('(8x+3)^2')):''),'2rem')+
-     (r>=1?TX('Cuadrados: '+A(X('(8x)^2'))+' y '+B(X('3^2'))+hid(r>=2,' · '+X('2*8x*3')+' = 48x '+OK('✓'))):'')+
+     (r>=1?TX('Cuadrados: '+A(X('(8x)^2'))+' y '+B(X('3^2'))+hid(r>=2,'; '+X('2*8x*3')+' = 48x '+OK('✓'))):'')+
      (r>=4?LN(X('9x^2+15x+25')+(r>=6?' → '+NO('no lo es'):''),'2rem'):'')+
-     (r>=5?TX('Cuadrados: '+A(X('(3x)^2'))+' y '+B(X('5^2'))+' · '+X('2*3x*5')+' = 30x ≠ 15x'):'')+
+     (r>=5?TX('Cuadrados: '+A(X('(3x)^2'))+' y '+B(X('5^2'))+'; '+X('2*3x*5')+' = 30x ≠ 15x'):'')+
      (r>=6?BOX('Que los extremos sean cuadrados <b>no basta</b>.'):''),
    rev:['','','','','',''],cmin:3,cuad:CUAD1,
    nota:'Verificado: cuentas con código. Error típico: 9x² + 15x + 25 = (3x + 5)². Dónde es fácil equivocarse al explicar: aprobar el patrón mirando solo los extremos.'},
