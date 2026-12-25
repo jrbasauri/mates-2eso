@@ -73,14 +73,13 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
   (()=>{const L=[
      {q:'La tercera parte de un número, menos uno',pasos:['Tercera parte: '+M('x/3'),'Menos uno: '+M('x/3-1')],fin:M('x/3-1')},
      {q:M('x')+' entradas de 6 € con 5 € de descuento en total',pasos:['Las entradas: '+M('6x')+' euros','Un solo descuento al final: '+M('6x-5')],fin:M('6x-5')},
-     {q:'Los minutos que son '+M('h')+' horas y media',pasos:[M('h')+' horas son '+M('60h')+' minutos','Media hora son 30 minutos más: '+M('60h+30')],fin:M('60h+30')},
      {q:'El cuadrado de la suma de un número y 2',pasos:['La suma: '+M('x+2'),'Lo último, el cuadrado: '+M('(x+2)^2')],fin:M('(x+2)^2')}];
-   return{id:'b1-traduce-pr',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'Practica: traduce',min:5,solo:1,ej:L,ejHasta:0,
-    g:['Cuatro frases, una a una. Primero en la pizarrita y luego «Paso ▶».',
+   return{id:'b1-traduce-pr',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'Practica: traduce',min:4,solo:1,ej:L,ejHasta:0,
+    g:['Tres frases, una a una. Primero en la pizarrita y luego «Paso ▶».',
        'La regla común: la última operación de la frase es la que manda en la expresión.'],
     cuerpo:(r,st)=>PREG('Escribe la expresión algebraica:')+tarjetas(L,r,st)+(r>=1?BOX('La <b>última</b> operación es la que manda.'):''),
     rev:[''],
-    nota:'Verificado: cuentas con código. En b) el descuento es uno solo para todo, por eso no va multiplicado por x. En c) la «media» es media hora (30 min), no la mitad de h. En d) sin paréntesis, x + 2², sale otra cosa. Formativa.'}})(),
+    nota:'Verificado: cuentas con código. En b) el descuento es uno solo para todo, por eso no va multiplicado por x. En c) sin paréntesis, x + 2², sale otra cosa. Formativa.'}})(),
 
   (()=>{const OPT=[['A',M('x/2+8'),false,'divide solo la x'],['B',M('(x+8)/2'),true,'primero la suma, después la mitad'],['C',M('x+4'),false,'divide solo el 8'],['D',M('2*(x+8)'),false,'es el doble, no la mitad']];
    return{id:'b1-bis1',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'Pregunta bisagra',min:2,solo:1,
@@ -90,15 +89,17 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
     rev:[''],
     nota:'Verificado: cuentas con código. A y C reparten la mitad a un solo sumando; D confunde doble con mitad. Formativa: no se registra.'}})(),
 
-  {id:'b1-valor',sub:'1.2',ep:'1.2',parte:1,kick:K12,titulo:'Valor numérico',min:4,solo:1,
-   g:['Valor numérico: cambiar la letra por un número y hacer la cuenta. Aquí x vale −5. Intentadlo en la pizarrita.',
+  {id:'b1-valor',sub:'1.2',ep:'1.2',parte:1,kick:K12,titulo:'Valor numérico',min:5,solo:1,
+   g:['Valor numérico: cambiar la letra por un número y hacer la cuenta. Primero con x = 5. Intentadlo en la pizarrita.',
+      'Sale 69. Ahora el mismo polinomio con x = −5. ¿Qué cambia al sustituir? Pizarrita.',
       'Primero sustituimos, y el número negativo va entre paréntesis las dos veces.',
       'Primero la potencia: (−5) al cuadrado es 25. Después los productos: 75 y, por −2, más 10.',
       'Sale 89.',
       'Al cuaderno: los tres pasos y el ejemplo. Tres minutos.'],
-   cuerpo:r=>PREG('¿Cuánto vale '+M('3x^2-2x+4')+' si '+M('x')+' = −5?')+
-     (r>=1?LN('3 · (−5)² − 2 · (−5) + 4'):'')+(r>=2?LN('= 3 · 25 + 10 + 4'):'')+(r>=3?LN('= 75 + 10 + 4 = '+OK('89')):''),
-   rev:['','',''],cmin:3,cuad:CUAD2,
+   cuerpo:r=>PREG('¿Cuánto vale '+M('3x^2-2x+4')+' si '+M('x')+' = '+(r<1?'5':'−5')+'?')+
+     (r>=1?LN('Con x = 5: 3 · 5² − 2 · 5 + 4 = 75 − 10 + 4 = <b>69</b>'):'')+
+     (r>=2?LN('3 · (−5)² − 2 · (−5) + 4'):'')+(r>=3?LN('= 3 · 25 + 10 + 4'):'')+(r>=4?LN('= 75 + 10 + 4 = '+OK('89')):''),
+   rev:['','','',''],cmin:3,cuad:CUAD2,
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: sin paréntesis, −5² sería −25; y −2 · (−5) es +10, mejor decirlo con la regla de signos entera. El mismo valor va en todas las x.'},
 
   (()=>{const L=[
