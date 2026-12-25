@@ -912,3 +912,19 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 
 /* Móvil estrecho, barra docente: los dos botones del grupo pueden bajar de línea */
 @media (max-width:440px){.pant .pnav .grp{flex:1 1 100%;flex-wrap:wrap;justify-content:center}}
+/* Voz para casa */
+.voz{flex:none;border:1px solid var(--line);border-radius:.7rem;background:var(--card,var(--b-bg));padding:.5rem .9rem .7rem;font-size:1.05rem;line-height:1.45}
+.voz[hidden]{display:none}
+.voz .vk{display:flex;justify-content:space-between;align-items:center;margin:0;color:var(--muted);font-size:.9rem;font-weight:700}
+.voz .btn{padding:.15rem .6rem;font-size:.85rem;font-weight:400}
+.voz .vt{margin:.3rem 0 0;max-width:36rem}
+.voz.off{border:0;background:none;padding:0}.voz.off .vk>span{display:none}.voz.off .vk{justify-content:flex-end}
+@media (min-width:1000px){
+ .pant.conv{position:relative}
+ .pant.conv .pbody{margin-right:24rem}
+ .pant.conv .voz{position:absolute;right:0;top:4.6rem;width:22rem;font-size:1.15rem;padding:.8rem 1.1rem 1rem}}
+.voz.off .vt{display:none}
+.pant{position:relative}
+.voz.abre{position:absolute;left:0;right:0;bottom:3.2rem;z-index:5;box-shadow:0 0 1.5rem rgba(0,0,0,.25)}
+@media (max-width:999px){.voz.abre{bottom:7rem}}
+@media (min-width:1000px){.voz.abre{left:auto;width:24rem}}
