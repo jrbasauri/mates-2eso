@@ -5,6 +5,24 @@ const SESIONES=UDH.SESIONES=[],DEBERES=UDH.DEBERES=[],EXT=UDH.EXT=[];
 /* Valores por defecto del registro (una unidad sin datos arranca con estos). El contenido los sustituye con UDH.plan / UDH.simulacro / UDH.acsVisores / UDH.reg */
 Object.assign(REG,{PLAN:{act:'',ori:'',dias:{}},CAL:{act:'',f:{v:0.37,f:0.65,p:0.74,c:1.23},real:{}},QUEDA:{act:'',g:{}},BLQ2:[],EXCLN:{},ACS_OK:[]});
 /* Funciones de registro del puente (brief §4.3) */
+/* Voz para casa (prototipo probado). Registro y recuadro; en modo docente (REGISTRO) no se llama nunca */
+UDH.VOZ={};UDH.voz=o=>Object.assign(UDH.VOZ,o);
+UDH.vozTexto=(p,r,ej)=>{const o=UDH.VOZ[p.id];if(!o)return'';
+  if(ej&&r===0&&o.ej&&ej.n[ej.cur]>0){const t=o.ej[ej.cur+'.'+ej.n[ej.cur]];if(t)return t}
+  return(o.v&&o.v[r])||''};
+UDH.vozPinta=(sec,t)=>{let on=true;try{on=localStorage.getItem(window.APP.pre+'voz')!=='0'}catch(e){}
+  if(UDH.vozOn!=null)on=UDH.vozOn;
+  let b=sec.querySelector('.voz');if(!b){b=document.createElement('aside');b.className='voz';sec.insertBefore(b,sec.querySelector('.pnav'));
+    b.innerHTML='<p class="vk"><span>Explicación</span><button type="button" class="btn"></button></p><p class="vt" aria-live="polite"></p>'}
+  b.hidden=!t;b.querySelector('.vt').textContent=t;
+  const pon=(o,mini,abre)=>{sec.classList.toggle('conv',!!t&&o&&!mini);b.classList.toggle('off',!o||(mini&&!abre));b.classList.toggle('abre',!!abre);
+    b.querySelector('button').textContent=!o||(mini&&!abre)?'Ver explicación':'Ocultar';UDH.vozMini=!!mini;
+    b.querySelector('button').onclick=()=>{if(mini){pon(true,true,!abre);return}
+      UDH.vozOn=!o;try{localStorage.setItem(window.APP.pre+'voz',o?'0':'1')}catch(e){}UDH.vozPinta(sec,t);dispatchEvent(new Event('resize'))}};
+  pon(on,false,false);UDH.vozPlega=()=>pon(true,true,false)};
+/* Tras ajustar el tamaño: si con el recuadro la letra queda por debajo de 0,75 o algo se sale por la derecha, el recuadro se pliega en esta página */
+UDH.vozCabe=(sec,cuerpo,otra)=>{if(!sec||!sec.classList.contains('conv'))return;
+  if(+cuerpo.style.getPropertyValue('--fit')<.75||cuerpo.scrollWidth>cuerpo.clientWidth+2||cuerpo.scrollHeight>cuerpo.clientHeight+2){UDH.vozPlega();otra()}};
 UDH.bloque=o=>(SESIONES.push(o),o);UDH.PG={mapa:()=>pgMapa(),de:(a,b,c)=>pgDe(a,b,c),busca:n=>pgBusca(n)};UDH.apartado=(n,f)=>{UDH.AP[n]=f};UDH.tipo=d=>(EXT.push(d),d);UDH.deber=d=>(DEBERES.push(d),d);
 UDH.plan=o=>Object.assign(REG,o);UDH.simulacro=o=>Object.assign(REG,o);UDH.acsVisores=l=>{REG.ACS_OK=l};
 /* MODO PRUEBA (#test): funciones del docente en esta pestaña, con datos aparte (prefijo fpp-test:), reloj simulado y sin envíos al formulario.
@@ -193,7 +211,7 @@ const TM=(()=>{
     const c=corner(),here=s&&ctx===s.key;
     document.querySelectorAll('.tmin').forEach(e=>{const k=e.dataset.key;
       e.innerHTML=s&&s.key===k?'<span class="tm-t big"></span>'+ctl()+'<button type="button" class="btn" data-tm="x" aria-label="Cerrar temporizador">✕</button>':
-        '<button type="button" class="btn pri" data-tm="go" data-key="'+k+'" data-min="'+e.dataset.min+'">⏱ '+e.dataset.min+' min · pulsa para empezar</button>'});
+        '<button type="button" class="btn pri" data-tm="go" data-key="'+k+'" data-min="'+e.dataset.min+'">⏱ '+e.dataset.min+' min: pulsa para empezar</button>'});
     c.hidden=!s||here;
     if(!s||here)c.innerHTML='';
     if(s&&!here)c.innerHTML='<span class="tm-t"></span>'+ctl()+'<button type="button" class="btn" data-tm="x" aria-label="Cerrar temporizador">✕</button>';
@@ -364,7 +382,7 @@ const PROG=(()=>{
     if(man&&man.ses===sid){o=man;src='fijado a mano hoy'}
     else{const D=(REG.PLAN.dias||{})[g]||{};let f=hoy(),d=D[f];
       if(!d&&TEST){f=Object.keys(D).sort().find(x=>x>=hoy())||Object.keys(D).sort().pop();d=f?D[f]:null}
-      if(d&&d.ses===sid){o=d;src='plan del '+fF(REG.PLAN.act)+(f!==hoy()?' · prueba con el día '+fF(f):'')}}
+      if(d&&d.ses===sid){o=d;src='plan del '+fF(REG.PLAN.act)+(f!==hoy()?', prueba con el día '+fF(f):'')}}
     if(!o)return null;const I=infoPant(sid),j=o.hasta?I.pid.indexOf(o.hasta):o.ep?I.ep.lastIndexOf(o.ep):-1;return j<0?null:{j,src}}
   function minsTimbre(){const d=new Date(),a=d.getHours()*60+d.getMinutes()+d.getSeconds()/60,mm=t=>{const x=t.split(':');return +x[0]*60+ +x[1]};
     const f=FRANJAS.find(x=>a>=mm(x[0])&&a<mm(x[1]));return f?mm(f[1])-a:null}
@@ -620,7 +638,7 @@ const ejIrr=(a,b)=>{const pa=M.pows(M.factor(a)),pb=M.pows(M.factor(b)),g=M.gcd(
   const ar='<svg class="hf-ar" viewBox="0 0 64 20" aria-hidden="true"><path d="M2 10H54"/><path d="M51 3L62 10L51 17"/></svg>';
   const lin='<span class="hf-l"><i class="hf-p">: '+g+'</i>'+ar+'</span>';
   return'<div class="scroll"><div class="hflow">'+
-    '<p class="hf-c" style="grid-column:1;grid-row:1">1 · Factorizo</p><p class="hf-c" style="grid-column:3;grid-row:1">2 · Calculo el MCD</p><p class="hf-c" style="grid-column:5;grid-row:1">3 · Divido entre el MCD</p>'+
+    '<p class="hf-c" style="grid-column:1;grid-row:1">1. Factorizo</p><p class="hf-c" style="grid-column:3;grid-row:1">2. Calculo el MCD</p><p class="hf-c" style="grid-column:5;grid-row:1">3. Divido entre el MCD</p>'+
     '<div class="hf-b" style="grid-column:1;grid-row:2"><span>'+fz(a,pa,pb)+'</span><span>'+fz(b,pb,pa)+'</span></div>'+
     '<span class="hf-a" style="grid-column:2;grid-row:2">'+ar+'</span>'+
     '<div class="hf-b mcd" style="grid-column:3;grid-row:2"><span>MCD = <b class="mc">'+g+'</b></span></div>'+
@@ -908,7 +926,7 @@ function debChip(d,s){const t={ab:'PLAZO ABIERTO',venc:'PLAZO TERMINADO'}[s.k];
 function debPlazoHTML(d,s){if(!d.plazo&&!d.mandado)return'';
   const q=s&&s.k==='ab'?debQuedan(d):'',man=d.mandado?debF(new Date(d.mandado+'T12:00').getTime()):'';
   return'<span class="dplz '+(s?s.k:'')+'">'+(man?'<span><small>MANDADOS</small><b>'+man+'</b></span>':'<span></span>')+'<span class="dar" aria-hidden="true">→</span>'+
-    (d.plazo?'<span class="lim"><small>PLAZO MÁXIMO</small><b>'+debF(debPlazoMs(d))+' · '+debH(debPlazoMs(d))+'</b>'+(q?'<em>Quedan '+q+'</em>':'')+'</span>':'<span></span>')+'</span>'}
+    (d.plazo?'<span class="lim"><small>PLAZO MÁXIMO</small><b>'+debF(debPlazoMs(d))+', '+debH(debPlazoMs(d))+'</b>'+(q?'<em>Quedan '+q+'</em>':'')+'</span>':'<span></span>')+'</span>'}
 function debEntTxt(d,s){const e=EST[d.id]||{};
   /* Plazo vencido: sin aviso. Esta app no sabe si se envió el formulario (pudo enviarse desde otro dispositivo); la prueba de entrega es el correo que manda el formulario */
   /* Plazo abierto: tampoco hay aviso; la entrega se comprueba con el correo que envía el formulario de Google */
@@ -921,7 +939,7 @@ function debCard(x){const s=debEst(x),v=debVencido(x);
     '<span class="muted">'+debHechos(x)+' de '+debN(x)+' apartados comprobados</span></div>'}
 function debBanner(){const d=debVisibles().find(debTiene);if(!d)return'';const s=debEst(d),v=debVencido(d);
   const tit={ab:'HAY DEBERES NUEVOS',venc:'PLAZO TERMINADO'}[s.k];
-  return'<div class="dban '+s.k+'"><span class="dbt">'+tit+'</span><span class="dbn">'+d.titulo+' · '+d.ref+'</span>'+debPlazoHTML(d,s)+debEntHTML(d,s)+
+  return'<div class="dban '+s.k+'"><span class="dbt">'+tit+'</span><span class="dbn">'+d.titulo+': '+d.ref+'</span>'+debPlazoHTML(d,s)+debEntHTML(d,s)+
     '<span class="dacc"><button type="button" class="btn pri" data-dgo="'+d.id+'">'+(s.k==='ab'?'Hacer los deberes':'Abrir los deberes')+'</button>'+(v?'<button type="button" class="dsol" data-dsol="'+d.id+'">VER SOLUCIONES</button>':'')+'</span></div>'}
 function debHomeCard(){const V=debVisibles(),d=V.find(debTiene);
   if(!DEBERES.length)return'';   /* sin deberes en la app: los del libro están en la portada de cada bloque */
@@ -974,7 +992,7 @@ function deberesDia(d){
     SEMS.map(q=>'<button type="button" class="btn dsv" role="radio" aria-checked="'+(e.sem===q[0])+'" data-sem="'+q[0]+'"><span class="dsi" aria-hidden="true">'+q[1]+'</span><span>'+q[2]+'</span></button>').join('')+
     '</div><label class="lab" for="deb-fr">'+(d.semL||'Una frase (opcional): ¿qué ha sido lo más difícil?')+'<input id="deb-fr" type="text" maxlength="60" autocomplete="off"></label></div>';
   if(d.gen||d.fijo)DT.start(e,L);
-  app.innerHTML='<div><p class="muted">Deberes · '+d.titulo+'</p><h1>'+d.ref+'</h1>'+(d.limite?'<p><b>'+d.limite+'</b></p>':'')+'<div id="deb-top" class="stack"></div></div>'+
+  app.innerHTML='<div><p class="muted">Deberes: '+d.titulo+'</p><h1>'+d.ref+'</h1>'+(d.limite?'<p><b>'+d.limite+'</b></p>':'')+'<div id="deb-top" class="stack"></div></div>'+
    '<p><button type="button" class="btn" id="deb-volver">◀ Todos los deberes</button></p>'+(conClave?'<p class="drst"><button type="button" class="btn rst" data-rst>Empezar desde cero (borrar todas las respuestas)</button></p>':'')+
    '<div class="card stack"><h2>Tu grupo</h2>'+identHTML()+'</div>'+
    (d.gen?'<div class="card stack" id="deb-clave"></div>':'')+
@@ -1073,7 +1091,7 @@ function deberesSol(d){
   debSemilla(d);
   const s=debEst(d),e=EST[d.id]||{},I=e.it||{};
   const L=[];d.items.forEach(it=>{L.push(it);(d.gems||[]).filter(g=>g.par===it.id&&I[g.id]&&I[g.id].n).forEach(g=>L.push(g))});
-  app.innerHTML='<div><p class="muted">Soluciones · '+d.titulo+'</p><h1>'+d.ref+'</h1><div class="stack"><span class="dfila">'+debChip(d,s)+'</span>'+debPlazoHTML(d,s)+'</div></div>'+
+  app.innerHTML='<div><p class="muted">Soluciones: '+d.titulo+'</p><h1>'+d.ref+'</h1><div class="stack"><span class="dfila">'+debChip(d,s)+'</span>'+debPlazoHTML(d,s)+'</div></div>'+
    '<p class="presets"><button type="button" class="btn" id="sol-dia">◀ Volver a los deberes de este día</button><button type="button" class="btn" id="sol-todos">◀ Todos los deberes</button></p>'+
    '<div class="card"><p>Compara con tu cuaderno. Pulsa cada apartado para ver el procedimiento. Si tu resultado no coincide, busca en qué paso cambia.</p>'+
    (d.gen?(e.sd?'<p class="muted">Son las soluciones de tus números.</p>':'<p class="muted"><b>Estos no son tus números.</b> Para ver las soluciones de los tuyos, entra primero en los deberes desde este dispositivo.</p>'):'')+'</div>'+
@@ -1091,12 +1109,12 @@ function limpia(){DT.stop();activo=null;NAV=null;hookPaso=null;AJUSTA=null;docum
 function home(){
   limpia();ruta={ses:null,ap:null};setHash('');
   app.innerHTML=(TEST?'<p class="card"><b>Modo prueba.</b> Funciones del docente con datos aparte, reloj simulado (una franja de 50 min desde que entraste) y sin envíos. Entra en un bloque y elige grupo. Para salir: botón «Salir» en clase o cierra la pestaña.</p>':'')+'<h1>'+APP.titulo+'</h1>'+
-   '<div class="inicio"><div class="card stack"><h2>Cómo se usa</h2><ol class="uso"><li>Elige un bloque y después un apartado.</li><li>Avanza paso a paso con «Siguiente». Lee siempre el recuadro de explicación: dice qué vemos, qué hacemos y por qué.</li><li>Compara tu cuaderno con la sección «Cuaderno» (arriba) y prepara el examen en «Examen».</li></ol>'+
+   '<div class="inicio"><div class="card stack"><h2>Cómo se usa</h2><ol class="uso"><li>Elige un bloque y después un apartado.</li><li>Avanza paso a paso con «Siguiente». Si estás en casa, lee el recuadro «Explicación»; cuando no lo necesites, ocúltalo.</li><li>Compara tu cuaderno con la sección «Cuaderno» (arriba) y prepara el examen en «Examen».</li></ol>'+
    (APP.leyenda===false?'':'<p class="legend"><span class="chip a">primer número</span><span class="chip b">segundo número</span><span class="chip ok">lo que tienen en común</span></p>')+'</div>'+
    debHomeCard()+'</div>'+
-   '<h2>Bloques</h2><div class="sesiones">'+SESIONES.map((s,k)=>s.id==='rp'||(ACS&&!apAcs(s).length)?'':'<button type="button" class="card sesion" data-s="'+s.id+'"><span class="f">'+(s.etq||'Bloque '+(k+1))+' · '+s.fecha+'</span><span class="t">'+s.titulo+'</span><span class="muted">'+s.resumen+'</span></button>').join('')+'</div>'+
+   '<h2>Bloques</h2><div class="sesiones">'+SESIONES.map((s,k)=>s.id==='rp'||(ACS&&!apAcs(s).length)?'':'<button type="button" class="card sesion" data-s="'+s.id+'"><span class="f">'+(s.etq||'Bloque '+(k+1))+', '+s.fecha+'</span><span class="t">'+s.titulo+'</span><span class="muted">'+s.resumen+'</span></button>').join('')+'</div>'+
    '<p class="muted">Los visores y «Practica» no guardan tus respuestas. En «Deberes», tus intentos se quedan en este dispositivo y solo se envían cuando pulsas «Entregar deberes». Cuaderno: todo lo que tiene que haber en tu cuaderno. Examen: simulacro, práctica por tipo con comprobación y visores paso a paso. Clase: las pantallas de la clase, una detrás de otra; se avanza con las flechas del teclado.</p>'+
-   (ACS?'':'<p class="presets">'+SESIONES.map((s,k)=>s.id==='rp'?'':'<button type="button" class="btn" data-g="'+s.id+'">Guion del docente · '+(s.etq||'bloque '+(k+1))+'</button>').join('')+'</p>');
+   (ACS?'':'<p class="presets">'+SESIONES.map((s,k)=>s.id==='rp'?'':'<button type="button" class="btn" data-g="'+s.id+'">Guion del docente: '+(s.etq||'bloque '+(k+1))+'</button>').join('')+'</p>');
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>abrir(b.dataset.s));
   {const he=$('#home-ex',app);if(he)he.onclick=examen}
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>abrir(b.dataset.g,'guion'));
@@ -1113,7 +1131,7 @@ function abrir(sid,aid){
   const AA=apAcs(ses);if(!AA.length)return ACS?home():cuaderno(ses.id);
   const ap=AA.find(a=>a[0]===aid)||AA[0];
   limpia();SEC='examen';pintaModo();ruta={ses:ses.id,ap:ap[0]};setHash(ses.id+'-'+ap[0]);
-  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen · Entender</p><p class="muted">'+(ses.etq||'Bloque '+(k+1))+' · '+ses.fecha+'</p><h1>'+ses.titulo+'</h1></div>'+
+  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen: Entender</p><p class="muted">'+(ses.etq||'Bloque '+(k+1))+', '+ses.fecha+'</p><h1>'+ses.titulo+'</h1></div>'+
    '<div class="tabs" role="tablist">'+AA.map(a=>'<button type="button" role="tab" aria-selected="'+(a[0]===ap[0])+'" data-a="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><section id="vista"></section>';
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>abrir(ses.id,b.dataset.a));
   AP[ap[0]]($('#vista'),ses);
@@ -1148,7 +1166,7 @@ function pgIndice(){
   const m=pgMapa(),L=UDH.T;
   let h='<form class="pgir"><label>'+L({es:'Ir a la página'})+' <input type="number" inputmode="numeric" min="1" max="'+m.tot+'" class="pgin"></label> <span class="muted">1–'+m.tot+'</span> <button type="submit" class="btn pri">'+L({es:'Ir'})+'</button></form>';
   m.B.forEach(b=>{const s=b.ses;
-    h+='<p class="pgb"><span class="pgr-n">'+b.ini+'</span><b>'+(s.fecha?s.fecha+' · ':'')+s.titulo+'</b></p>';
+    h+='<p class="pgb"><span class="pgr-n">'+b.ini+'</span><b>'+(s.fecha?s.fecha+', ':'')+s.titulo+'</b></p>';
     let ant=null;
     s.pantallas.forEach((p,j)=>{const k=subKey(p)||('#'+j);if(k===ant)return;ant=k;
       const cod=SUBN[k]||k.charAt(0)==='#'?'':'<b>'+k+'</b> ',nom=SUBN[k]?L(SUBN[k]):k.charAt(0)==='#'?p.titulo:((s.subs&&s.subs[k])||'');
@@ -1200,7 +1218,7 @@ function clase(ses){
   function prog(){
     if(vis()&&activo!==pl){pl=activo;if(!enIr&&r>0){r=0;pinta();return}}
     const pg=pgActual(),tp=pgMapa().tot;e.g.textContent=pg||'RP';e.g.hidden=false;if(REGISTRO&&pg)RG.pag(ses.id,i,pg-pgDe(ses.id,i,0));
-    e.p.textContent=[REGISTRO&&pg?'pág. '+pg+' / '+tp:'',REGISTRO?(i+1)+' / '+N:'',vis()?'paso '+(activo.pos()+1)+'/'+activo.len():'',ejTxt].filter(Boolean).join(' · ');e.p.title='Pantalla '+(i+1)+' de '+N;
+    e.p.textContent=[REGISTRO&&pg?'pág. '+pg+' / '+tp:'',REGISTRO?(i+1)+' / '+N:'',vis()?'paso '+(activo.pos()+1)+'/'+activo.len():'',ejTxt].filter(Boolean).join(', ');e.p.title='Pantalla '+(i+1)+' de '+N;
     e.bp.disabled=otra(-1)<0&&r===0&&(!vis()||activo.atStart())&&!vecinoHay(-1);
     e.bn.disabled=otra(1)<0&&r===R()&&(!vis()||activo.atEnd())&&!vecinoHay(1);
     ajusta();plan();
@@ -1240,8 +1258,8 @@ function clase(ses){
       else{let rest=qd,pos=est,st=0;for(const s of seg){const t=s[1]+s[2];if(st+t>pos+rest){k=s[0];break}st+=t}lleg=(k+1)+'. '+P[k].titulo}}
     const dif=qd===null?null:qd-falta,cl=i>J?'v':dif===null?'a':dif>=0?'v':dif>=-5?'a':'r';
     ch.className='plchip '+cl;ch.hidden=false;
-    ch.textContent=i>J?'🎯 objetivo cumplido':'🎯 '+(J+1)+' · faltan '+Math.round(falta)+(qd===null?' · fuera de franja':' · '+(dif>=0?'+':'−')+Math.abs(Math.round(dif)));
-    ch.title='Objetivo: '+(J+1)+'. '+P[J].titulo+' ('+src+')'+(lleg?' · Al timbre: '+lleg:'')+(prov?' · barra provisional hasta que empiece la clase':'');
+    ch.textContent=i>J?'🎯 objetivo cumplido':'🎯 '+(J+1)+', faltan '+Math.round(falta)+(qd===null?', fuera de franja':', '+(dif>=0?'+':'−')+Math.abs(Math.round(dif)));
+    ch.title='Objetivo: '+(J+1)+'. '+P[J].titulo+' ('+src+')'+(lleg?'. Al timbre: '+lleg:'')+(prov?'. Barra provisional hasta que empiece la clase':'');
     const op=$('.objpan',app);if(op&&!op.hidden)panelObj(J,src,falta,qd,lleg,A||{disp:qd===null?45:qd},T);
   }
   /* Oferta al elegir grupo: seguir donde lo dejamos y, antes, el repaso de inicio de la última copia hecha */
@@ -1252,21 +1270,21 @@ function clase(ses){
     const I=infoPant(qs),j=tPg?tPg.j:I.pid.indexOf(q.pid);if(j<0){qp.hidden=true;return}
     const fd=tPg?PG.fecha.split('-').reverse().slice(0,2).map(Number).join('/'):(d=>d.getDate()+'/'+(d.getMonth()+1))(new Date(q.t)),aqui=tPg?pgActual()===PG.seg:(q.ses===ses.id&&j===i);
     let rpj=-1;if(ses.id!=='rp'){const RP=SESIONES.find(x=>x.id==='rp');let c=null;for(let k=j-1;k>=0;k--){if(S.pantallas[k].cuad){c=S.pantallas[k].cuad.t;break}}
-      if(RP&&c)rpj=RP.pantallas.findIndex(x=>x.kick==='Repaso de inicio · '+c)}
+      if(RP&&c)rpj=RP.pantallas.findIndex(x=>x.kick==='Repaso de inicio: '+c)}
     if(aqui&&rpj<0){qp.hidden=true;return}
     const va=(sid,k)=>{try{localStorage.setItem(NS+APP.pre+'pos-'+sid,k)}catch(_){}qp.hidden=true;if(sid===ses.id)ir(k);else abrir(sid)};
-    qp.innerHTML='<b>'+g+'</b>'+(rpj>=0?'<button type="button" class="btn" data-q="rp">Antes, repaso de inicio: '+SESIONES.find(x=>x.id==='rp').pantallas[rpj].kick.replace('Repaso de inicio · ','')+'</button>':'')+
+    qp.innerHTML='<b>'+g+'</b>'+(rpj>=0?'<button type="button" class="btn" data-q="rp">Antes, repaso de inicio: '+SESIONES.find(x=>x.id==='rp').pantallas[rpj].kick.replace('Repaso de inicio: ','')+'</button>':'')+
       (aqui?'':tPg?'<button type="button" class="btn pri" data-q="s">▶ Seguir en pág. '+PG.seg+(PG.hoy?' (hoy':' ('+fd)+' acabamos en pág. '+PG.fin+')</button>':'<button type="button" class="btn pri" data-q="s">▶ Aquí nos quedamos ('+fd+'): '+(j+1)+'. '+S.pantallas[j].titulo+'</button>')+
       '<button type="button" class="btn" data-q="x" aria-label="Cerrar">✕</button>';
     qp.hidden=false;
     const b1=$('[data-q=rp]',qp),b2=$('[data-q=s]',qp);if(b1)b1.onclick=()=>va('rp',rpj);if(b2)b2.onclick=tPg?()=>{qp.hidden=true;irPg(PG.seg)}:()=>va(q.ses,j);$('[data-q=x]',qp).onclick=()=>{qp.hidden=true}}
   function panelObj(J,src,falta,qd,lleg,A,T){const op=$('.objpan',app),f=PROG.factores(),n2=x=>x.toFixed(2).replace('.',','),g=RG.grupo();
-    op.innerHTML='<p><b>Objetivo de hoy · '+g+'</b>: '+(J+1)+'. '+P[J].titulo+' <span class="muted">('+src+')</span></p>'+
-      '<p>Falta de plan: <b>'+Math.round(falta)+' min</b>'+(qd===null?' · fuera de franja de clase':' · quedan <b>'+Math.round(qd)+' min</b> útiles (timbre − 2)')+'</p>'+
+    op.innerHTML='<p><b>Objetivo de hoy, '+g+'</b>: '+(J+1)+'. '+P[J].titulo+' <span class="muted">('+src+')</span></p>'+
+      '<p>Falta de plan: <b>'+Math.round(falta)+' min</b>'+(qd===null?', fuera de franja de clase':', quedan <b>'+Math.round(qd)+' min</b> útiles (timbre − 2)')+'</p>'+
       (lleg?'<p>Al timbre, a este ritmo: <b>'+lleg+'</b></p>':'')+
       '<p class="muted">Plan del día al empezar: '+Math.round(T)+' min de pantallas para '+Math.round(A.disp)+' min disponibles'+(T>A.disp?' → <b class="cno">no cabía</b>':'')+'.</p>'+
-      '<p class="muted">Factores real / estimado: visor '+n2(f.v)+' · fija '+n2(f.f)+' · práctica '+n2(f.p)+' · copia '+n2(f.c)+'. Las pantallas ya dadas por algún grupo usan su tiempo real.</p>'+
-      '<p class="muted">Cambiar el objetivo solo para hoy:</p><div class="pidx">'+P.map((p,k)=>'<button type="button" class="btn'+(k===J?' pri':'')+'" data-oj="'+k+'">'+(k+1)+'. '+p.titulo+' <span class="muted">· '+p.kick+'</span></button>').join('')+'</div>'+
+      '<p class="muted">Factores real / estimado: visor '+n2(f.v)+', fija '+n2(f.f)+', práctica '+n2(f.p)+', copia '+n2(f.c)+'. Las pantallas ya dadas por algún grupo usan su tiempo real.</p>'+
+      '<p class="muted">Cambiar el objetivo solo para hoy:</p><div class="pidx">'+P.map((p,k)=>'<button type="button" class="btn'+(k===J?' pri':'')+'" data-oj="'+k+'">'+(k+1)+'. '+p.titulo+' <span class="muted">('+p.kick+')</span></button>').join('')+'</div>'+
       '<p><button type="button" class="btn" data-oj="-1">Volver al plan</button></p>';
     op.querySelectorAll('[data-oj]').forEach(b=>b.onclick=()=>{const k=+b.dataset.oj,kk=APP.pre+'obj-'+PROG.hoy()+'_'+g;
       if(k<0){try{localStorage.removeItem(NS+kk)}catch(e){}}else LS.set(kk,{ses:ses.id,hasta:infoPant(ses.id).pid[k]});op.hidden=true;plan()})}
@@ -1285,7 +1303,7 @@ function clase(ses){
       const k=ejS.cur,sv=ejS.n[k],nv=ejS.nuevo;ejS.n[k]=P[i].ej[k].pasos.length;ejS.nuevo=null;e.c.innerHTML=P[i].cuerpo(r,ejS);
       const f=calc(2.2);ejS.n[k]=sv;ejS.nuevo=nv;e.c.innerHTML=P[i].cuerpo(r,ejS);pon(f)}
     else calc(P[i].ejSel?2.2:1.3);
-    if(b.scrollHeight>b.clientHeight+2)b.style.overflowY='auto';trazaSx()}
+    if(b.scrollHeight>b.clientHeight+2)b.style.overflowY='auto';trazaSx();if(!REGISTRO&&UDH.vozCabe)UDH.vozCabe(b.parentNode,b,ajusta)}
   AJUSTA=ajusta;
   function pinta(){
     const p=P[i],nr=p.rev?p.rev.length:0;
@@ -1309,6 +1327,7 @@ function clase(ses){
     e.s.hidden=!UDH.marcaCod(p)||r<UDH.marcaUmbral(p);
     RG.fase(i,tr?'comp':cu?'copia':(r>0||(ejS&&ejS.n.some(x=>x>0)))?'resp':'exp');
     TM.mira(cu?ses.id+'-'+i:null);
+    if(!REGISTRO)UDH.vozPinta(app.querySelector('.pant'),UDH.vozTexto(p,r,ejS));
     prog();
   }
   function ir(j,fin){
@@ -1335,7 +1354,7 @@ function clase(ses){
   $('[data-n=ini]',app).onclick=()=>ir(0);$('[data-n=home]',app).onclick=home;
   if(REGISTRO){const pr=$('.regpan',app);
     const pintaG=()=>{app.querySelectorAll('[data-gr]').forEach(b=>b.classList.toggle('pri',b.dataset.gr===RG.grupo()));const bi=$('[data-n=int]',app);bi.classList.toggle('pri',RG.enInter());bi.textContent=RG.enInter()?'⚑ Fin':'⚑';bi.title=RG.enInter()?'Pulsa para terminar la interrupción':'Interrupción: aparta del tiempo de la pantalla lo que dure';
-      const ck=$('.rgclk',app),rl=RG.reloj();if(ck){ck.hidden=!rl;if(rl){ck.textContent=rl.hora+(rl.quedan!==null?' · quedan '+rl.quedan+' min':'');ck.title=rl.fin?'Hora actual y minutos hasta el timbre de las '+rl.fin:'Hora actual (fuera de franja de clase)';ck.classList.toggle('ya',rl.quedan!==null&&rl.quedan<=5)}}const st=$('.rgst',app);if(st){st.textContent=RG.grupo()?'':RG.cerrada()?'⏹ Registro cerrado: pulsa el grupo para seguir':'⚠ Elige grupo';st.hidden=!!RG.grupo()}
+      const ck=$('.rgclk',app),rl=RG.reloj();if(ck){ck.hidden=!rl;if(rl){ck.textContent=rl.hora+(rl.quedan!==null?', quedan '+rl.quedan+' min':'');ck.title=rl.fin?'Hora actual y minutos hasta el timbre de las '+rl.fin:'Hora actual (fuera de franja de clase)';ck.classList.toggle('ya',rl.quedan!==null&&rl.quedan<=5)}}const st=$('.rgst',app);if(st){st.textContent=RG.grupo()?'':RG.cerrada()?'⏹ Registro cerrado: pulsa el grupo para seguir':'⚠ Elige grupo';st.hidden=!!RG.grupo()}
       const n=RG.pendientes().filter(d=>d.id!==RG.actual()).length,br=$('[data-n=reg]',app);br.textContent=n?'📤 '+n:'📤';br.title=n?n+(n===1?' clase anterior sin enviar':' clases anteriores sin enviar'):'Registro de tiempos'};
     const nom=s=>{const x=SESIONES.find(z=>z.id===s);return x?(x.etq||s):s},noms=d=>(d.blq||[d.ses]).map(nom).join(' + ');
     const fecha=f=>f.split('-').reverse().slice(0,2).join('/');
@@ -1343,7 +1362,7 @@ function clase(ses){
     function panel(){const P=RG.pendientes();
       pr.innerHTML='<p><b>Registro de tiempos de este navegador</b></p>'+
         (TEST?'<p class="muted"><b>Modo prueba</b>: no se envía nada al formulario y estos tiempos no se mezclan con los reales.</p>':FORM_REG?'':'<p class="muted">Todavía no hay formulario conectado: de momento puedes copiar el resumen. Nada se pierde: queda guardado aquí hasta que lo envíes.</p>')+
-        (P.length?P.map(d=>'<div class="regrow"><span><b>'+fecha(d.fecha)+' · '+d.grupo+'</b> · '+noms(d)+' · '+mins(d)+' min'+(()=>{const f=RG.frontera(d);return f?' · hasta Ep. '+f.ep+(f.fases.indexOf('c')>=0?' (copia)':''):''})()+(()=>{const p=RG.pagina(d);return p?' · <b>fin pág. '+p.fin+' → seguir pág. '+p.seg+'</b>':''})()+(d.id===RG.actual()?' <span class="muted">(en curso)</span>':'')+(d.nEnv?' <span class="muted">(reenvío)</span>':'')+'</span>'+
+        (P.length?P.map(d=>'<div class="regrow"><span><b>'+fecha(d.fecha)+', '+d.grupo+'</b>: '+noms(d)+'; '+mins(d)+' min'+(()=>{const f=RG.frontera(d);return f?', hasta Ep. '+f.ep+(f.fases.indexOf('c')>=0?' (copia)':''):''})()+(()=>{const p=RG.pagina(d);return p?'; <b>fin pág. '+p.fin+' → seguir pág. '+p.seg+'</b>':''})()+(d.id===RG.actual()?' <span class="muted">(en curso)</span>':'')+(d.nEnv?' <span class="muted">(reenvío)</span>':'')+'</span>'+
           '<span class="grp">'+(FORM_REG&&!TEST?'<a class="btn pri" target="_blank" rel="noopener" data-rs="'+d.id+'" href="'+RG.enlace(d)+'">'+(d.id===RG.actual()?'Terminar y enviar':'Enviar al formulario')+'</a>':'<button type="button" class="btn" disabled title="Falta el enlace del formulario">Enviar al formulario</button>')+
           '<button type="button" class="btn" data-rc="'+d.id+'">'+(d.id===RG.actual()?'Terminar y copiar':'Copiar')+'</button></span><span class="rgok" data-rq="'+d.id+'" hidden>¿Se ha enviado bien? <button type="button" class="btn pri" data-rok="'+d.id+'">Sí</button><button type="button" class="btn" data-rno="'+d.id+'">Todavía no</button></span></div>').join('')
           :'<p class="muted">No hay clases pendientes de enviar.</p>')+
@@ -1371,12 +1390,12 @@ function clase(ses){
 }
 
 /* Guion del docente: todas las pantallas con minutos, notas y lo que se copia */
-function medida(k){if(!REGISTRO)return'';const m=TM.stat(k);return m?' · medido: '+m.min.toFixed(1).replace('.',',')+' min de media ('+m.n+(m.n===1?' uso':' usos')+')':''}
+function medida(k){if(!REGISTRO)return'';const m=TM.stat(k);return m?'; medido: '+m.min.toFixed(1).replace('.',',')+' min de media ('+m.n+(m.n===1?' uso':' usos')+')':''}
 function verB2(){
   const ok=k=>typeof AP[k]==='function';let sinCaja=false;
   try{const t=document.createElement('section');t.className='pant';t.style.cssText='position:absolute;visibility:hidden';t.innerHTML='<div class="explain"></div>';document.body.appendChild(t);sinCaja=getComputedStyle(t.firstChild).display==='none';t.remove()}catch(e){}
   const m=b=>b?'✓':'✗';
-  return'<p class="muted" id="ver-b2"><b>Versión del bloque 2:</b> orden '+REG.BLQ2.map(b=>b[0]).join(' · ')+' · visor de barras '+m(ok('suma'))+' · visor del cuadrado '+m(ok('producto')&&ok('cociente'))+' · modo Clase sin la caja «Qué hago / Por qué / Ojo» '+m(sinCaja)+'</p>'}
+  return'<p class="muted" id="ver-b2"><b>Versión del bloque 2:</b> orden '+REG.BLQ2.map(b=>b[0]).join(', ')+'; visor de barras '+m(ok('suma'))+'; visor del cuadrado '+m(ok('producto')&&ok('cociente'))+'; modo Clase sin la caja «Qué hago / Por qué / Ojo» '+m(sinCaja)+'</p>'}
 function guion(ses){
   limpia();ruta={ses:ses.id,ap:'guion'};setHash(ses.id+'-guion');
   const tot={};
@@ -1388,18 +1407,18 @@ function guion(ses){
     else L.push({et:nr?'Pregunta':'Pantalla',r:0,html:typeof p.cuerpo==='function'?p.cuerpo(0):(p.cuerpo||'')});
     (p.rev||[]).forEach((x,k)=>{const cu=typeof p.cuerpo==='function'?p.cuerpo(k+1):(p.cuerpo||'');
       L.push({et:'Respuesta'+(nr>1?' '+(k+1):''),r:k+1,html:p.visor?x:p.solo?cu:'<div class="dos"><div class="stack">'+cu+'</div><div class="stack">'+(p.rev.slice(p.rem?k:0,k+1).map(z=>'<div class="rev">'+z+'</div>').join(''))+'</div></div>'})});
-    if(p.cuad)L.push({et:(ses.etqCopia||'Copiar al cuaderno')+' · '+p.cmin+' min',r:nr+1,cu:1,html:'<div class="pcuad"><p class="alc"><span>✎ '+(ses.etqCopia||'Copiar al cuaderno')+'</span></p>'+cuadHTML(p.cuad)+'</div>'});
+    if(p.cuad)L.push({et:(ses.etqCopia||'Copiar al cuaderno')+', '+p.cmin+' min',r:nr+1,cu:1,html:'<div class="pcuad"><p class="alc"><span>✎ '+(ses.etqCopia||'Copiar al cuaderno')+'</span></p>'+cuadHTML(p.cuad)+'</div>'});
     if(p.tras)L.push({et:'Después de copiar',r:nr+(p.cuad?2:1),html:p.tras});
     return L}
   const bloques=ses.pantallas.map((p,j)=>{const w=p.cuad?palabras(p.cuad):0;const t=tot[p.parte]||(tot[p.parte]={m:0,w:0});t.m+=p.min||0;t.w+=w;t.c=(t.c||0)+(p.cmin||0);
     const E=estados(p),g=p.g||[];
-    return'<section class="card gscr"><div><p class="muted">'+p.kick+' · parte '+p.parte+'</p><h2>'+(j+1)+'. '+p.titulo+(p.alu?' <span class="chip">solo alumno</span>':'')+'</h2><p class="muted">'+(p.min||'')+' min'+(p.cuad?' + '+p.cmin+' min de copia ('+w+' palabras)'+medida(ses.id+'-'+j):'')+' <span class="real" data-j="'+j+'"></span></p>'+
+    return'<section class="card gscr"><div><p class="muted">'+p.kick+', parte '+p.parte+'</p><h2>'+(j+1)+'. '+p.titulo+(p.alu?' <span class="chip">solo alumno</span>':'')+'</h2><p class="muted">'+(p.min||'')+' min'+(p.cuad?' + '+p.cmin+' min de copia ('+w+' palabras)'+medida(ses.id+'-'+j):'')+' <span class="real" data-j="'+j+'"></span></p>'+
       (UDH.marcaCod(p)?'<p><span class="chip ok">Dossier '+UDH.marcaCod(p)+'</span>'+(p.dos?' <span class="muted">'+p.dos+'</span>':'')+'</p>':'')+'</div>'+
       E.map((x,k)=>'<div class="grow"><div class="gmini"><div class="mi"><p class="kick">'+p.kick+'</p>'+(x.cu?'':'<h1>'+p.titulo+'</h1>')+x.html+'</div></div>'+
-        '<div class="gtxt"><span class="gq">'+(pgDe(ses.id,j,k)?'Pág. '+pgDe(ses.id,j,k)+' · ':'')+'Pulsación '+(k+1)+' · '+x.et+(UDH.marcaCod(p)&&x.r>=UDH.marcaUmbral(p)?' <span class="gacs">● '+UDH.marcaCod(p)+'</span>':'')+'</span><p>'+(g[k]||'<span class="muted">Sin texto de guion para esta pulsación.</span>')+'</p></div></div>').join('')+
+        '<div class="gtxt"><span class="gq">'+(pgDe(ses.id,j,k)?'Pág. '+pgDe(ses.id,j,k)+', ':'')+'Pulsación '+(k+1)+': '+x.et+(UDH.marcaCod(p)&&x.r>=UDH.marcaUmbral(p)?' <span class="gacs">● '+UDH.marcaCod(p)+'</span>':'')+'</span><p>'+(g[k]||'<span class="muted">Sin texto de guion para esta pulsación.</span>')+'</p></div></div>').join('')+
       (p.nota?'<p class="muted gnota"><b>Notas de diseño:</b> '+p.nota+'</p>':'')+'</section>'}).join('');
   app.innerHTML='<div><p class="muted">Guion del docente</p><h1>'+ses.titulo+'</h1></div>'+
-   '<p>'+Object.keys(tot).map(k=>'<b>Parte '+k+'</b>: '+tot[k].m+' min estimados · '+tot[k].w+' palabras al cuaderno · '+tot[k].c+' min de copia de media').join(' &nbsp;|&nbsp; ')+'</p>'+
+   '<p>'+Object.keys(tot).map(k=>'<b>Parte '+k+'</b>: '+tot[k].m+' min estimados, '+tot[k].w+' palabras al cuaderno, '+tot[k].c+' min de copia de media').join(' &nbsp;|&nbsp; ')+'</p>'+
    (REGISTRO&&ses.id==='s3'?verB2():'')+
    '<p class="muted">Cada fila es una pulsación de «Siguiente» en modo Clase: a la izquierda, lo que se proyecta; a la derecha, lo que se dice en ese momento. En clase no se proyecta la explicación de los visores: bajo el dibujo solo sale el término del paso, «Paso n» o «Comprobamos»; la explicación la das tú. El círculo verde ● marca las pulsaciones en que el dossier adaptado tiene algo que rellenar, en el orden de la hoja impresa. Los minutos de copia son una media estimada, pendiente de cronometrar. La app recuerda en qué pantalla te quedaste.</p>'+
    '<p class="muted">Registro de tiempos de clase en este navegador: <b>'+(REGISTRO?'activado':'desactivado')+'</b>. <button type="button" class="btn" id="reg-doc">'+(REGISTRO?'Desactivar':'Activar (solo en el ordenador del aula)')+'</button></p><p class="muted" id="reg-fuente"></p>'+
@@ -1413,8 +1432,8 @@ function guion(ses){
       D.forEach(d=>{const t=FS.reduce((a,f)=>a+(d.ag[pre+PID[j]+'_'+f]||0),0),it=d.ag[pre+PID[j]+'_interr']||0;
         if(t||it){(por[d.grupo]||(por[d.grupo]=[])).push({t,f:FS.map(f=>d.ag[pre+PID[j]+'_'+f]||0)});if(it)ints.push(it)}});
       const gs=Object.keys(por).sort();if(!gs.length)return;
-      el.textContent='real: '+gs.map(g=>mn(por[g].reduce((a,x)=>a+x.t,0)/por[g].length)+' ('+g+')').join(' · ')+(ints.length?' · ⚑ '+mn(ints.reduce((a,x)=>a+x,0)/ints.length):'');
-      el.title=gs.map(g=>g+': '+FS.map((f,k)=>f+' '+mn(por[g].reduce((a,x)=>a+x.f[k],0)/por[g].length)).join(' · ')).join('  |  ')})});
+      el.textContent='real: '+gs.map(g=>mn(por[g].reduce((a,x)=>a+x.t,0)/por[g].length)+' ('+g+')').join(', ')+(ints.length?'; ⚑ '+mn(ints.reduce((a,x)=>a+x,0)/ints.length):'');
+      el.title=gs.map(g=>g+': '+FS.map((f,k)=>f+' '+mn(por[g].reduce((a,x)=>a+x.f[k],0)/por[g].length)).join(', ')).join('  |  ')})});
   $('#reg-doc').onclick=()=>{if(TEST)return;REGISTRO=!REGISTRO;try{localStorage.setItem(APP.pre+'docente',REGISTRO?'1':'0')}catch(e){}guion(ses)};
 }
 /* ===== EX-MOTOR: aritmética exacta, árbol de expresión y generador de pasos (sin DOM) ===== */
@@ -1751,7 +1770,7 @@ function cuaderno(foco){
   app.innerHTML='<div class="sestitle"><p class="muted">'+APP.unidad+'</p><h1>Cuaderno</h1></div>'+
    '<p>Esto es lo que tiene que haber en tu cuaderno, en este orden. Compáralo con el tuyo y completa lo que falte. Los ejemplos se hacen en el cuaderno, pero no hace falta copiarlos tal cual.</p>'+
    '<p class="presets">Ir a: '+S.map(s=>'<button type="button" class="btn" data-go="'+s.id+'">'+(s.etq||s.titulo)+'</button>').join('')+'</p>'+
-   '<div class="stack">'+S.map(s=>'<section class="card cuaderno stack" id="cq-'+s.id+'"><h2>'+(s.etq?s.etq+' · ':'')+s.titulo+'</h2>'+
+   '<div class="stack">'+S.map(s=>'<section class="card cuaderno stack" id="cq-'+s.id+'"><h2>'+(s.etq?s.etq+'. ':'')+s.titulo+'</h2>'+
      s.pantallas.filter(p=>p.cuad).map(p=>'<div class="blq">'+cuadHTML(p.cuad)+'</div>').join('')+'</section>').join('')+'</div>';
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const e=$('#cq-'+b.dataset.go);if(e)try{e.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){e.scrollIntoView()}});
   if(foco){const e=$('#cq-'+foco);if(e)setTimeout(()=>{try{e.scrollIntoView({block:'start'})}catch(_){}},0)}
@@ -1770,7 +1789,7 @@ function examen(){
    (REG.simGen?'<h2>Simulacro</h2><div class="card stack"><p>'+(REG.simCorto||'<b>Examen de prueba, 45 minutos</b>, con la estructura del examen de esta unidad.')+'</p><p class="presets"><button type="button" class="btn pri" id="ex-sim">'+(simLoad().cur?'Continuar el simulacro en curso':'Empezar el simulacro')+'</button></p>'+simHist(simLoad().h).replace(/^<div class="card stack">/,'<div class="stack">')+'</div>':'')+
    exEnvioHTML('pra','Enviar mi progreso al profesor','Enviar mi progreso')+'<h2>Practica por tipo</h2><div class="sesiones">'+EXT.map(t=>{const e=exEst(t.id),p=(LS.get(APP.pre+'ex',{}))[t.id]||{};
      return'<button type="button" class="card sesion" data-ex="'+t.id+'"><span class="f"><span class="exdot '+e+'" aria-hidden="true"></span>'+EXET[e]+'</span><span class="t">'+t.nom+'</span><span class="muted">'+(p.s?'Racha actual: '+p.s:'Ejercicios con números nuevos cada vez')+'</span></button>'}).join('')+'</div>'+
-   '<h2>Entender</h2><p class="muted">Visores paso a paso y práctica de cada bloque.</p><div class="sesiones">'+E.map(x=>'<div class="card stack"><span class="t">'+(x.s.etq?x.s.etq+' · ':'')+x.s.titulo+'</span><span class="presets">'+x.ap.map(a=>'<button type="button" class="btn" data-ab="'+x.s.id+'|'+a[0]+'">'+a[1]+'</button>').join('')+'</span></div>').join('')+'</div>';
+   '<h2>Entender</h2><p class="muted">Visores paso a paso y práctica de cada bloque.</p><div class="sesiones">'+E.map(x=>'<div class="card stack"><span class="t">'+(x.s.etq?x.s.etq+'. ':'')+x.s.titulo+'</span><span class="presets">'+x.ap.map(a=>'<button type="button" class="btn" data-ab="'+x.s.id+'|'+a[0]+'">'+a[1]+'</button>').join('')+'</span></div>').join('')+'</div>';
   app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>exTipo(b.dataset.ex));
   {const bs=$('#ex-sim');if(bs)bs.onclick=()=>simulacro()}
   const bAcs=$('#ex-acs');if(bAcs)bAcs.onclick=()=>{window.ACSMOD.activar();window.ACSMOD.open()};
@@ -1869,12 +1888,12 @@ function exTipo(id){
   if(id==='sim')return simulacro();
   const T=EXT.find(t=>t.id===id);if(!T)return examen();
   salirClase();limpia();SEC='examen';ruta={ses:null,ap:'examen'};setHash('examen-'+id);pintaModo();
-  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen · Practica por tipo</p><h1>'+T.nom+'</h1></div>'+
+  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen: Practica por tipo</p><h1>'+T.nom+'</h1></div>'+
    '<p><button type="button" class="btn" id="ex-atras">← Todos los tipos</button></p><div class="stack" id="ex-zona"></div>';
   $('#ex-atras').onclick=examen;
   const zona=$('#ex-zona');let ex,ints,hecho,vistos;
   function nuevo(){ex=T.gen();ints=0;hecho=false;vistos=false;if(window.__EX)window.__EX.cur=ex;pinta()}
-  function racha(){const p=(LS.get(APP.pre+'ex',{}))[id]||{};return'Racha: <b>'+(p.s||0)+'</b> bien seguidos'+(p.b?' · mejor: '+p.b:'')}
+  function racha(){const p=(LS.get(APP.pre+'ex',{}))[id]||{};return'Racha: <b>'+(p.s||0)+'</b> bien seguidos'+(p.b?', mejor: '+p.b:'')}
   function resp(){
     if(EXK(ex.kind))return exRespX(ex,id);
     if(ex.kind==='cls')return'<div class="stack">'+ex.items.map((it,i)=>'<div class="exclf" data-i="'+i+'"><span><b>'+'abcdef'[i]+')</b> '+exN(it.h)+'</span><select aria-label="Tipo de decimal"><option value="">Elige…</option><option value="ex">Decimal exacto</option><option value="pu">Periódico puro</option><option value="mi">Periódico mixto</option><option value="ir">Número irracional</option></select><p class="exvfe" hidden></p></div>').join('')+'</div>';
@@ -1882,7 +1901,7 @@ function exTipo(id){
     if(ex.kind==='frac')return'<div class="cjw"><span>Tu respuesta (fracción irreducible)</span>'+CAJA.html('frac',{neg:true})+'</div><p class="muted">Si el resultado es un número entero, escríbelo en la casilla de arriba y deja la de abajo vacía.</p>';
     return'<label class="exnum">Tu respuesta <input type="text" id="ex-in" inputmode="'+(/^[-−]|\//.test(String(ex.sol))?'text':'decimal')+'" autocomplete="off" aria-label="Tu respuesta"> '+(ex.unit||'')+'</label>'}
   function pinta(){
-    zona.innerHTML='<section class="card stack exc item"><p class="muted">'+racha()+' · Hazlo en el cuaderno y escribe aquí el resultado.</p>'+ex.q()+
+    zona.innerHTML='<section class="card stack exc item"><p class="muted">'+racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.</p>'+ex.q()+
      '<form novalidate class="stack">'+resp()+'<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p></form>'+
      '<div class="fb" id="ex-fb" hidden></div><div id="ex-pasos" class="stack" hidden></div>'+
      '<p class="presets"><button type="button" class="btn" id="ex-ver" hidden>Ver los pasos</button><button type="button" class="btn" id="ex-otro">Otro igual</button>'+(T.cq?'<button type="button" class="btn" id="ex-how">¿Cómo se hacía?</button>':'')+'</p>'+
@@ -1899,7 +1918,7 @@ function exTipo(id){
         form.querySelectorAll('select').forEach(x=>x.disabled=true);hecho=true;
         stats(p=>{p.n++;if(bien===6){p.s++;p.b=Math.max(p.b,p.s);p.l='ok'}else{p.s=0;p.l='mal'}});
         msg(bien===6?'good':'sol','Has acertado '+bien+' de 6.'+(bien===6?'':' Mira la explicación de los que has fallado.'));
-        $('.muted',zona).innerHTML=racha()+' · Hazlo en el cuaderno y escribe aquí el resultado.';return}
+        $('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';return}
       if(ex.kind==='vf'){
         const rs=ex.items.map((it,i)=>{const r=form.querySelector('input[name=vf'+i+']:checked');return r?r.value==='1':null});
         if(rs.some(x=>x===null)){msg('hint','Contesta las cuatro frases antes de comprobar.');return}
@@ -1908,7 +1927,7 @@ function exTipo(id){
         form.querySelectorAll('input').forEach(x=>x.disabled=true);hecho=true;
         stats(p=>{p.n++;if(bien===4){p.s++;p.b=Math.max(p.b,p.s);p.l='ok'}else{p.s=0;p.l='mal'}});
         msg(bien===4?'good':'sol','Has acertado '+bien+' de 4.'+(bien===4?'':' Mira la explicación de las que has fallado.'));
-        $('.muted',zona).innerHTML=racha()+' · Hazlo en el cuaderno y escribe aquí el resultado.';return}
+        $('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';return}
       let a;
       if(EXK(ex.kind)){a=exLeeX(form,ex);if(a===''){msg('hint','Escribe tu respuesta antes de comprobar.');return}if(a.fmt){msg('hint',a.fmt);return}}
       else if(ex.kind==='frac'){a=exLeeFr(form);if(a===''){msg('hint','Escribe tu respuesta antes de comprobar.');return}if(a.fmt){msg('hint',a.fmt);return}}
@@ -1916,11 +1935,11 @@ function exTipo(id){
       const r=exCheck(ex,a);
       if(r.st==='ok'){hecho=true;form.querySelectorAll('input,button').forEach(x=>x.disabled=true);
         stats(p=>{p.n++;p.l='ok';if(!vistos){p.s++;p.b=Math.max(p.b,p.s)}});
-        msg('good','Correcto.'+(ints?'':' A la primera.'));$('.muted',zona).innerHTML=racha()+' · Hazlo en el cuaderno y escribe aquí el resultado.';$('#ex-ver').hidden=false;$('#ex-ver').textContent='Ver cómo se hace';return}
+        msg('good','Correcto.'+(ints?'':' A la primera.'));$('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';$('#ex-ver').hidden=false;$('#ex-ver').textContent='Ver cómo se hace';return}
       if(r.st==='casi'){msg('casi',r.m);return}
       ints++;stats(p=>{p.n++;p.l='mal';if(ints>=2)p.s=0});
       msg('hint','<b class="cno">No es correcto.</b> '+(r.m||'Revisa tus pasos en el cuaderno.')+(ints>=2?' Mira los pasos y repítelo en tu cuaderno.':' Inténtalo otra vez.'));
-      if(ints>=2){$('#ex-ver').hidden=false;$('.muted',zona).innerHTML=racha()+' · Hazlo en el cuaderno y escribe aquí el resultado.'}});
+      if(ints>=2){$('#ex-ver').hidden=false;$('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.'}});
     $('#ex-ver').onclick=()=>{const w=$('#ex-pasos');if(!w.hidden){w.hidden=true;return}vistos=true;w.hidden=false;pasos(w)};
     $('#ex-otro').onclick=()=>{if(!hecho&&ex.kind==='vf')exGuarda(id,p=>{});nuevo()};
     if(T.cq){$('#ex-how').onclick=()=>{$('#ex-como').hidden=!$('#ex-como').hidden};$('#ex-c1').onclick=()=>cuaderno(T.cq)}
@@ -1971,7 +1990,7 @@ function simulacro(sd){
   const S=REG.simGen(cur.seed),A=REG.simAps(S);
   simPagina(cur,S,A,cur.fase)}
 function simPortada(o,sd){
-  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen · Simulacro</p><h1>Simulacro de examen</h1></div>'+
+  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen: Simulacro</p><h1>Simulacro de examen</h1></div>'+
    '<p><button type="button" class="btn" id="ex-atras">← Preparar el examen</button></p>'+
    '<div class="card stack"><p><b>'+(REG.simDesc||'Un examen de prueba con la estructura del examen de esta unidad: 45 minutos.')+'</b></p>'+(sd?'<p class="box"><b>Simulacro común:</b> todos los de tu clase tenéis los mismos ejercicios (código '+sd+').</p>':'')+
    (REG.simIntro||'<ul class="uso"><li>Hazlo en el cuaderno o en un folio, <b>sin apuntes</b> y sin calculadora, como en el examen.</li><li>Cuando termines, o se acabe el tiempo, pulsa «He terminado» y escribe tus resultados.</li><li>Solo cuenta el resultado: bien o mal. Un resultado bien calculado pero <b>sin simplificar</b> vale el 75 % de ese apartado.</li><li>El reloj sigue en marcha aunque cambies de pantalla. Al llegar a 0 te avisa, pero puedes seguir: se anota el tiempo extra.</li><li>La nota es orientativa: en el examen de verdad también puntúan el procedimiento, la comprobación de una conversión y la variante de un problema.</li></ul>'+
@@ -1979,11 +1998,11 @@ function simPortada(o,sd){
    (REG.simNiveles?simNivHTML(sd):'<p class="presets"><button type="button" class="btn pri" id="sim-ini">Empezar el simulacro</button></p>')+'</div>'+simHist(o.h);
   $('#ex-atras').onclick=examen;if(REG.simNiveles)app.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>simStart(sd,+b.dataset.nv));else $('#sim-ini').onclick=()=>simStart(sd)}
 function simNivHTML(sd){const N=REG.simNiveles,f=sd>=1e9?simNv(sd):0;
-  return'<p><b>Elige el nivel</b> (una sola vez, antes de empezar):</p><div class="stack">'+[1,2,3].filter(v=>!f||v===f).map(v=>'<div class="card stack"><p><b>'+N[v].nom+'</b> · '+N[v].desc+'</p><p class="presets"><button type="button" class="btn'+(v===2?' pri':'')+'" data-nv="'+v+'" id="sim-ini'+v+'">Empezar «'+N[v].nom+'»</button></p></div>').join('')+'</div><p class="box"><b>'+N.aviso+'</b></p>'}
+  return'<p><b>Elige el nivel</b> (una sola vez, antes de empezar):</p><div class="stack">'+[1,2,3].filter(v=>!f||v===f).map(v=>'<div class="card stack"><p><b>'+N[v].nom+'</b>: '+N[v].desc+'</p><p class="presets"><button type="button" class="btn'+(v===2?' pri':'')+'" data-nv="'+v+'" id="sim-ini'+v+'">Empezar «'+N[v].nom+'»</button></p></div>').join('')+'</div><p class="box"><b>'+N.aviso+'</b></p>'}
 function simHist(h){
   if(!h.length)return'';
   return'<div class="card stack"><h2>Tus últimos simulacros</h2><div class="scroll"><table class="t"><tr><th>Fecha</th><th>Nota</th><th>Tiempo</th></tr>'+h.map(x=>{const d=new Date(x.f);
-    return'<tr><td>'+d.getDate()+'/'+(d.getMonth()+1)+' · '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+'</td><td>'+(x.v===1?'<b>Con ayudas</b>':'<b>'+String(x.n).replace('.',',')+'</b> / 10'+(x.v===3?' · Reto':''))+'</td><td>'+exMS(x.t)+(x.x>0?' <span class="cno">(+'+exMS(x.x)+')</span>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
+    return'<tr><td>'+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+'</td><td>'+(x.v===1?'<b>Con ayudas</b>':'<b>'+String(x.n).replace('.',',')+'</b> / 10'+(x.v===3?', Reto':''))+'</td><td>'+exMS(x.t)+(x.x>0?' <span class="cno">(+'+exMS(x.x)+')</span>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
 /* Enunciados */
 /* Cuerpo del simulacro a partir de REG.simEstructura (lista de secciones) y S.secs (ítems ya generados) */
 function simCuerpoE(S,fase){
@@ -2017,7 +2036,7 @@ function simPagina(cur,S,A,fase){
   app.innerHTML='<div class="exsim"><div class="exbar" id="sim-bar"><span><span class="muted" id="sim-lab"></span><br><span class="exclock" id="sim-clock">45:00</span></span>'+
    (exam?'<button type="button" class="btn pri" id="sim-fin">He terminado</button>':'<span class="muted">Tiempo empleado: <b>'+exMS(cur.te-cur.t0)+'</b>'+(cur.te-cur.t0>SIMDUR?' <span class="cno">(+'+exMS(cur.te-cur.t0-SIMDUR)+')</span>':'')+'</span>')+'</div>'+
    '<div class="exalerta" id="sim-alerta" role="alert" hidden>⏰ Se ha acabado el tiempo (45:00). Puedes seguir, pero anota cuánto te pasas: el tiempo extra se registra.</div>'+
-   '<div class="sestitle"><p class="muted">Preparar el examen · Simulacro</p><h1>'+(REG.simTitulo||'Simulacro · UD2 Fracciones y decimales')+(REG.simNiveles&&S.niv?' · '+REG.simNiveles[S.niv].nom:'')+'</h1></div>'+
+   '<div class="sestitle"><p class="muted">Preparar el examen: Simulacro</p><h1>'+(REG.simTitulo||'Simulacro: UD2 Fracciones y decimales')+(REG.simNiveles&&S.niv?', '+REG.simNiveles[S.niv].nom:'')+'</h1></div>'+
    (exam?'<div class="card"><p><b>Hazlo en el cuaderno o en un folio.</b> Cuando termines, pulsa «He terminado» y escribe aquí tus resultados.</p></div>':'<div class="card"><p><b>Escribe tus resultados.</b> Lo que dejes en blanco cuenta como mal. Después pulsa «Calcular mi nota».</p></div>')+
    '<div class="stack">'+simCuerpo(S,fase)+'</div>'+(exam?'':'<p class="presets"><button type="button" class="btn pri" id="sim-nota">Calcular mi nota</button></p><p class="dfalta" id="sim-aviso" hidden></p>')+'</div>';
   const top=($('.top')||{offsetHeight:0}).offsetHeight;$('#sim-bar').style.top=top+'px';$('#sim-alerta').style.top=(top+($('#sim-bar').offsetHeight||60))+'px';
@@ -2087,12 +2106,12 @@ function simResultado(S,A,R,pts,nota,te,x,seed){
   const nom=id=>(EXT.find(t=>t.id===id)||{nom:id}).nom;
   let tab='';
   (REG.simEstructura?REG.simEstructura.map(s=>s.id):[1,2,3,4,5,6]).forEach(ej=>{const L=R.filter(r=>r.ej===ej),p=L.reduce((s,r)=>s+r.pts,0),m=L.reduce((s,r)=>s+r.max,0);
-    tab+='<section class="card stack"><h2>'+EJN[ej]+' <span class="muted">· '+String(Math.round(p*100)/100).replace('.',',')+' de '+String(Math.round(m*100)/100).replace('.',',')+' p</span></h2>'+
-      L.map(r=>{const a=A.find(z=>z.id===r.id);return'<div class="exres '+(r.est==='ok'?'bien':r.est==='casi'?'casi':'mal')+'" data-id="'+r.id+'"><p><b>'+r.id.slice(1)+')</b> '+EV[r.est]+(r.resp?' · Tu respuesta: <b>'+r.resp+'</b>':'')+(r.est!=='ok'?' · Correcta: <b>'+r.cor+'</b>':'')+'</p>'+
+    tab+='<section class="card stack"><h2>'+EJN[ej]+' <span class="muted">'+String(Math.round(p*100)/100).replace('.',',')+' de '+String(Math.round(m*100)/100).replace('.',',')+' p</span></h2>'+
+      L.map(r=>{const a=A.find(z=>z.id===r.id);return'<div class="exres '+(r.est==='ok'?'bien':r.est==='casi'?'casi':'mal')+'" data-id="'+r.id+'"><p><b>'+r.id.slice(1)+')</b> '+EV[r.est]+(r.resp?'. Tu respuesta: <b>'+r.resp+'</b>':'')+(r.est!=='ok'?'. Correcta: <b>'+r.cor+'</b>':'')+'</p>'+
         (r.nota&&r.est!=='ok'?'<p class="muted">'+r.nota+'</p>':'')+(a.ex&&a.ex.modelo?'<div class="box">'+a.ex.modelo+'</div>':'')+
         ((a.ex&&(a.ex.tree||a.ex.pasos||a.ex.pizarra))?'<p class="presets"><button type="button" class="btn" data-pasos="'+r.id+'">Ver los pasos</button></p><div class="stack" data-ph="'+r.id+'" hidden></div>':'')+'</div>'}).join('')+'</section>'});
-  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen · Simulacro</p><h1>Resultado del simulacro</h1></div>'+
-   '<div class="card stack exnota '+(nv===1?(pc>=.8?'ok':'no'):col)+'">'+(nv===1?'<p><b>Con ayudas</b> · Has acertado '+nOk+' de '+A.length+' apartados.</p>':'<p class="exnn">'+String(nota).replace('.',',')+' <span>/ 10</span></p>')+'<p>'+(nv===1?'':'Sobre '+pf2(SIMTOT())+' puntos corregibles: <b>'+pf2(pts)+'</b> de '+pf2(SIMTOT())+'. ')+'Tiempo: <b>'+exMS(te)+'</b>'+(x>0?' · <span class="cno">te has pasado '+exMS(x)+'</span>':'')+'.</p>'+
+  app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen: Simulacro</p><h1>Resultado del simulacro</h1></div>'+
+   '<div class="card stack exnota '+(nv===1?(pc>=.8?'ok':'no'):col)+'">'+(nv===1?'<p><b>Con ayudas</b>: Has acertado '+nOk+' de '+A.length+' apartados.</p>':'<p class="exnn">'+String(nota).replace('.',',')+' <span>/ 10</span></p>')+'<p>'+(nv===1?'':'Sobre '+pf2(SIMTOT())+' puntos corregibles: <b>'+pf2(pts)+'</b> de '+pf2(SIMTOT())+'. ')+'Tiempo: <b>'+exMS(te)+'</b>'+(x>0?'; <span class="cno">te has pasado '+exMS(x)+'</span>':'')+'.</p>'+
    '<p class="muted">'+((nv===1?N.sinNota:nv===3?N.avisoReto:'')||REG.simAviso||'Solo cuentan resultados: en el examen real también puntúan la comprobación del apartado 5, la variante del apartado 7 y el procedimiento (hasta 1,25 puntos más), así que esta nota puede salir algo más baja que la real.')+'</p></div>'+
    simNivSig(nv,pc,nota,N)+(falls.length?'<div class="card stack"><h2>Practica lo que has fallado</h2><p class="presets">'+falls.map(id=>'<button type="button" class="btn" data-pr="'+id+'">'+nom(id)+'</button>').join('')+'</p></div>':'')+
    exEnvioHTML('sim','Enviar mi resultado al profesor','Enviar mi resultado')+tab+'<p class="presets"><button type="button" class="btn pri" id="sim-otro">Otro simulacro</button><button type="button" class="btn" id="ex-atras">← Preparar el examen</button></p>'+simHist(simLoad().h);
