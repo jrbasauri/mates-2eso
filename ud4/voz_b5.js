@@ -25,7 +25,10 @@ window.UDH.voz({
  'b5-mono-pr':{v:['Antes de destapar cada apartado, escribe tu resultado. Fíjate bien en el signo del monomio de fuera.',
    'Cuenta los términos de cada resultado: tienen que ser tantos como había dentro de su paréntesis.'],
    ej:{'1.2':'El monomio de fuera es negativo y el −6 también: menos por menos da más.','2.2':'La a de fuera se junta con la a de dentro y queda a². Los dos menos dan más.','2.3':'Multiplicar por 1 no borra el término: queda el monomio de fuera tal cual.'}},
- 'b5-prod':{v:['Cada casilla cruza un término de un lado con uno del otro. Rellena la tabla en tu cuaderno.',
+ 'b5-prod':{v:['Cada casilla cruza un término de un lado con uno del otro. Cuenta cuántas casillas hay y rellénalas en tu cuaderno.',
+   'Son cuatro productos: cada término del primero con los dos del segundo. Junta ahora los semejantes.',
+   'Solo se juntan los dos términos con x. Con negativos y más términos se hace igual.',
+   'Ahora hay un signo menos y tres términos en un paréntesis. Cuenta las casillas y rellena la tabla en tu cuaderno.',
    'Esta fila es el 3x por los tres términos. Haz tú la otra fila sin perder el signo del −2.',
    'Salen seis productos porque cada uno de los dos términos multiplica a los tres. Busca ahora los semejantes.',
    'Al bajar una fila se pierde una x, y al retroceder una columna se gana: cada diagonal reúne semejantes.',
@@ -39,8 +42,5 @@ window.UDH.voz({
  'b5-prog':{v:['Con 5 salió el triple. Probar más números no lo demuestra: simplifica en tu cuaderno la última expresión.',
    'El 3 multiplica a la x y también al 4. Mira los números sueltos que han quedado y termina tú.',
    'Los números sueltos se anulan. Compara lo que queda con el número pensado.',
-   'La x puede ser cualquier número, así que lo has demostrado para todos a la vez. Probando de uno en uno no se puede.']},
- 'b5-div':{v:['Prueba en tu cuaderno: reparte la división entre los tres términos del paréntesis.',
-   'En cada división se dividen los números y se restan los exponentes. Junta tú los tres cocientes antes de pulsar.',
-   'El último término queda en 1 porque algo dividido entre sí mismo da 1, no 0. Comprueba multiplicando por 4x.']}
+   'La x puede ser cualquier número, así que lo has demostrado para todos a la vez. Probando de uno en uno no se puede.']}
 });

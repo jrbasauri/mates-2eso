@@ -74,16 +74,16 @@
     {
      "id": "5.3",
      "titulo": "Producto de polinomios"
-    },
-    {
-     "id": "5.4",
-     "titulo": "División entre un monomio"
     }
    ]
   },
   {
    "titulo": "Factor común",
    "epigrafes": [
+    {
+     "id": "5.4",
+     "titulo": "División entre un monomio"
+    },
     {
      "id": "5.5",
      "titulo": "Factor común"
@@ -183,8 +183,7 @@
      ],
      "epigrafes": [
       "5.2",
-      "5.3",
-      "5.4"
+      "5.3"
      ]
     },
     {
@@ -217,6 +216,7 @@
       "clase"
      ],
      "epigrafes": [
+      "5.4",
       "5.5"
      ]
     },
@@ -351,8 +351,7 @@
      ],
      "epigrafes": [
       "5.2",
-      "5.3",
-      "5.4"
+      "5.3"
      ]
     },
     {
@@ -385,6 +384,7 @@
       "clase"
      ],
      "epigrafes": [
+      "5.4",
       "5.5"
      ]
     },

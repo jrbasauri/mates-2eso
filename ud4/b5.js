@@ -1,5 +1,5 @@
-/* UD4 Mt · Bloque 5 · Operaciones con polinomios (libro pp. 83-84; epígrafes 5.1 a 5.4) — 24/12/2026.
-   Parte 1: suma y resta (copia 5.1.1, cmin 3). Parte 2: monomio por polinomio (5.2.1, cmin 2), producto (5.3.1, cmin 3), programa y división.
+/* UD4 Mt · Bloque 5 · Operaciones con polinomios (libro pp. 83-84; epígrafes 5.1 a 5.3) — 24/12/2026.
+   Parte 1: suma y resta (copia 5.1.1, cmin 3). Parte 2: monomio por polinomio (5.2.1, cmin 2), producto (5.3.1, cmin 3), programa. La división (5.4) va en el bloque 5b.
    Colores: coeficiente azul, parte literal naranja. */
 (function(){
 'use strict';
@@ -12,7 +12,7 @@ const FACT=(a,b)=>'<span style="display:inline-block">'+XC(a)+' ·</span> <span 
 const PR=h=>'<p class="preg">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
 const COP=['5.1.1 Restar polinomios','5.2.1 Monomio por polinomio','5.3.1 Producto de polinomios'];
-const K51='5.1 Suma y resta',K52='5.2 Monomio por polinomio',K53='5.3 Producto de polinomios',K54='5.4 División entre un monomio';
+const K51='5.1 Suma y resta',K52='5.2 Monomio por polinomio',K53='5.3 Producto de polinomios';
 
 const CUAD1=CP(COP[0],[
     ['Escribe el segundo polinomio <b>entre paréntesis</b>'],
@@ -31,9 +31,9 @@ const CUAD3=CP(COP[2],[
 const P_='4x^3-x+6',Q_='3x^2-5x+2';
 
 UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuaderno',fecha:'pp. 83-84',titulo:'Operaciones con polinomios',
- resumen:'Suma y resta de polinomios, monomio por polinomio, producto de polinomios, cierre del programa de cálculo y división de un polinomio entre un monomio.',
+ resumen:'Suma y resta de polinomios, monomio por polinomio, producto de polinomios y cierre del programa de cálculo.',
  apartados:[['cuaderno','Cuaderno']],
- subs:{'5.1':'Suma y resta','5.2':'Monomio por polinomio','5.3':'Producto de polinomios','5.4':'División entre un monomio'},
+ subs:{'5.1':'Suma y resta','5.2':'Monomio por polinomio','5.3':'Producto de polinomios'},
  pantallas:[
 
   {id:'b5-portada',sub:'portada',ep:'5.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 5. Operaciones con polinomios',min:1,
@@ -122,22 +122,28 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
     rev:[''],
     nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: menos por menos en el segundo término de b) y c); en c), a por ab es a²b. Error típico: perder el término que sale de multiplicar por 1. Formativa: no se registra.'}})(),
 
-  {id:'b5-prod',sub:'5.3',ep:'5.3',parte:2,kick:K53,titulo:'Producto de polinomios',min:5,solo:1,
-   g:['Cada término del primero multiplica a todos los del segundo. ¿Cuántos productos habrá? Pizarrita. Con términos negativos esto ya no es un área de verdad: es una tabla para ordenar.',
+  {id:'b5-prod',sub:'5.3',ep:'5.3',parte:2,kick:K53,titulo:'Producto de polinomios',min:6,solo:1,
+   g:['Empezamos con dos sumandos en cada paréntesis. Cada término del primero multiplica a todos los del segundo. ¿Cuántos productos habrá? Pizarrita.',
+      'Primera fila: la x por los dos. Segunda fila: el 2 por los dos. Cuatro productos.',
+      'Juntamos los semejantes, 6x y 2x.',
+      'Ahora uno con negativos y tres términos. ¿Cuántos productos habrá? Con términos negativos esto ya no es un área de verdad: es una tabla para ordenar.',
       'Primera fila: el 3x por los tres.',
       'Segunda fila: el menos 2 por los tres. Seis productos, dos por tres.',
       'Los semejantes caen en diagonal.',
       'Sumo las diagonales. El grado del resultado es la suma de los grados: 1 más 2.',
       'Al cuaderno: los dos pasos y el ejemplo. Tres minutos.'],
-   cuerpo:r=>PR(XC('(3x-2)*(x^2-4x+5)'))+
-     caja(['3x','-2'],['x^2','-4x','5'],{vis:r<1?0:r<2?3:6,diag:r>=3?1:0,col:r<3?1:0})+
-     LN(hid(r>=4,'= '+XC('3x^3-14x^2+23x-10')))+
+   cuerpo:r=>r<3?PR(XC('(x+2)*(x+6)'))+
+       caja(['x','2'],['x','6'],{vis:r<1?0:4,col:1})+
+       LN(hid(r>=2,'= '+XC('x^2+6x+2x+12')+' = '+XC('x^2+8x+12'))):
+     PR(XC('(3x-2)*(x^2-4x+5)'))+
+     caja(['3x','-2'],['x^2','-4x','5'],{vis:r<4?0:r<5?3:6,diag:r>=6?1:0,col:r<6?1:0})+
+     LN(hid(r>=7,'= '+XC('3x^3-14x^2+23x-10')))+
      MU('Con términos negativos ya no es un área: es una tabla que ordena.'),
-   rev:['','','',''],cmin:3,cuad:CUAD3,
+   rev:['','','','','','',''],cmin:3,cuad:CUAD3,
    nota:'Verificado: cuentas con código. Control: antes de reducir hay (términos del primero) · (términos del segundo) productos. Dónde es fácil equivocarse al explicar: el signo de −2 y de −4x viaja con el término. Error típico: multiplicar solo primero con primero y último con último. Formativa.'},
 
   (()=>{const L=[
-     {q:FACT('(x+2)','(x+6)'),fin:XC('x^2+8x+12'),pasos:['La x por todos: '+XC('x^2+6x'),'El 2 por todos: '+XC('2x+12'),'Junto semejantes: '+XC('x^2+8x+12')]},
+     {q:FACT('(x+4)','(x+5)'),fin:XC('x^2+9x+20'),pasos:['La x por todos: '+XC('x^2+5x'),'El 4 por todos: '+XC('4x+20'),'Junto semejantes: '+XC('x^2+9x+20')]},
      {q:FACT('(2x-5)','(x^2+3x+6)'),fin:XC('2x^3+x^2-3x-30'),pasos:['El 2x por todos: '+XC('2x^3+6x^2+12x'),'El −5 por todos: '+XC('-5x^2-15x-30'),'Junto semejantes: '+XC('2x^3+x^2-3x-30')]}];
    return{id:'b5-prod-pr',sub:'5.3',ep:'5.3',parte:2,kick:K53,titulo:'Practica: producto',min:7,solo:1,ej:L,ejHasta:0,
     g:['Dos apartados. Cada fila de productos en una línea, semejantes debajo de semejantes. Pizarrita o cuaderno antes de cada «Paso ▶».',
@@ -164,16 +170,6 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
      LN(hid(r>=2,'= '+OK(X('3x'))))+
      hid(r>=3,BOX('Siempre sale el <b>triple</b> del número pensado.')),
    rev:['','',''],
-   nota:'Verificado: cuentas con código. Cierra la pregunta del epígrafe 1.3. Dónde es fácil equivocarse al explicar: probar con muchos números no demuestra nada; la simplificación vale para todos. Error típico: 3 · (x + 4) = 3x + 4. Formativa.'},
-
-  {id:'b5-div',sub:'5.4',ep:'5.4',parte:2,kick:K54,titulo:'Dividir entre un monomio',min:3,solo:1,
-   g:['Se divide cada término entre el monomio. ¿Cuántos términos tendrá el resultado?',
-      'Tres divisiones: en cada una, los coeficientes se dividen y los exponentes se restan. La última es 4x entre 4x.',
-      'El último término da 1, no desaparece. Se puede comprobar multiplicando el resultado por 4x.'],
-   cuerpo:r=>LN(XC('(12x^4-8x^3+4x)')+' : ('+XC('4x')+')')+PR('Divide <b>cada</b> término.')+
-     LN(hid(r>=1,XC('12x^4')+' : '+XC('4x')+' = '+XC('3x^3')+' &nbsp; '+XC('-8x^3')+' : '+XC('4x')+' = '+XC('-2x^2')+' &nbsp; '+XC('4x')+' : '+XC('4x')+' = '+XC('1')))+
-     LN(hid(r>=2,'= '+OK(X('3x^3-2x^2+1')))),
-   rev:['',''],
-   nota:'Verificado: cuentas con código. Peso mínimo en la unidad: un solo ejemplo. Dónde es fácil equivocarse al explicar: el último término da 1. Error típico: dividir solo el primer término, o borrar el último. Formativa.'}
+   nota:'Verificado: cuentas con código. Cierra la pregunta del epígrafe 1.3. Dónde es fácil equivocarse al explicar: probar con muchos números no demuestra nada; la simplificación vale para todos. Error típico: 3 · (x + 4) = 3x + 4. Formativa.'}
  ]});
 })();

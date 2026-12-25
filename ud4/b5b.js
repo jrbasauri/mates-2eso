@@ -1,4 +1,4 @@
-/* UD4 Mt · Bloque 5b · Factor común (libro pp. 84-85) — 24/12/2026. Canon v2.2 y anexo v6.
+/* UD4 Mt · Bloque 5b · Factor común (libro pp. 84-85; antes, la división entre un monomio, 5.4) — 24/12/2026. Canon v2.2 y anexo v6.
    Copia: 5.5.1 (cmin 3). Colores: coeficiente azul, parte literal naranja. */
 (function(){
 'use strict';
@@ -8,7 +8,7 @@ const C_=t=>X(t,{col:1});
 const LN=(h,s)=>'<p class="xl" style="margin:.35rem 0'+(s?';font-size:'+s:'')+'">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
 const COP=['5.5.1 Sacar factor común'];
-const K='5.5 Factor común';
+const K='5.5 Factor común',K54='5.4 División entre un monomio';
 
 const CUAD=CP(COP[0],[
   ['<b>Número</b>: el mayor que divide a todos los coeficientes.'],
@@ -34,13 +34,23 @@ PR.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 window.UDH.bloque({id:'b5b',etq:'Bloque 5b: Factor común',etqCopia:'Al cuaderno',fecha:'pp. 84-85',titulo:'Factor común',
  resumen:'Factor común: la distributiva al revés, mayor número y menor exponente, el 1 que queda dentro y comprobación multiplicando.',
  apartados:[['cuaderno','Cuaderno']],
- subs:{'5.5':'Factor común'},
+ subs:{'5.4':'División entre un monomio','5.5':'Factor común'},
  pantallas:[
   {id:'b5b-portada',sub:'portada',ep:'5.5',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 5b. Factor común',min:1,
-   g:['Página nueva en el cuaderno con el título del bloque. Los deberes, anotados ahora en la agenda.'],
+   g:['Página nueva en el cuaderno con el título del bloque. Los deberes, anotados ahora en la agenda. Primero una división entre un monomio: es el paso que usa el factor común.'],
    cuerpo:idxU('b5b',COP)+MU('En el libro: pp. 84-85.')+
      '<p class="box"><b>Deberes</b> (libro): pág. 85, 24 (a, c, g) y 25 (b, c); pág. 92, 79 d).</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 85, 26 (a, b). En la 92, 79 a) y b) no sirven: son semejantes y se suman.'},
+
+  {id:'b5-div',sub:'5.4',ep:'5.4',parte:1,kick:K54,titulo:'Dividir entre un monomio',min:3,solo:1,
+   g:['Se divide cada término entre el monomio. ¿Cuántos términos tendrá el resultado?',
+      'Tres divisiones: en cada una, los coeficientes se dividen y los exponentes se restan. La última es 4x entre 4x.',
+      'El último término da 1, no desaparece. Se puede comprobar multiplicando el resultado por 4x.'],
+   cuerpo:r=>LN(C_('(12x^4-8x^3+4x)')+' : ('+C_('4x')+')')+'<p class="preg">Divide <b>cada</b> término.</p>'+
+     LN(hid(r>=1,C_('12x^4')+' : '+C_('4x')+' = '+C_('3x^3')+' &nbsp; '+C_('-8x^3')+' : '+C_('4x')+' = '+C_('-2x^2')+' &nbsp; '+C_('4x')+' : '+C_('4x')+' = '+C_('1')))+
+     LN(hid(r>=2,'= '+OK(X('3x^3-2x^2+1')))),
+   rev:['',''],
+   nota:'Verificado: cuentas con código. Peso mínimo en la unidad: un solo ejemplo. Dónde es fácil equivocarse al explicar: el último término da 1. Error típico: dividir solo el primer término, o borrar el último. Formativa.'},
 
   {id:'b5b-abre',sub:'5.5',ep:'5.5',parte:1,kick:K,titulo:'La distributiva al revés',min:3,solo:1,
    g:['Sin calculadora y sin hacer las dos multiplicaciones: ¿cuánto es? Pizarrita.',
