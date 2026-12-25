@@ -1,6 +1,9 @@
 /* Voz para casa, Bloque 5b. Un texto por pulsación; ej: 'k.n' al destapar el paso n del ejercicio k. */
 window.UDH.voz({
  'b5b-portada':{v:['En este bloque aprenderás a recorrer la multiplicación al revés: convertir una suma en un producto sacando lo que se repite.']},
+'b5-div':{v:['Prueba en tu cuaderno: reparte la división entre los tres términos del paréntesis.',
+   'En cada división se dividen los números y se restan los exponentes. Junta tú los tres cocientes antes de pulsar.',
+   'El último término queda en 1 porque algo dividido entre sí mismo da 1, no 0. Comprueba multiplicando por 4x.']},
  'b5b-abre':{v:['Antes de pulsar, busca qué se repite en los dos sumandos. Puede ahorrarte una multiplicación.',
    'En vez de multiplicar dos veces por 8, se suman antes los otros números y se multiplica una sola vez.',
    'Son dos rectángulos pegados con la misma altura. Calcula en un papel el área de cada uno y súmalas.',

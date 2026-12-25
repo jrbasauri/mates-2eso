@@ -62,10 +62,10 @@ UDH.bloque({id:'b7',etq:'Bloque 7: Programas de cálculo y problemas',etqCopia:'
     nota:'Verificado: cuentas con código. Paréntesis obligatorio en «multiplica por 5». Formativa.'}})(),
 
   {id:'b7-equipo',sub:'7.1',ep:'7.1',parte:1,kick:K71,titulo:'En equipos de 4',min:2,solo:1,
-   g:['Reparto los papeles y explico la tarea. Cada equipo escribe un programa; otro equipo lo adivina y le cambia un paso.'],
+   g:['Reparto los papeles y explico la tarea. Tenéis 25 minutos: cada equipo escribe un solo programa y hay un solo intercambio, otro equipo lo adivina y le cambia un paso.'],
    cuerpo:'<ol class="ud4-pasos"><li><b>Inventa</b>: propone un programa de 3 o 4 pasos.</li><li><b>Simplifica</b>: lo escribe con '+M('x')+' y lo reduce.</li><li><b>Comprueba</b>: lo prueba con un número (3 o mayor).</li><li><b>Explica</b>: cuenta qué hace y cómo se sabe.</li></ol>'+
-     BOX('Otro equipo adivina qué hace y le cambia un paso.'),
-   nota:'Verificado: sin cuentas. Dar un ejemplo si algún equipo se bloquea: «súmale 2, multiplica por 3, réstale 6». Comprobar que el papel de quien simplifica no lo hace siempre la misma persona.'},
+     BOX('<b>25 minutos</b>: un programa por equipo y un intercambio. Otro equipo adivina qué hace y le cambia un paso.'),
+   nota:'Verificado: sin cuentas. Cortar a los 25 minutos. Dar un ejemplo si algún equipo se bloquea: «súmale 2, multiplica por 3, réstale 6». Comprobar que el papel de quien simplifica no lo hace siempre la misma persona.'},
 
   {id:'b7-sentido',sub:'7.2',ep:'7.2',parte:2,kick:K72,titulo:'El taller de pulseras',min:4,solo:1,
    g:['Un taller gana 5p − 15 euros: cada pulsera se vende a 5 € y los materiales costaron 15 €. p es el número de pulseras vendidas. ¿Cuánto gana si vende 2?',
