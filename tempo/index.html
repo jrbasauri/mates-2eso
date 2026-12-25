@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:">
-<link rel="icon" href="data:,"><title>Qué hemos dado y calendario · Matemáticas 2.º ESO</title>
+<link rel="icon" href="data:,"><title>Temporización, Matemáticas 2.º ESO</title>
 <style>
-:root{color-scheme:light;--az:#1d4ed8;--az2:#dbe5ff;--l:#d9dce6;--t:#111;--m:#555b6b;--v:#166534;--v2:#dcf3e3;--a:#854d0e;--a2:#fdf0c8;--r:#b42318}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7fb;color:var(--t)}
+:root{color-scheme:light;--az:#7A2E12;--az2:#F5EFE4;--l:#E1D2BA;--t:#141413;--m:#65645E;--band:#7A2E12;--sub:#F6D9C8;--v:#43501F;--v2:#E6ECCF;--a:#854d0e;--a2:#fdf0c8;--r:#b42318}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;background:#FBF7F0;color:var(--t)}
+.banda{background:var(--band);color:#fff;padding:14px 16px 18px}.banda>div{max-width:1148px;margin:0 auto}.banda a{color:var(--sub);display:inline-block;min-height:44px;padding:10px 0}.banda a:focus-visible{outline-color:#fff}.banda h1{margin:0}
 main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}a{color:var(--az)}
 h1{font-size:1.6rem;line-height:1.2;margin:8px 0 16px;text-wrap:balance}h2{font-size:1.15rem;margin:0 0 12px}h3{font-size:1rem;margin:18px 0 4px}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:#fff;border:1px solid var(--l);border-radius:10px;padding:6px 16px}
@@ -20,9 +21,13 @@ ol,ul{list-style:none;margin:0;padding:0}
 .dia{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--l)}.dia:first-child{border-top:0;padding-top:0}
 .dia time{color:var(--m)}.dia time b{display:block;color:var(--t)}.dia .off{color:var(--m)}
 .dia p,.ep p{margin:0}.nota{border-left:3px solid var(--az);padding-left:10px}
-.ep{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #eceef4}
+.ep{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #F5EFE4}
 .n{color:var(--m);font-variant-numeric:tabular-nums;margin-right:6px}
-.e{align-self:start;white-space:nowrap;font-size:.875rem;border-radius:6px;padding:1px 8px;background:#eceef4;color:#3d4352}.e.dado{background:var(--v2);color:var(--v)}.e.medias{background:var(--a2);color:var(--a)}
+.e{align-self:start;white-space:nowrap;font-size:.875rem;border-radius:6px;padding:1px 8px;background:#F5EFE4;color:#4a4740}.e.dado{background:var(--v2);color:var(--v)}.e.medias{background:var(--a2);color:var(--a)}
+.fil p,.ep p{min-width:0;flex:1;overflow-wrap:anywhere}@media(max-width:620px){.ep .fin{flex-direction:column;align-items:flex-end}.dia{grid-template-columns:minmax(0,1fr);gap:4px}.dia time b{display:inline;margin-right:8px}.fil{margin-bottom:4px}}
+.fil{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.fin{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.ir{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;min-width:6rem;padding:0 12px;border:1px solid var(--az);border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pie{color:var(--m);font-size:.9rem}.error{color:var(--r);font-weight:600}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--l);margin:0 0 16px}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;background:none;color:var(--m);font-weight:600}.tabs button[aria-selected=true]{color:var(--az);border-bottom-color:var(--az)}
@@ -31,18 +36,16 @@ ol,ul{list-style:none;margin:0;padding:0}
 .solo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.solo input{width:20px;height:20px}
 .sem{margin-bottom:20px}.sem h2{margin-bottom:8px}
 .cal{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;line-height:1.4}.cal th,.cal td{border:1px solid var(--l);padding:8px;text-align:left;vertical-align:top;background:#fff}
-.cal thead th{background:#eceef4}.cal .g{width:4.6rem;font-size:1rem;vertical-align:middle;text-align:center}.cal td p{margin:0 0 3px;overflow-wrap:break-word}.cal .s{font-weight:700}.cal .hoy{box-shadow:inset 0 0 0 3px var(--az)}
-.k-dado{background:var(--v2)!important}.k-medias{background:var(--a2)!important}.k-repaso{background:var(--az2)!important}.k-examen{background:#fbd5d5!important}.k-off{background:#eceef4!important;color:var(--m)}.k-previsto{border-style:dashed!important}
+.cal thead th{background:#F5EFE4}.cal .g{width:4.6rem;font-size:1rem;vertical-align:middle;text-align:center}.cal td p{margin:0 0 3px;overflow-wrap:break-word}.cal .s{font-weight:700}.cal .hoy{box-shadow:inset 0 0 0 3px var(--az)}
+.k-dado{background:var(--v2)!important}.k-medias{background:var(--a2)!important}.k-repaso{background:#EFE8F4!important}.k-examen{background:#fbd5d5!important}.k-off{background:#F5EFE4!important;color:var(--m)}.k-previsto{border-style:dashed!important}
 .ley{display:flex;flex-wrap:wrap;gap:8px}.ley li{border:1px solid var(--l);border-radius:6px;padding:2px 10px;font-size:.875rem}
 @media(max-width:760px){.cal,.cal tbody,.cal tr,.cal td{display:block}.cal thead,.cal .g,.cal tr.otro,.cal td.vacio{display:none}.cal td{margin-top:6px;border-radius:8px;font-size:1rem}.cal td:before{content:attr(data-d);display:block;color:var(--m);font-size:.875rem}}
-.ir{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--az);border-radius:8px;text-decoration:none;font-size:.875rem;font-weight:600;line-height:1.2;white-space:nowrap}.dia .ep-l,.dia p:has(.ir){margin-bottom:6px}
-@media(min-width:1700px){html,body{font-size:20px}main{max-width:1560px}}
-</style></head><body><main>
-<a href="../">← Todas las unidades</a>
-<h1>Qué hemos dado y calendario</h1>
+@media(min-width:1700px){html,body{font-size:20px}main,.banda>div{max-width:1560px}}
+</style></head><body><header class="banda"><div><a href="../">← Todas las unidades</a><h1>Temporización de clase</h1></div></header>
+<main>
+<div class="tabs" id="tabs" role="tablist" aria-label="Vista"><button type="button" role="tab" id="t-dia" data-k="dia" aria-controls="vista">Día a día</button><button type="button" role="tab" id="t-cal" data-k="cal" aria-controls="vista">Calendario</button></div>
 <div class="fila" id="grupos" role="group" aria-label="Grupo"></div>
 <div class="fila" id="uds" role="group" aria-label="Unidad"></div>
-<div class="tabs" id="tabs" role="tablist" aria-label="Vista"><button type="button" role="tab" id="t-cal" data-k="cal" aria-controls="vista">Calendario</button><button type="button" role="tab" id="t-dia" data-k="dia" aria-controls="vista">Día a día</button></div>
 <div id="vista" role="tabpanel" aria-live="polite"><p>Cargando…</p></div>
 <noscript><p class="error">Esta página necesita JavaScript.</p></noscript>
 </main><script>
@@ -50,14 +53,14 @@ ol,ul{list-style:none;margin:0;padding:0}
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const G=['2ºA','2ºB'],TIPO={practica:'Práctica y repaso',repaso:'Repaso',trabajo:'Trabajo en equipo',examen:'Examen',sinclase:'Sin clase',festivo:'Festivo',sindetalle:'Clase sin detalle publicado'};
 const f=(s,o)=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('es-ES',o)},larga=s=>f(s,{weekday:'long',day:'numeric',month:'long'});
-let I,U,n,g=G[0],v='cal',solo=true;try{const x=localStorage.getItem('tempo-grupo');if(G.includes(x))g=x}catch(e){}
+let I,U,n,g=G[0],v='dia',solo=true;try{const x=localStorage.getItem('tempo-grupo');if(G.includes(x))g=x}catch(e){}
 const leer=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('no se encuentra '+p);return r.json()});
 const fallo=e=>{$('#vista').innerHTML='<p class="error" role="alert">No se han podido cargar los datos ('+esc(e.message)+'). Comprueba la conexión y vuelve a abrir la página.</p>'};
 const boton=(k,t,on)=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+on+'">'+esc(t)+'</button>';
 // Botón a la app en el epígrafe ya dado (entero o a medias)
-const rep=(app,e,est)=>app&&/^ud\d+\/$/.test(app)&&(est==='dado'||est==='medias')?' <a class="ir" href="../'+app+'#ep-'+esc(e)+'" aria-label="Repasar '+esc(e)+' en la app">Repasar</a>':'';
+const rep=(app,e,est)=>app&&/^ud\d+\/$/.test(app)&&(est==='dado'||est==='medias')?'<a class="ir" href="../'+app+'#ep-'+encodeURIComponent(e)+'">Repasar<span class="vh"> '+esc(e)+'</span></a>':'';
 function dia(s,tit,app){
-  const eps=s.epigrafes.map(e=>'<p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+rep(app,e.id,e.estado)+'</p>').join('');
+  const eps=s.epigrafes.map(e=>'<div class="fil"><p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+'</p>'+rep(app,e.id,e.estado)+'</div>').join('');
   const tp=s.tipo.filter(t=>TIPO[t]).map(t=>'<p class="'+(/^(sin|fes)/.test(t)?'off':'')+'">'+TIPO[t]+'</p>').join('');
   return'<li class="dia"><time datetime="'+esc(s.fecha)+'"><b>'+f(s.fecha,{day:'numeric',month:'short'})+'</b>'+f(s.fecha,{weekday:'long'})+'</time><div>'+tp+eps+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></li>'}
 // Calendario: una tabla por semana con los dos grupos; en móvil, solo el grupo elegido y un día debajo de otro
@@ -100,22 +103,23 @@ function pinta(){
   $('#uds').innerHTML=I.uds.map(u=>boton(u.n,'Unidad '+u.n,u.n===n)).join('');
   const d=U.grupos[g],app=I.uds.find(u=>u.n===n).app,tit={};U.bloques.forEach(b=>b.epigrafes.forEach(e=>tit[e.id]=e.titulo));
   const ult=d.sesiones.length&&d.sesiones[d.sesiones.length-1].fecha,E=Object.values(d.estado),dados=E.filter(x=>x==='dado').length;
-  const et=e=>U.cerrada&&e!=='dado'?['','No consta']:e==='dado'?['dado','Dado']:e==='medias'?['medias','A medias']:['','Por dar'];
+  const corta=s=>+s.slice(8)+'/'+ +s.slice(5,7),cuando=id=>{const s=d.sesiones.find(s=>s.epigrafes.some(e=>e.id===id&&e.estado==='dado'));return s?' el '+corta(s.fecha):''},prev=id=>{const s=d.previstas.find(s=>s.epigrafes.some(e=>(e.id||e)===id));return s?', previsto el '+corta(s.fecha):''};
+  const et=(e,id)=>U.cerrada&&e!=='dado'?['','No consta']:e==='dado'?['dado','Dado'+cuando(id)]:e==='medias'?['medias','A medias']:['','Por dar'+prev(id)];
   $('#vista').innerHTML='<section class="caja cab"><p>Unidad '+U.n+'<b>'+esc(U.titulo)+'</b></p>'+
     (d.examen?'<p>Examen<b>'+larga(d.examen)+'</b></p>':'')+
     (U.cerrada?'<p>Estado<b>Unidad terminada</b></p>':ult?'<p>Datos hasta<b>'+larga(ult)+'</b></p>':'')+
     (app&&/^ud\d+\/$/.test(app)?'<a class="app" href="../'+app+'">Repasar en la app</a>':'')+'</section>'+
-    (v==='cal'?calendario(tit):'<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit,app)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
-    '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id]);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+rep(app,e.id,d.estado[e.id])+'</p><span class="e '+x[0]+'">'+x[1]+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
+    (v==='cal'?calendario(tit):(U.provisional&&d.previstas.length?'<p class="aviso"><b>Fechas provisionales.</b> Las fechas previstas pueden cambiar.</p>':'')+'<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit,app)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
+    '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id],e.id);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+'</p><span class="fin"><span class="e '+x[0]+'">'+x[1]+'</span>'+rep(app,e.id,d.estado[e.id])+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
     '<p class="pie">El número de cada punto es el del índice de la unidad.</p>');
   const c=$('#solo');if(c)c.onchange=()=>{solo=c.checked;pinta();$('#solo').focus()};
-  try{history.replaceState(null,'','#ud'+n+(v==='dia'?'-dia':''))}catch(e){}}
+  try{history.replaceState(null,'','#ud'+n+(v==='cal'?'-calendario':''))}catch(e){}}
 const abre=k=>leer('data/ud'+k+'.json').then(u=>{U=u;n=k;pinta()}).catch(fallo);
 const foco=(id,k)=>{const b=document.querySelector(id+' [data-k="'+k+'"]');if(b)b.focus()};
 $('#grupos').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.k;try{localStorage.setItem('tempo-grupo',g)}catch(x){}pinta();foco('#grupos',g)};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){v=b.dataset.k;pinta()}};
 $('#uds').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.k).then(()=>foco('#uds',n))};
-leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)/)||[])[1];if(/-dia$/.test(location.hash))v='dia';if(i.uds.some(u=>u.n===+h))return abre(+h);
+leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)/)||[])[1];if(/calendario$/.test(location.hash))v='cal';if(i.uds.some(u=>u.n===+h))return abre(+h);
   // Sin unidad en la dirección: la última que ya tenga clases o fechas publicadas
   const hay=u=>Object.values(u.grupos).some(x=>x.sesiones.length||x.previstas.length),busca=k=>leer('data/ud'+i.uds[k].n+'.json').then(u=>hay(u)||!k?abre(u.n):busca(k-1));
   return busca(i.uds.length-1)}).catch(fallo);
