@@ -90,7 +90,7 @@ window.UDH.bloque({id:'b2',etq:'Bloque 2: Monomios',etqCopia:'Al cuaderno',fecha
     cuerpo:(r,st)=>'<p class="preg">¿Es un <b>monomio</b>? ¿Por qué?</p>'+tarjetas(L,r,st)+
       hid(r>=1,BOX('Monomio: un número por letras. Nada de <b>sumas</b> ni de letras <b>dividiendo</b>.')),
     rev:[''],
-    nota:'Verificado: cuentas con código. Contraste útil: '+'2x/3 es monomio (coeficiente 2/3) y 3/x no. Error típico: ver una fracción y decir que nunca es monomio.'}})(),
+    nota:'Verificado: cuentas con código. Contraste útil: '+X('2x/3')+' es monomio (coeficiente '+X('2/3')+') y '+X('3/x')+' no. Error típico: ver una fracción y decir que nunca es monomio.'}})(),
 
   (()=>{const OPT=[['A','−1 y 5',true,'−1 · '+X('x^2y^3')+' y 2 + 3 = 5'],['B','0 y 5',false,'el coeficiente invisible es 1, no 0'],
      ['C','−1 y 3',false,'toma solo el mayor exponente'],['D','−1 y 6',false,'multiplica los exponentes en vez de sumarlos']];
