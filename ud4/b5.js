@@ -90,7 +90,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
     rev:[''],
     nota:'Verificado: cuentas con código. A es el error más persistente del bloque. Formativa, no se registra.'}})(),
 
-  {id:'b5-area',sub:'5.2',ep:'5.2',parte:2,kick:K52,titulo:'Un rectángulo partido',min:3,solo:1,
+  {id:'b5-area',sub:'5.2',ep:'5.2',parte:2,marca:'5.2',kick:K52,titulo:'Un rectángulo partido',min:3,solo:1,
    g:['Un rectángulo de altura 3 y base 2x + 5. ¿Cuál es su área? Pizarrita.',
       'El primer trozo mide 3 de alto y 2x de ancho: 6x.',
       'El segundo, 3 por 5: 15. El área entera es la suma. El 3 ha multiplicado a los dos.'],
@@ -122,7 +122,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
     rev:[''],
     nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: menos por menos en el segundo término de b) y c); en c), a por ab es a²b. Error típico: perder el término que sale de multiplicar por 1. Formativa: no se registra.'}})(),
 
-  {id:'b5-prod',sub:'5.3',ep:'5.3',parte:2,kick:K53,titulo:'Producto de polinomios',min:6,solo:1,
+  {id:'b5-prod',sub:'5.3',ep:'5.3',parte:2,marca:'5.3.1',kick:K53,titulo:'Producto de polinomios',min:6,solo:1,
    g:['Empezamos con dos sumandos en cada paréntesis. Cada término del primero multiplica a todos los del segundo. ¿Cuántos productos habrá? Pizarrita.',
       'Primera fila: la x por los dos. Segunda fila: el 2 por los dos. Cuatro productos.',
       'Juntamos los semejantes, 6x y 2x.',

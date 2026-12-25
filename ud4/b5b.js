@@ -52,7 +52,7 @@ window.UDH.bloque({id:'b5b',etq:'Bloque 5b: Factor común',etqCopia:'Al cuaderno
    rev:['',''],
    nota:'Verificado: cuentas con código. Peso mínimo en la unidad: un solo ejemplo. Dónde es fácil equivocarse al explicar: el último término da 1. Error típico: dividir solo el primer término, o borrar el último. Formativa.'},
 
-  {id:'b5b-abre',sub:'5.5',ep:'5.5',parte:1,kick:K,titulo:'La distributiva al revés',min:3,solo:1,
+  {id:'b5b-abre',sub:'5.5',ep:'5.5',parte:1,marca:'5.5',kick:K,titulo:'La distributiva al revés',min:3,solo:1,
    g:['Sin calculadora y sin hacer las dos multiplicaciones: ¿cuánto es? Pizarrita.',
       'Los dos sumandos repiten el 8: se suman antes 37 y 63 y se multiplica una sola vez.',
       'Ahora con letras: dos rectángulos de altura 3, pegados. ¿Qué área tiene cada uno?',
@@ -65,7 +65,7 @@ window.UDH.bloque({id:'b5b',etq:'Bloque 5b: Factor común',etqCopia:'Al cuaderno
    rev:['','','',''],
    nota:'Verificado: cuentas con código. Sacar factor común es pasar de suma a producto. Sirve después para resolver ecuaciones como 4x² − 16x = 0 y para calcular más rápido: decirlo ya.'},
 
-  {id:'b5b-regla',sub:'5.5',ep:'5.5',parte:1,kick:K,titulo:'Sacar factor común',min:6,solo:1,
+  {id:'b5b-regla',sub:'5.5',ep:'5.5',parte:1,marca:'5.5.1',kick:K,titulo:'Sacar factor común',min:6,solo:1,
    g:['¿Qué tienen en común los tres términos? Primero los números, después las letras.',
       'Número: el mayor que divide a 12, 18 y 6. Se prueba con los divisores del menor: el 6 vale.',
       'Letras: x está en los tres. Se coge con el menor exponente, x²; con x³ no se podría dividir el tercero.',

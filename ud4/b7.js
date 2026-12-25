@@ -30,7 +30,7 @@ UDH.bloque({id:'b7',etq:'Bloque 7: Programas de cálculo y problemas',etqCopia:'
      '<p class="box"><b>Deberes</b>: en «Practica por tipo», dos programas y dos situaciones.</p>',
    nota:'Verificado: sin cuentas. Los programas de cálculo no están en el libro. Reserva de deberes: p. 90, act. 56.'},
 
-  {id:'b7-prog',sub:'7.1',ep:'7.1',parte:1,kick:K71,titulo:'¿Qué hace este programa?',min:4,solo:1,ej:FILAS,ejHasta:0,
+  {id:'b7-prog',sub:'7.1',ep:'7.1',parte:1,marca:'7.1',kick:K71,titulo:'¿Qué hace este programa?',min:4,solo:1,ej:FILAS,ejHasta:0,
    g:['Escribimos el programa con x, fila a fila con «Paso ▶». Antes de cada paso, pizarrita.',
       'Simplificamos: quitamos el paréntesis y los dos 14 se anulan.',
       'Sale 2x: el programa da siempre el doble. Lo sabemos porque hemos simplificado, no por probar números.'],
@@ -40,7 +40,7 @@ UDH.bloque({id:'b7',etq:'Bloque 7: Programas de cálculo y problemas',etqCopia:'
    rev:['',''],
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: probar con varios números ayuda a sospechar, no demuestra. Error típico: 2 · x + 7 en lugar de 2 · (x + 7).'},
 
-  {id:'b7-cambia',sub:'7.1',ep:'7.1',parte:1,kick:K71,titulo:'Cambia el programa',min:4,solo:1,
+  {id:'b7-cambia',sub:'7.1',ep:'7.1',parte:1,marca:'7.1.1',kick:K71,titulo:'Cambia el programa',min:4,solo:1,
    g:['Queremos que el programa dé 2x + 5 cambiando solo el último paso. ¿Cuál pondríais?',
       'Réstale 9: 2x más 14 menos 9 es 2x + 5.',
       'Comprobamos con 4: 11, 22 y 13, que es 2 por 4 más 5.',
@@ -67,7 +67,7 @@ UDH.bloque({id:'b7',etq:'Bloque 7: Programas de cálculo y problemas',etqCopia:'
      BOX('<b>25 minutos</b>: un programa por equipo y un intercambio. Otro equipo adivina qué hace y le cambia un paso.'),
    nota:'Verificado: sin cuentas. Cortar a los 25 minutos. Dar un ejemplo si algún equipo se bloquea: «súmale 2, multiplica por 3, réstale 6». Comprobar que el papel de quien simplifica no lo hace siempre la misma persona.'},
 
-  {id:'b7-sentido',sub:'7.2',ep:'7.2',parte:2,kick:K72,titulo:'El taller de pulseras',min:4,solo:1,
+  {id:'b7-sentido',sub:'7.2',ep:'7.2',parte:2,marca:'7.2',kick:K72,titulo:'El taller de pulseras',min:4,solo:1,
    g:['Un taller gana 5p − 15 euros: cada pulsera se vende a 5 € y los materiales costaron 15 €. p es el número de pulseras vendidas. ¿Cuánto gana si vende 2?',
       'Sale −5: pierde 5 euros. Un resultado negativo aquí sí tiene sentido: es una pérdida. ¿Y si vende 3?',
       'Con 3 sale 0: ni gana ni pierde. ¿Puede ser p = 1,5?',

@@ -35,7 +35,7 @@ window.UDH.bloque({id:'b3',etq:'Bloque 3: Operaciones con monomios',etqCopia:'Al
    cuerpo:idxU('b3',COP)+MU('En el libro: pp. 80-81.')+'<p class="box"><b>Deberes</b> (libro): pág. 80, act. 8 (a, b, d, g, h); pág. 81, act. 11 (b, c); pág. 90, act. 58.</p>',
    nota:'Verificado: cuentas con código. Reserva de deberes: A80.9.'},
 
-  {id:'b3-abre',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'¿Es lo mismo?',min:3,solo:1,
+  {id:'b3-abre',sub:'3.1',ep:'3.1',parte:1,marca:'3.1',kick:K31,titulo:'¿Es lo mismo?',min:3,solo:1,
    g:['x + x y x · x. ¿Valen lo mismo? Probad con x = 5 en la pizarrita.',
       'Con x = 5: la suma da 10 y el producto 25. En el dibujo: dos segmentos seguidos frente a un cuadrado.',
       'x + x es 2x, una longitud. x · x es x al cuadrado, un área. Con x = 2 coincidirían, por eso no probamos con 2.'],
@@ -46,7 +46,7 @@ window.UDH.bloque({id:'b3',etq:'Bloque 3: Operaciones con monomios',etqCopia:'Al
    rev:['',''],
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: x² no es 2x. Con x = 0 o x = 2 coinciden: comprobar siempre con 3 o más.'},
 
-  {id:'b3-suma',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'Sumar y restar monomios',min:5,solo:1,
+  {id:'b3-suma',sub:'3.1',ep:'3.1',parte:1,marca:'3.1.1',kick:K31,titulo:'Sumar y restar monomios',min:5,solo:1,
    g:['7 veces x al cuadrado más 2 veces x al cuadrado. ¿Cuántas veces x al cuadrado tengo?',
       '7 veces una cantidad más 2 veces la misma cantidad son 9 veces esa cantidad. El exponente no cambia: la cantidad sigue siendo x al cuadrado.',
       '4y menos y: la y sola es 1y. Quito una y de cuatro y quedan 3y. No queda 4.',
