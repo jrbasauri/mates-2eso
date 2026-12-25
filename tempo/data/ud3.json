@@ -2,6 +2,7 @@
  "n": 3,
  "titulo": "Potencias y raíz cuadrada",
  "cerrada": true,
+ "provisional": true,
  "bloques": [
   {
    "titulo": "Potencias de números enteros",
@@ -354,6 +355,7 @@
      "epigrafes": []
     }
    ],
+   "previstas": [],
    "estado": {
     "1": "dado",
     "2": "dado",
@@ -631,6 +633,7 @@
      "epigrafes": []
     }
    ],
+   "previstas": [],
    "estado": {
     "1": "dado",
     "2": "dado",
