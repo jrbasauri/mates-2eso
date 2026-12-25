@@ -1335,6 +1335,7 @@ function clase(ses){
     RG.fase(i,tr?'comp':cu?'copia':(r>0||(ejS&&ejS.n.some(x=>x>0)))?'resp':'exp');
     TM.mira(cu?ses.id+'-'+i:null);
     if(!REGISTRO)UDH.vozPinta(app.querySelector('.pant'),UDH.vozTexto(p,r,ejS));
+    if(window.RECS)RECS.pon($('.pant header',app),p.id,window.RECURSOS,r);
     prog();
   }
   function ir(j,fin){
