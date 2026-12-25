@@ -73,7 +73,7 @@ window.UDH.bloque({id:'b6',etq:'Bloque 6: Igualdades notables',etqCopia:'Al cuad
      '<p class="box"><b>Deberes</b> (libro)<br><b>1.ª tanda</b>, tras el cuadrado de una diferencia: pág. 86, 28 (a, d, f) y 29.<br><b>2.ª tanda</b>, tras la suma por diferencia: pág. 88, 35 (a, c) y 36 (a, b); pág. 89, 42.</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 86, 28 b) (1.ª tanda) y pág. 88, 37 (2.ª). Son identidades: valen para cualquier número, no se resuelven.'},
 
-  {id:'b6-abre',sub:'6.1',ep:'6.1',parte:1,kick:K1,titulo:'¿Es lo mismo?',min:4,solo:1,
+  {id:'b6-abre',sub:'6.1',ep:'6.1',parte:1,marca:'6.1',kick:K1,titulo:'¿Es lo mismo?',min:4,solo:1,
    g:['Calcular las dos en la pizarrita, sin comentar todavía.',
       '25 y 13. No es lo mismo: el cuadrado de una suma no es la suma de los cuadrados.',
       'Faltan 12, que es 2 · 2 · 3. ¿De dónde salen? Dejar la pregunta abierta: la figura la contesta.'],
@@ -84,7 +84,7 @@ window.UDH.bloque({id:'b6',etq:'Bloque 6: Igualdades notables',etqCopia:'Al cuad
    rev:['',''],
    nota:'Verificado: cuentas con código. Error central de la unidad: (a + b)² = a² + b². Se desmonta con un número.'},
 
-  {id:'b6-suma',sub:'6.1',ep:'6.1',parte:1,kick:K1,titulo:'Cuadrado de una suma',min:7,solo:1,
+  {id:'b6-suma',sub:'6.1',ep:'6.1',parte:1,marca:'6.1.1',kick:K1,titulo:'Cuadrado de una suma',min:7,solo:1,
    g:['Un cuadrado de lado a + b. ¿Qué área tiene? Se parte en cuatro piezas.',
       'La grande es un cuadrado de lado a: área a².',
       'Un rectángulo de a por b.',
@@ -150,7 +150,7 @@ window.UDH.bloque({id:'b6',etq:'Bloque 6: Igualdades notables',etqCopia:'Al cuad
    rev:['',''],
    nota:'Verificado: cuentas con código. Comprobar siempre con x = 3 o mayor. Si falla, hay error seguro; si coincide, no es demostración.'},
 
-  {id:'b6-spd-abre',sub:'6.3',ep:'6.3',parte:2,kick:K3,titulo:'Sin multiplicar',min:3,solo:1,
+  {id:'b6-spd-abre',sub:'6.3',ep:'6.3',parte:2,marca:'6.3',kick:K3,titulo:'Sin multiplicar',min:3,solo:1,
    g:['¿52 · 48 de cabeza? Pensar qué número está en medio.',
       '50 está en medio: uno es 50 + 2 y el otro 50 − 2.',
       'Al multiplicar, +100 y −100 se anulan: 2500 − 4.'],

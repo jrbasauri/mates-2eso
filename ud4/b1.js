@@ -34,7 +34,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
      '<p class="box"><b>Deberes</b> (libro): p. 78, actividades 1 y 2; p. 90, actividad 46.</p>',
    nota:'Verificado: cuentas con código. Diagnóstico oral, 5 min: −(4 − 7) = 3; (−3)² = 9 y −3² = −9; x² · x³ = x⁵; el doble de la suma de 6 y 4 es 20. Si no da tiempo, el programa de cálculo tiene prioridad sobre la práctica de valor numérico. Reserva de deberes: p. 78, act. 3; p. 90, act. 49.'},
 
-  {id:'b1-abre',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'La máquina de números',min:4,solo:1,
+  {id:'b1-abre',sub:'1.1',ep:'1.1',parte:1,marca:'1.1',kick:K11,titulo:'La máquina de números',min:4,solo:1,
    g:['Mirad la máquina: entra un número y sale otro. ¿Qué hace por dentro? Pensadlo en la pizarrita sin decirlo en voz alta.',
       'Multiplica por 2 y suma 3. Comprobadlo con las tres filas, no solo con la primera. ¿Y si entra x, un número cualquiera?',
       'Sale 2x + 3. Con una sola expresión decimos lo que hace la máquina con todos los números.'],
@@ -45,7 +45,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
    rev:['',''],
    nota:'Verificado: cuentas con código. Sirve comprobar la regla con las tres filas: con una sola hay muchas reglas posibles (con 4 → 11 también vale «suma 7»). Error típico: decir «suma 7» mirando solo la primera fila.'},
 
-  {id:'b1-letra',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'La letra es un número',min:4,solo:1,
+  {id:'b1-letra',sub:'1.1',ep:'1.1',parte:1,marca:'1.1.1',kick:K11,titulo:'La letra es un número',min:4,solo:1,
    g:['x es el número de cajas, no «las cajas». Cada caja lleva 6 botellas. ¿Cuántas botellas hay? Pizarrita.',
       'Son 6x botellas. Fijaos: entre el 6 y la x no se escribe el punto.',
       'Cómo se lee lo que escribimos. En x hay un 1 que no se ve. Ojo con −x: es el opuesto de x, puede ser positivo.',
@@ -89,7 +89,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
     rev:[''],
     nota:'Verificado: cuentas con código. A y C reparten la mitad a un solo sumando; D confunde doble con mitad. Formativa: no se registra.'}})(),
 
-  {id:'b1-valor',sub:'1.2',ep:'1.2',parte:1,kick:K12,titulo:'Valor numérico',min:5,solo:1,
+  {id:'b1-valor',sub:'1.2',ep:'1.2',parte:1,marca:'1.2.1',kick:K12,titulo:'Valor numérico',min:5,solo:1,
    g:['Valor numérico: cambiar la letra por un número y hacer la cuenta. Primero con x = 5. Intentadlo en la pizarrita.',
       'Sale 69. Ahora el mismo polinomio con x = −5. ¿Qué cambia al sustituir? Pizarrita.',
       'Primero sustituimos, y el número negativo va entre paréntesis las dos veces.',
@@ -121,7 +121,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
     rev:[''],
     nota:'Verificado: cuentas con código. Si sale mucho la A, volver a −3² y (−3)² con los dos escritos a la vez. Formativa: no se registra.'}})(),
 
-  {id:'b1-prog',sub:'1.3',ep:'1.3',parte:1,kick:K13,titulo:'Un programa de cálculo',min:5,solo:1,ej:PROG,ejHasta:0,
+  {id:'b1-prog',sub:'1.3',ep:'1.3',parte:1,marca:'1.3',kick:K13,titulo:'Un programa de cálculo',min:5,solo:1,ej:PROG,ejHasta:0,
    g:['Un programa de cálculo es una lista de pasos para cualquier número. Primero con 5 y después con x, fila a fila con «Paso ▶». Con x no simplificamos todavía.',
       'Con 5 sale 15, que es el triple. Os dejo la pregunta abierta: ¿pasa con todos los números? Lo resolveremos más adelante.'],
    cuerpo:(r,st)=>PREG('Sigue los pasos:')+tablaProg(r,st)+(r>=1?BOX('¿Da siempre el <b>triple</b>?'):''),

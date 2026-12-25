@@ -33,7 +33,7 @@ window.UDH.bloque({id:'b2',etq:'Bloque 2: Monomios',etqCopia:'Al cuaderno',fecha
    cuerpo:idxU('b2',COP)+MU('En el libro: p. 79.')+'<p class="box"><b>Deberes</b> (libro): pág. 79, act. 5 (c, d, e, h) y 6; pág. 90, act. 52.</p>',
    nota:'Verificado: cuentas con código. Reserva de deberes: A79.7.'},
 
-  {id:'b2-abre',sub:'2.1',ep:'2.1',parte:1,kick:K21,titulo:'El volumen de una caja',min:4,solo:1,
+  {id:'b2-abre',sub:'2.1',ep:'2.1',parte:1,marca:'2.1',kick:K21,titulo:'El volumen de una caja',min:4,solo:1,
    g:['Una caja mide 3x de ancho, x de fondo e y de alto. Las letras son números que no conocemos. En la pizarrita: escribid su volumen.',
       'Volumen: ancho por fondo por alto. Queda 3 · x · x · y, y como x · x es x al cuadrado, 3x²y. Preguntad: ¿qué parte es número?, ¿cuántas letras se multiplican?',
       'Un número, el 3, y tres letras multiplicándose: x, x, y. A una expresión así, solo productos, la llamamos monomio.'],
