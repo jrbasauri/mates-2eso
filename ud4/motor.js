@@ -876,23 +876,23 @@ const DEB={
   /* Resumen D2 (deberes con números propios): D2*<app>.<deberes>*grupo*clave*inicio*fin*segundos activos*táctil (T/-) y un guion fijo (antes wake lock, ya no se envía)*zona mínima %ancho x %alto*pausas >5 min
      ~ ítem!intentos!marcas!s hasta la 1.ª respuesta!focos perdidos ≥5 s.segundos!ocultaciones.segundos!pegado (N/F/L/T o -)!primera respuesta fallada ~ … ~ código
      marcas: A/R/X y P como en D1, más C (copió texto de ese apartado). Gemelos: ítem + «g» (p. ej. 2cg) */
-  resumen2(d,alu,e,corto){const I=e.it||{},z=v=>v===undefined||v===null?'-':v;
+  resumen2(d,alu,e,corto,par){const I=e.it||{},z=v=>v===undefined||v===null?'-':v;
     const filas=d.items.concat(d.gems||[]).map(it=>{const x=I[it.id];if(!x||!(x.n||x.ay))return'';
       return[it.id,x.n||0,(x.n?(x.ok1?'A':x.ok?'R':'X'):'-')+(x.p?'P':'')+(x.ay?'H':'')+(x.cp?'C':''),z(x.ta),corto===2?'-':(x.bc||0)+'.'+Math.round(x.bs||0),corto===2?'-':(x.hc||0)+'.'+Math.round(x.hs||0),corto===2?'-':x.pg||'-'].concat(!corto&&x.r?[x.r].concat(x.ec?[x.ec]:[]):[]).join('!')}).filter(Boolean);
     if(d.sem&&(e.sem||e.fr))filas.push(['SEM',e.sem||'-'].concat(!corto&&e.fr?[String(e.fr).replace(/[~!*#\s]+/g,'_').slice(0,60)]:[]).join('!'));
     const s=[['D2',APP_ID+'.'+d.id,String(alu.g||'').replace(/[^A-Za-z]/g,'').slice(-1)||'-',e.sd?e.sd.toString(36):'-',e.ini?DEB.hora(e.ini):'-',e.fin?DEB.hora(e.fin):'-',
-      Math.round((e.act||0)/1000),(e.tc?'T':'-')+'-',z(e.zw)+'x'+z(e.zh),e.pz||0].join('*')].concat(filas).join('~');
+      Math.round((e.act||0)/1000),(e.tc?'T':'-')+'-',z(e.zw)+'x'+z(e.zh),e.pz||0].concat(par?['P']:[]).join('*')].concat(filas).join('~');
     return s+'~'+DEB.sum(s)},
-  resumen(d,alu,e,corto){
+  resumen(d,alu,e,corto,par){
     e=e||{it:{}};
-    if(d.gen||d.fijo)return DEB.resumen2(d,alu,e,corto);
+    if(d.gen||d.fijo)return DEB.resumen2(d,alu,e,corto,par);
     const filas=d.items.map(it=>{const x=(e.it||{})[it.id];if(!x)return'';
       if(it.tipo==='modelo')return x.m?it.id+'!0!M':'';
       if(!x.n)return'';
       return it.id+'!'+x.n+'!'+(x.ok1?'A':x.ok?'R':'X')+(x.p?'P':'')+(!corto&&x.r?'!'+x.r:'')}).filter(Boolean);
-    const s=[['D1',APP_ID+'.'+d.id,String(alu.g||'').replace(/[^A-Za-z]/g,'').slice(-1)||'-','-',e.ini?DEB.hora(e.ini):'-',e.fin?DEB.hora(e.fin):'-'].join('*')].concat(filas).join('~');
+    const s=[['D1',APP_ID+'.'+d.id,String(alu.g||'').replace(/[^A-Za-z]/g,'').slice(-1)||'-','-',e.ini?DEB.hora(e.ini):'-',e.fin?DEB.hora(e.fin):'-'].concat(par?['P']:[]).join('*')].concat(filas).join('~');
     return s+'~'+DEB.sum(s)},
-  enlace(d,alu,e){let u=FORM_DEB+encodeURIComponent(DEB.resumen(d,alu,e));if(u.length>1900)u=FORM_DEB+encodeURIComponent(DEB.resumen(d,alu,e,true));if(u.length>1900)u=FORM_DEB+encodeURIComponent(DEB.resumen(d,alu,e,2));return u}
+  enlace(d,alu,e,par){let u=FORM_DEB+encodeURIComponent(DEB.resumen(d,alu,e,false,par));if(u.length>1900)u=FORM_DEB+encodeURIComponent(DEB.resumen(d,alu,e,true,par));if(u.length>1900)u=FORM_DEB+encodeURIComponent(DEB.resumen(d,alu,e,2,par));return u}
 };
 const debN=d=>d.items.filter(i=>i.tipo!=='info').length;
 const debHechos=d=>{const e=EST[d.id];return e&&e.it?d.items.filter(it=>{const x=e.it[it.id];return x&&(x.n||x.m)}).length:0};
@@ -907,7 +907,7 @@ function identBind(alCambiar){const g=$('#deb-grupo');g.value=ALU.g||'';
 /* 12/12/2026: siempre el más reciente primero (por fecha de «mandado», después por plazo). Antes salía el primero registrado, es decir, el más antiguo, y el banner y la tarjeta de portada mostraban su plazo. */
 const debClave=x=>(x.mandado||'')+'|'+(x.plazo||'');
 const debVisibles=()=>DEBERES.map((x,i)=>[x,i]).filter(q=>{const x=q[0];return !!x.acs===ACS&&(!x.grupos||x.grupos.includes(ALU.g))&&(!x.desde||TEST||REGISTRO||Date.now()>=new Date(x.desde).getTime())}).sort((a,b)=>debClave(a[0])<debClave(b[0])?1:debClave(a[0])>debClave(b[0])?-1:b[1]-a[1]).map(q=>q[0]);
-/* Plazo, entrega y soluciones. La marca de entrega es «pulsó Entregar deberes» (en este dispositivo): no prueba que se enviara el formulario.
+/* Plazo, entrega y soluciones. La marca de entrega es «pulsó Empezar entrega» (en este dispositivo): no prueba que se enviara el formulario.
    El reloj es el del dispositivo. Las soluciones se abren al vencer el plazo, para todos. */
 const DIAS=['dom','lun','mar','mié','jue','vie','sáb'],MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const debF=ms=>{const d=new Date(ms);return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()]};
@@ -964,7 +964,7 @@ function deberes(did,sub){
   limpia();ruta={ses:null,ap:'deberes'};setHash('deberes');
   app.innerHTML='<h1>Deberes</h1>'+
    '<div class="card stack"><h2>Cómo funciona</h2><ol class="uso"><li>Haz los ejercicios en tu cuaderno, a mano.</li><li>Escribe aquí cada resultado y pulsa «Comprobar».</li><li>En los deberes con números propios, la app te asigna tus números al abrirlos: cada alumno tiene números distintos y se guardan en este dispositivo.</li>'+
-   '<li>Si fallas, sale una pista. Si vuelves a fallar, sale el procedimiento: repítelo en tu cuaderno.</li><li>Al terminar, pulsa «Entregar deberes». En el formulario que se abre, escribe tu correo electrónico y pulsa «Enviar».</li><li><b>Comprueba en tu correo que te ha llegado la copia del formulario.</b> Si no te llega, no has entregado: vuelve a enviarlo.</li><li>Cuando termina el plazo, se abren las soluciones.</li></ol></div>'+
+   '<li>Si fallas, sale una pista. Si vuelves a fallar, sale el procedimiento: repítelo en tu cuaderno.</li><li>Al terminar, pulsa «Empezar entrega». Se abre un formulario con tu resumen: escribe tu correo electrónico y pulsa «Enviar». La entrega se hace al pulsar «Enviar». Si tienes que irte antes de terminar, usa «Empezar entrega parcial»: entrega lo que llevas hecho y después puedes seguir y entregarlo todo.</li><li><b>Comprueba en tu correo que te ha llegado la copia del formulario.</b> Si no te llega, no has entregado: vuelve a enviarlo.</li><li>Cuando termina el plazo, se abren las soluciones.</li></ol></div>'+
    '<div class="card stack"><h2>Tu grupo</h2>'+identHTML()+'<p class="muted">Se guarda solo en este dispositivo. Tu nombre no se guarda: lo escribes en el formulario al entregar.</p></div>'+
    '<h2>Deberes por fecha</h2>'+
    (!ALU.g?'<div class="card stack dsingrupo" role="alert" style="border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d"><p><b>Tienes que elegir tu grupo para poder ver los deberes que tienes.</b></p><p>Elígelo arriba, en «Tu grupo».</p></div>':debVisibles().length?'<div class="sesiones">'+debVisibles().map(x=>debTiene(x)?debCard(x):'<button type="button" class="card sesion" data-d="'+x.id+'"><span class="f">'+x.titulo+'</span><span class="t">'+x.ref+'</span>'+(x.limite?'<span class="muted">'+x.limite+'</span>':'')+'<span class="muted">'+debHechos(x)+' de '+debN(x)+' apartados comprobados</span></button>').join('')+'</div>'
@@ -1006,12 +1006,12 @@ function deberesDia(d){
     :'')+
    (d.sem&&conClave?semHTML:'')+
    '<div class="card stack"><h2>Entrega</h2><div id="deb-ent"></div><p id="deb-estado"></p>'+
-   '<p class="presets"><a class="btn pri" id="deb-enviar" target="_blank" rel="noopener">Entregar deberes</a><button type="button" class="btn" id="deb-copiar">Copiar resumen</button></p><p id="deb-aviso" class="dfalta" hidden></p>'+
-   '<p class="muted">Se abre un formulario con tu resumen ya escrito. Escribe tu correo electrónico y pulsa «Enviar». Si el resumen sale vacío, pulsa «Copiar resumen» y pégalo tú.</p>'+
+   '<p class="presets"><a class="btn pri" id="deb-enviar" target="_blank" rel="noopener">Empezar entrega</a><a class="btn" id="deb-parcial" target="_blank" rel="noopener">Empezar entrega parcial</a><button type="button" class="btn" id="deb-copiar">Copiar resumen</button></p><p id="deb-aviso" class="dfalta" hidden></p>'+
+   '<p class="muted">Estos botones <b>no entregan nada</b>: abren un formulario con tu resumen ya escrito. La entrega se hace cuando escribes tu correo electrónico y pulsas «Enviar»; te llegará una copia a tu correo. «Empezar entrega parcial» es para cuando tengas que irte sin terminar: entrega lo que llevas hecho. Si el resumen sale vacío, pulsa «Copiar resumen» y pégalo tú.</p>'+
    '<p class="dcorreo" style="border:2px solid #b45309;background:#fffbeb;border-radius:10px;padding:.6em .8em;margin:.4em 0"><b>Último paso: abre tu correo y comprueba que te ha llegado la copia del formulario.</b> Esa copia es la prueba de que has entregado. Si no te llega (mira también en «Spam»), la entrega no ha llegado: vuelve a enviarla.</p>'+
    '<label class="lab" for="deb-cod">Tu resumen<input id="deb-cod" class="cod" type="text" readonly></label></div>'+(conClave?'<p class="drst"><button type="button" class="btn rst" data-rst>Empezar desde cero (borrar todas las respuestas)</button></p>':'');
   const aviso=t=>{const a=$('#deb-aviso');a.textContent=t;a.hidden=!t};
-  let falta='';
+  let falta='',modoP=false;
   const pintaTop=()=>{const te=$('#deb-top'),en=$('#deb-ent');if(!debTiene(d)){te.hidden=true;en.hidden=true;return}
     const s=debEst(d),v=debVencido(d);
     te.innerHTML='<span class="dfila">'+debChip(d,s)+'</span>'+debPlazoHTML(d,s)+(v?'<button type="button" class="dsol" id="deb-vs">VER SOLUCIONES</button>':'');
@@ -1025,9 +1025,9 @@ function deberesDia(d){
   function estado(){const h=debHechos(d);pintaTop();if(e.sd)pintaClave();
     falta=!ALU.g?'Falta elegir tu grupo (arriba, en «Tu grupo»).':!h?'Falta pulsar «Comprobar» en los apartados que hayas hecho (al menos uno).':d.sem&&!e.sem?'Falta marcar cómo te ha ido (semáforo «¿Cómo te ha ido?», justo antes de «Entrega»).':'';
     $('#deb-estado').textContent='Has comprobado '+h+' de '+debN(d)+' apartados.'+(falta?' '+falta:'');
-    const a=$('#deb-enviar');if(falta)a.removeAttribute('href');else a.href=DEB.enlace(d,ALU,e);a.removeAttribute('aria-disabled');
+    const a=$('#deb-enviar'),b=$('#deb-parcial');if(falta){a.removeAttribute('href');b.removeAttribute('href')}else{a.href=DEB.enlace(d,ALU,e);b.href=DEB.enlace(d,ALU,e,true)}a.removeAttribute('aria-disabled');b.removeAttribute('aria-disabled');
     $('#deb-estado').className=falta?'dfalta':''
-    $('#deb-cod').value=falta?'':DEB.resumen(d,ALU,e)}
+    $('#deb-cod').value=falta?'':DEB.resumen(d,ALU,e,false,modoP)}
   function pinta(sec,it,x){const fb=$('.fb',sec);fb.hidden=false;
     if(x.ok){fb.className='fb good';fb.innerHTML='Correcto.'+(it.okx?'<br><span class="muted">'+it.okx+'</span>':'');sec.querySelectorAll('form input,form button').forEach(z=>z.disabled=true);vis();return}
     const cs=DEB.casi[x.u],pe=it.tipo==='poly'&&/^pe(\d+)$/.exec(x.u),mi=pe?((it.errs||[])[+pe[1]]||{}).m:it.msg&&it.msg[x.u],m=cs||(mi?'<b class="cno">No es correcto.</b> '+mi:it.esc&&x.u==='mal'?'<b class="cno">Te has equivocado. Corrígelo e inténtalo de nuevo.</b>':'<b class="cno">No es correcto.</b>');
@@ -1064,16 +1064,16 @@ function deberesDia(d){
       else{if(!x.r){x.r=DEB.limpia(it.tipo==='poly'?v.replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z').replace(/²/g,'^2').replace(/³/g,'^3'):v);if(r!=='mal')x.ec=r}if(r==='mal'||r==='otroden'||(it.esc&&r==='casi')||DEB.fallo[r]||(it.msg&&it.msg[r])||(it.tipo==='poly'&&/^pe\d/.test(r))){x.f=(x.f||0)+1;if(x.f>=(it.esc||2))x.p=1}}
       toca();LS.set(APP.pre+'deb',EST);pinta(sec,it,x);estado()})});
   $('#deb-volver').onclick=()=>deberes();
-  $('#deb-enviar').addEventListener('click',ev=>{
-    if(falta){ev.preventDefault();aviso(falta+(ALU.g?(conClave?(debHechos(d)?' Vuelve a pulsar «Entregar deberes» cuando lo tengas.':' Pulsa «Comprobar» en cada apartado que hayas rellenado y vuelve a pulsar «Entregar deberes».'):''):' Elígelo y vuelve a pulsar «Entregar deberes».'));
+  [['#deb-enviar',false],['#deb-parcial',true]].forEach(([sel,par])=>$(sel).addEventListener('click',ev=>{const nom=par?'Empezar entrega parcial':'Empezar entrega';modoP=par;
+    if(falta){ev.preventDefault();aviso(falta+(ALU.g?(conClave?(debHechos(d)?' Vuelve a pulsar «'+nom+'» cuando lo tengas.':' Pulsa «Comprobar» en cada apartado que hayas rellenado y vuelve a pulsar «'+nom+'».'):''):' Elígelo y vuelve a pulsar «'+nom+'».'));
       const t=!ALU.g?$('#deb-grupo'):debHechos(d)&&d.sem&&!e.sem?$('.dsem'):([...app.querySelectorAll('.item')].find(s=>!s.hidden&&!s.querySelector('[disabled]')&&[...s.querySelectorAll('input')].some(i=>i.value.trim()))||app.querySelector('.item'));
       if(t)try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){t.scrollIntoView()}return}
-    if(d.gen||d.fijo){DT.upd();ev.currentTarget.href=DEB.enlace(d,ALU,e);$('#deb-cod').value=DEB.resumen(d,ALU,e)}
-    pintaTop();aviso('En el formulario: escribe tu correo electrónico y pulsa «Enviar». Después, abre tu correo y comprueba que te ha llegado la copia. Si no se ha abierto el formulario, pulsa «Copiar resumen» y pégalo tú.')});
-  $('#deb-copiar').onclick=()=>{const c=$('#deb-cod');if((d.gen||d.fijo)&&!falta){DT.upd();c.value=DEB.resumen(d,ALU,e)}if(!c.value){aviso(falta);return}
+    if(d.gen||d.fijo)DT.upd();ev.currentTarget.href=DEB.enlace(d,ALU,e,par);$('#deb-cod').value=DEB.resumen(d,ALU,e,false,par);
+    pintaTop();aviso((par?'Entrega PARCIAL (lo que llevas hecho hasta ahora). ':'')+'En el formulario: escribe tu correo electrónico y pulsa «Enviar». Después, abre tu correo y comprueba que te ha llegado la copia.'+(par?' Cuando termines, usa «Empezar entrega» para entregarlo todo.':'')+' Si no se ha abierto el formulario, pulsa «Copiar resumen» y pégalo tú.')}));
+  $('#deb-copiar').onclick=()=>{const c=$('#deb-cod');if((d.gen||d.fijo)&&!falta){DT.upd();c.value=DEB.resumen(d,ALU,e,false,modoP)}if(!c.value){aviso(falta);return}
     const manual=()=>{c.focus();c.select();aviso('No se ha podido copiar: selecciona el texto de «Tu resumen» y cópialo a mano.')};
     try{navigator.clipboard.writeText(c.value).then(()=>aviso('Resumen copiado.'),manual)}catch(_){manual()}};
-  /* Empezar desde cero: borra respuestas, intentos y tiempos de este día. Conserva la clave de números (mismo nombre = mismos números) y la marca de «Entregar deberes» si ya se pulsó.
+  /* Empezar desde cero: borra respuestas, intentos y tiempos de este día. Conserva la clave de números (mismo nombre = mismos números) y la marca de «Empezar entrega» si ya se pulsó.
      Confirmación en dos pulsaciones (sin diálogos del navegador). */
   app.querySelectorAll('[data-rst]').forEach(b=>{let t=0;const txt=b.textContent;
     b.onclick=()=>{if(!b.classList.contains('conf')){app.querySelectorAll('[data-rst]').forEach(z=>{z.classList.add('conf');z.textContent='¿Seguro? Pulsa otra vez para borrarlo todo'});
@@ -1113,7 +1113,7 @@ function home(){
    (APP.leyenda===false?'':'<p class="legend"><span class="chip a">primer número</span><span class="chip b">segundo número</span><span class="chip ok">lo que tienen en común</span></p>')+'</div>'+
    debHomeCard()+'</div>'+
    '<h2>Bloques</h2><div class="sesiones">'+SESIONES.map((s,k)=>s.id==='rp'||(ACS&&!apAcs(s).length)?'':'<button type="button" class="card sesion" data-s="'+s.id+'"><span class="f">'+(s.etq||'Bloque '+(k+1))+', '+s.fecha+'</span><span class="t">'+s.titulo+'</span><span class="muted">'+s.resumen+'</span></button>').join('')+'</div>'+
-   '<p class="muted">Los visores y «Practica» no guardan tus respuestas. En «Deberes», tus intentos se quedan en este dispositivo y solo se envían cuando pulsas «Entregar deberes». Cuaderno: todo lo que tiene que haber en tu cuaderno. Examen: simulacro, práctica por tipo con comprobación y visores paso a paso. Clase: las pantallas de la clase, una detrás de otra; se avanza con las flechas del teclado.</p>'+
+   '<p class="muted">Los visores y «Practica» no guardan tus respuestas. En «Deberes», tus intentos se quedan en este dispositivo y solo se envían cuando usas «Empezar entrega» o «Empezar entrega parcial» y pulsas «Enviar» en el formulario. Cuaderno: todo lo que tiene que haber en tu cuaderno. Examen: simulacro, práctica por tipo con comprobación y visores paso a paso. Clase: las pantallas de la clase, una detrás de otra; se avanza con las flechas del teclado.</p>'+
    (ACS?'':'<p class="presets">'+SESIONES.map((s,k)=>s.id==='rp'?'':'<button type="button" class="btn" data-g="'+s.id+'">Guion del docente: '+(s.etq||'bloque '+(k+1))+'</button>').join('')+'</p>');
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>abrir(b.dataset.s));
   {const he=$('#home-ex',app);if(he)he.onclick=examen}
