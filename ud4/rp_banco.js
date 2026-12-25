@@ -37,7 +37,8 @@ function mk(ep,tp,q,ok,ds,pasos,k){
   return{ep:ep,tp:tp,q:q,o:shuf(o),pasos:pasos,k:k}}
 
 const GEN={};
-const reg=(ep,tp,f)=>{(GEN[ep]=GEN[ep]||[]).push({tp:tp,f:f})};
+const fuera=(root.UDH&&root.UDH.fuera)||(()=>false); /* epígrafes quitados (APP.fuera, ver fuera.js) */
+const reg=(ep,tp,f)=>{if(!fuera(ep))(GEN[ep]=GEN[ep]||[]).push({tp:tp,f:f})};
 const Q=e=>'<b>'+X(e)+'</b>';
 const QN=e=>'<b>'+N(e)+'</b>';
 
@@ -334,10 +335,10 @@ reg('7.2','dep',()=>{const q=pick([3,4,5,6]),h=rnd(4,8),L=q*h;
      n(h-1.5,'decimal','El tiempo puede ser decimal: aún queda agua.')],
     'A las '+h+' horas se vacía; después saldrían litros negativos.',{k:'dep',L:L,q:q})});
 /* números decimales con coma */
-for(const g of GEN['7.2']){if(g.tp!=='dep')continue;const f=g.f;g.f=()=>{const it=f();if(it)it.o.forEach(o=>{o.h=o.h.replace('.',',')});return it}}
+for(const g of GEN['7.2']||[]){if(g.tp!=='dep')continue;const f=g.f;g.f=()=>{const it=f();if(it)it.o.forEach(o=>{o.h=o.h.replace('.',',')});return it}}
 
 /* ================= registro ================= */
-const EPS=['1.1','1.2','1.3','2.1','2.2','3.1','3.2','4.1','4.2','5.1','5.2','5.3','5.4','5.5','6.1','6.2','6.3','6.4','7.1','7.2'];
+const EPS=['1.1','1.2','1.3','2.1','2.2','3.1','3.2','4.1','4.2','5.1','5.2','5.3','5.4','5.5','6.1','6.2','6.3','6.4','7.1','7.2'].filter(ep=>!fuera(ep));
 const ETQ={'1.1':'lenguaje algebraico','1.2':'valor numérico','1.3':'programas de cálculo: primeros pasos','2.1':'partes y grado','2.2':'semejantes y opuestos',
   '3.1':'suma y resta de monomios','3.2':'producto y división de monomios','4.1':'reducir, ordenar y grado','4.2':'valor numérico y sentido',
   '5.1':'suma y resta de polinomios','5.2':'monomio por polinomio','5.3':'producto de polinomios','5.4':'división entre un monomio','5.5':'factor común',
