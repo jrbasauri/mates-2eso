@@ -81,7 +81,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4: Polinomios',etqCopia:'Al cuaderno',fecha:'p. 
    rev:['','',''],
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: al sustituir un negativo, escribir siempre el paréntesis, en (−2)³ y en −2 · (−2). Error típico: leer P(x) como un producto; hacer −2 · (−2) = −4. Formativa.'},
 
-  {id:'b4-sentido',sub:'4.2',ep:'4.2',parte:1,kick:K42,titulo:'¿Tiene sentido el resultado?',min:5,solo:1,
+  {id:'b4-sentido',sub:'4.2',ep:'4.2',parte:1,marca:'4.2',kick:K42,titulo:'¿Tiene sentido el resultado?',min:5,solo:1,
    g:['Un depósito tiene 40 litros y pierde 8 litros cada hora. h = número de horas. ¿Cuánta agua queda después de h horas? Escribid la expresión.',
       '40 menos 8 por h: a los 40 litros les quito 8 por cada hora. ¿Y con h = 2,5?',
       '20 litros a las dos horas y media. Sí tiene sentido: las horas pueden ser con decimales. ¿Y con h = 6?',
