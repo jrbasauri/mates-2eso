@@ -5,8 +5,8 @@ window.APP={
  "asig": "Mt",
  "codReg": "Mt_UD4",
  "titulo": "Expresiones algebraicas",
- "unidad": "Unidad 4 · Expresiones algebraicas",
- "sub": "Matemáticas 2.º ESO · Unidad 4",
+ "unidad": "Unidad 4: Expresiones algebraicas",
+ "sub": "Matemáticas 2.º ESO, Unidad 4",
  "pestana": "UD4: Expresiones algebraicas",
  "leyenda": false,
  "colores": {

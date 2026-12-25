@@ -8,7 +8,7 @@ const M=t=>X(t,{col:1});                                   // expresión con coe
 const LN=h=>'<p class="xl" style="margin:.35rem 0">'+h+'</p>';
 const PREG=h=>'<p class="preg">'+h+'</p>';
 const COP=['1.1.1 Expresión algebraica','1.2.1 Valor numérico'];
-const K11='1.1 · Lenguaje algebraico',K12='1.2 · Valor numérico',K13='1.3 · Programas de cálculo';
+const K11='1.1 Lenguaje algebraico',K12='1.2 Valor numérico',K13='1.3 Programas de cálculo';
 
 const CUAD1=C(COP[0],[['Expresión algebraica',['números y letras unidos por operaciones','la letra es un <b>número</b>']],
   ['Escritura',[M('3x')+' = 3 · x',M('x')+' = 1 · x',M('x^2')+' = x · x (no es '+M('2x')+')']]],
@@ -23,16 +23,16 @@ const tablaProg=(r,st)=>'<div class="scroll"><table class="t wrap ud4-prog"><tr>
   PROG.map((it,k)=>{const e=ES(PROG,k,r,st);
     return'<tr data-ek="'+k+'"'+(e.act||e.foc?' class="ud-hl"':'')+'><td class="l">'+it.et+'</td>'+it.v.map((v,j)=>'<td>'+hid(e.n>j,v)+'</td>').join('')+'</tr>'}).join('')+'</table></div>';
 
-UDH.bloque({id:'b1',etq:'Bloque 1 · Expresiones algebraicas',etqCopia:'Al cuaderno',fecha:'pp. 77-78',titulo:'Expresiones algebraicas',
+UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuaderno',fecha:'pp. 77-78',titulo:'Expresiones algebraicas',
  resumen:'Lenguaje algebraico, traducción de frases, valor numérico y primeros programas de cálculo.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'1.1':'Lenguaje algebraico','1.2':'Valor numérico','1.3':'Programas de cálculo'},
  pantallas:[
-  {id:'b1-portada',sub:'portada',ep:'1.1',parte:1,kick:'UD4 · Expresiones algebraicas',titulo:'Bloque 1. Expresiones algebraicas',min:1,
+  {id:'b1-portada',sub:'portada',ep:'1.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 1. Expresiones algebraicas',min:1,
    g:['Página nueva en el cuaderno con el título del bloque. Antes de empezar, diagnóstico oral de cinco minutos (está en la nota).'],
    cuerpo:idxU('b1',COP)+MU('En el libro: pp. 77-78.')+
-     '<p class="box"><b>Deberes</b> (libro): p. 78, actividades 1 y 2 · p. 90, actividad 46.</p>',
-   nota:'Verificado: cuentas con código. Diagnóstico oral, 5 min: −(4 − 7) = 3; (−3)² = 9 y −3² = −9; x² · x³ = x⁵; el doble de la suma de 6 y 4 es 20. Si no da tiempo, el programa de cálculo tiene prioridad sobre la práctica de valor numérico. Reserva de deberes: p. 78, act. 3 · p. 90, act. 49.'},
+     '<p class="box"><b>Deberes</b> (libro): p. 78, actividades 1 y 2; p. 90, actividad 46.</p>',
+   nota:'Verificado: cuentas con código. Diagnóstico oral, 5 min: −(4 − 7) = 3; (−3)² = 9 y −3² = −9; x² · x³ = x⁵; el doble de la suma de 6 y 4 es 20. Si no da tiempo, el programa de cálculo tiene prioridad sobre la práctica de valor numérico. Reserva de deberes: p. 78, act. 3; p. 90, act. 49.'},
 
   {id:'b1-abre',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'La máquina de números',min:4,solo:1,
    g:['Mirad la máquina: entra un número y sale otro. ¿Qué hace por dentro? Pensadlo en la pizarrita sin decirlo en voz alta.',

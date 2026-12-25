@@ -242,7 +242,7 @@ const SIT={
   return{b,d,v,si,en:'La base de un rectángulo mide b cm y la altura, '+d+' cm menos que la base. Su perímetro es '+X('4b-'+2*d)+'.',pr:'¿Tiene sentido usar b = '+b+'?',
    ok:si?'Sí: la base y la altura son longitudes positivas':'No: la altura saldría '+(h===0?'cero':'negativa')+(v>0?', aunque el perímetro dé positivo':''),
    mal:si?['No: la altura saldría negativa','No: el perímetro tiene que ser un número impar','No: la base no puede ser mayor que '+d+' cm']:(v>0?['Sí: el perímetro sale positivo','No: el perímetro sale negativo','Sí: la base es un número positivo']:['Sí: la cuenta se puede hacer','No: la base tiene que ser un número par','Sí: la base es un número positivo']),
-   cu:'Perímetro: 4 · '+b+' − '+2*d+' = '+dec(v)+' · altura: '+b+' − '+d+' = '+dec(h)}},
+   cu:'Perímetro: 4 · '+b+' − '+2*d+' = '+dec(v)+'; altura: '+b+' − '+d+' = '+dec(h)}},
  taller:si=>{const v=ent(3,6),n=ent(3,6),g=v*n,p_=si?ent(1,n-1):ent(1,n-1)+.5,res=v*p_-g;
   return{p:p_,precio:v,g,v:res,si,en:'Un taller gasta '+g+' € en material y vende cada pulsera a '+v+' €. Si vende p pulseras, gana '+X(v+'p-'+g)+' euros.',pr:'¿Tiene sentido usar p = '+dec(p_)+'?',
    ok:si?'Sí: el resultado negativo quiere decir que de momento pierde dinero':'No: no se puede vender una fracción de pulsera',
