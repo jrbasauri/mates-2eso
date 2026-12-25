@@ -140,7 +140,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
      LN(hid(r>=7,'= '+XC('3x^3-14x^2+23x-10')))+
      MU('Con términos negativos ya no es un área: es una tabla que ordena.'),
    rev:['','','','','','',''],cmin:3,cuad:CUAD3,
-   nota:'Verificado: cuentas con código. Control: antes de reducir hay (términos del primero) × (términos del segundo) productos. Dónde es fácil equivocarse al explicar: el signo de −2 y de −4x viaja con el término. Error típico: multiplicar solo primero con primero y último con último. Formativa.'},
+   nota:'Verificado: cuentas con código. Control: antes de reducir hay (términos del primero) · (términos del segundo) productos. Dónde es fácil equivocarse al explicar: el signo de −2 y de −4x viaja con el término. Error típico: multiplicar solo primero con primero y último con último. Formativa.'},
 
   (()=>{const L=[
      {q:FACT('(x+4)','(x+5)'),fin:XC('x^2+9x+20'),pasos:['La x por todos: '+XC('x^2+5x'),'El 4 por todos: '+XC('4x+20'),'Junto semejantes: '+XC('x^2+9x+20')]},
@@ -148,7 +148,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
    return{id:'b5-prod-pr',sub:'5.3',ep:'5.3',parte:2,kick:K53,titulo:'Practica: producto',min:7,solo:1,ej:L,ejHasta:0,
     g:['Dos apartados. Cada fila de productos en una línea, semejantes debajo de semejantes. Pizarrita o cuaderno antes de cada «Paso ▶».',
        'Comprobar el b) con x = 3: 1 por 24 es 24, y el resultado vale lo mismo.'],
-    cuerpo:(r,st)=>PR('Multiplica y reduce:')+tarjetas(L,r,st)+(r>=1?BOX('Antes de reducir: 2 × 2 = 4 productos en a) y 2 × 3 = 6 en b).'):''),
+    cuerpo:(r,st)=>PR('Multiplica y reduce:')+tarjetas(L,r,st)+(r>=1?BOX('Antes de reducir: 2 · 2 = 4 productos en a) y 2 · 3 = 6 en b).'):''),
     rev:[''],
     nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: en b), los tres productos del −5 salen negativos. Error típico: olvidar productos; contar cuántos tiene que haber. Formativa: no se registra.'}})(),
 
