@@ -35,6 +35,7 @@ ol,ul{list-style:none;margin:0;padding:0}
 .k-dado{background:var(--v2)!important}.k-medias{background:var(--a2)!important}.k-repaso{background:var(--az2)!important}.k-examen{background:#fbd5d5!important}.k-off{background:#eceef4!important;color:var(--m)}.k-previsto{border-style:dashed!important}
 .ley{display:flex;flex-wrap:wrap;gap:8px}.ley li{border:1px solid var(--l);border-radius:6px;padding:2px 10px;font-size:.875rem}
 @media(max-width:760px){.cal,.cal tbody,.cal tr,.cal td{display:block}.cal thead,.cal .g,.cal tr.otro,.cal td.vacio{display:none}.cal td{margin-top:6px;border-radius:8px;font-size:1rem}.cal td:before{content:attr(data-d);display:block;color:var(--m);font-size:.875rem}}
+.ir{display:inline-block;margin-left:8px;padding:6px 12px;border:1px solid var(--az);border-radius:8px;text-decoration:none;font-size:.875rem;font-weight:600;line-height:1.2;white-space:nowrap}.dia .ep-l,.dia p:has(.ir){margin-bottom:6px}
 @media(min-width:1700px){html,body{font-size:20px}main{max-width:1560px}}
 </style></head><body><main>
 <a href="../">← Todas las unidades</a>
@@ -53,8 +54,10 @@ let I,U,n,g=G[0],v='cal',solo=true;try{const x=localStorage.getItem('tempo-grupo
 const leer=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('no se encuentra '+p);return r.json()});
 const fallo=e=>{$('#vista').innerHTML='<p class="error" role="alert">No se han podido cargar los datos ('+esc(e.message)+'). Comprueba la conexión y vuelve a abrir la página.</p>'};
 const boton=(k,t,on)=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+on+'">'+esc(t)+'</button>';
-function dia(s,tit){
-  const eps=s.epigrafes.map(e=>'<p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+'</p>').join('');
+// Botón a la app en el epígrafe ya dado (entero o a medias)
+const rep=(app,e,est)=>app&&/^ud\d+\/$/.test(app)&&(est==='dado'||est==='medias')?' <a class="ir" href="../'+app+'#ep-'+esc(e)+'" aria-label="Repasar '+esc(e)+' en la app">Repasar</a>':'';
+function dia(s,tit,app){
+  const eps=s.epigrafes.map(e=>'<p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+rep(app,e.id,e.estado)+'</p>').join('');
   const tp=s.tipo.filter(t=>TIPO[t]).map(t=>'<p class="'+(/^(sin|fes)/.test(t)?'off':'')+'">'+TIPO[t]+'</p>').join('');
   return'<li class="dia"><time datetime="'+esc(s.fecha)+'"><b>'+f(s.fecha,{day:'numeric',month:'short'})+'</b>'+f(s.fecha,{weekday:'long'})+'</time><div>'+tp+eps+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></li>'}
 // Calendario: una tabla por semana con los dos grupos; en móvil, solo el grupo elegido y un día debajo de otro
@@ -102,8 +105,8 @@ function pinta(){
     (d.examen?'<p>Examen<b>'+larga(d.examen)+'</b></p>':'')+
     (U.cerrada?'<p>Estado<b>Unidad terminada</b></p>':ult?'<p>Datos hasta<b>'+larga(ult)+'</b></p>':'')+
     (app&&/^ud\d+\/$/.test(app)?'<a class="app" href="../'+app+'">Repasar en la app</a>':'')+'</section>'+
-    (v==='cal'?calendario(tit):'<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
-    '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id]);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+'</p><span class="e '+x[0]+'">'+x[1]+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
+    (v==='cal'?calendario(tit):'<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit,app)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
+    '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id]);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+rep(app,e.id,d.estado[e.id])+'</p><span class="e '+x[0]+'">'+x[1]+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
     '<p class="pie">El número de cada punto es el del índice de la unidad.</p>');
   const c=$('#solo');if(c)c.onchange=()=>{solo=c.checked;pinta();$('#solo').focus()};
   try{history.replaceState(null,'','#ud'+n+(v==='dia'?'-dia':''))}catch(e){}}

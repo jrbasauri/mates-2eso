@@ -2109,6 +2109,12 @@ document.documentElement.classList.toggle('clase',MODO==='clase');pintaModo();
 function boot(){
 if(ACS&&!AXH('ok'))ACS=false;
 const h0=(location.hash||'').slice(1).split('-');
+/* #ep-<epígrafe> (lo usa «Qué hemos dado»): abre Clase en la primera pantalla de ese epígrafe, sin guardar el modo en el dispositivo */
+if(h0[0]==='ep'&&h0[1]){const e=h0[1];
+  for(const s of SESIONES){const j=s.id==='rp'||!s.pantallas?-1:s.pantallas.findIndex(p=>p.ep===e||String(p.ep||'').startsWith(e+'.'));
+    if(j<0)continue;
+    if(ACS)return cuaderno(s.id);
+    MODO='clase';document.documentElement.classList.add('clase');pintaModo();ENT={i:j};return abrir(s.id)}}
 if(ACS&&h0[0]==='examen'&&h0[1]!=='acs')h0[1]='';
 if(h0[0]==='deberes')deberes(h0[1],h0[2]);else if(h0[0]==='cuaderno')cuaderno(h0[1]);else if(h0[0]==='examen'){if(h0[1]==='sim')simulacro(h0[2]);else if(h0[1]==='acs'){const goAcs=()=>{if(window.ACSMOD&&window.ACSMOD.ok())window.ACSMOD.open(h0[2],h0[3]);else examen()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',goAcs);else goAcs()}else if(h0[1]&&EXT.some(t=>t.id===h0[1]))exTipo(h0[1]);else examen()}else if(h0[0]&&SESIONES.some(s=>s.id===h0[0])){if(h0[1]==='cuaderno'&&MODO!=='clase')cuaderno(h0[0]);else abrir(h0[0],h0[1])}else home();
 }
