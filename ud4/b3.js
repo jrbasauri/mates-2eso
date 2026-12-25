@@ -83,7 +83,7 @@ window.UDH.bloque({id:'b3',etq:'Bloque 3: Operaciones con monomios',etqCopia:'Al
      BIG(Xc('3x^2*4x^3')+hid(r>=1,' = 3 · 4 · x · x · x · x · x = '+OK(X('12x^5'))))+
      BIG(hid(r>=2,Xc('-5a^2b*3ab^4')+' = '+OK(X('-15a^3b^5'))))+
      BIG(hid(r>=3,Xc('12x^5y^2:(4x^2y)')+' = '+OK(X('3x^3y'))))+
-     hid(r>=3,MU('× : los exponentes se suman. ÷ : los exponentes se restan.')),
+     hid(r>=3,MU('Al multiplicar, se suman los exponentes. Al dividir, se restan.')),
    rev:['','',''],cmin:3,cuad:CUAD2,
    nota:'Verificado: cuentas con código. Regla de potencias de la unidad 3. Dónde es fácil equivocarse al explicar: en 3ab⁴ la a tiene exponente 1; el divisor va entre paréntesis. Dividir solo tiene sentido si el divisor no vale 0, y si un exponente saliera negativo el resultado no es un monomio: se deja como fracción.'},
 
