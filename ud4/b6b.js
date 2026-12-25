@@ -32,6 +32,9 @@ const PR2=[
   {q:X('25x^2+45x+81'),fin:'ninguno',pasos:[X('2*5x*9')+' = 90x ≠ 45x','<b>Ninguno</b>']},
   {q:X('25x^2-60x+36'),fin:X('(5x-6)^2'),pasos:[X('2*5x*6')+' = 60x, con −','<b>Cuadrado de una diferencia</b>']}];
 
+const PR0=[['(x+8)^2','x^2+2*x*8+8^2','x^2+16x+64'],['(x-10)^2','x^2-2*x*10+10^2','x^2-20x+100'],['(6x+5)*(6x-5)','(6x)^2-5^2','36x^2-25']]
+  .map(f=>({q:X(f[0]),fin:'<span style="white-space:nowrap">'+X(f[2])+'</span>',pasos:[X(f[1]),X(f[2])]}));
+
 const OPT=[['A',X('(2x+5)^2'),false,'Tendría que ser 20x, no 10x.'],['B','ninguno de ellos',true,'2 · 2x · 5 = 20x ≠ 10x.'],['C',X('(2x-5)^2'),false,'El del medio sería −20x.'],['D',X('(2x+5)*(2x-5)'),false,'Eso da 4x² − 25, con dos términos.']];
 
 /* el resultado, entero en su línea */
@@ -48,6 +51,13 @@ window.UDH.bloque({id:'b6b',etq:'Bloque 6b: Reconocer el patrón',etqCopia:'Al c
    cuerpo:idxU('b6b',COP)+MU('En el libro: pp. 87 y 89.')+
      '<p class="box"><b>Deberes</b> (libro): pág. 87, 33 (a, b) y 31 d); pág. 89, 38 (a, b, d).</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 87, 32 y pág. 89, 43. En la pág. 89, 40 d) tiene una errata: no usar sin corregir.'},
+
+  {id:'b6b-recuerdo',sub:'6.4',ep:'6.4',parte:1,kick:K,titulo:'Antes de empezar: recuerda',min:3,solo:1,ej:PR0,ejHasta:0,
+   g:['Sin mirar el cuaderno. Desarrollad las tres en la pizarrita y destapamos una a una con «Paso ▶». Hoy haremos el camino contrario, así que esto tiene que salir solo.',
+      'Si alguna falla, decid cuál de las tres igualdades era antes de seguir.'],
+   cuerpo:(r,st)=>'<p class="preg">Desarrolla de memoria:</p>'+tarjetas(PR0,r,st),
+   rev:[''],
+   nota:'Verificado: cuentas con código. Recuerdo del bloque 6, sin registrar. Errores típicos: olvidar el doble producto; (6x)² = 6x².'},
 
   {id:'b6b-abre',sub:'6.4',ep:'6.4',parte:1,kick:K,titulo:'¿De qué cuadrado sale?',min:3,solo:1,
    g:['Al revés: nos dan el resultado. ¿Qué había antes de elevar al cuadrado? Pizarrita.',

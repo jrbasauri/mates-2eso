@@ -1,6 +1,8 @@
 /* Voz para casa, Bloque 6b. Un texto por pulsación; ej: 'k.n' al destapar el paso n del ejercicio k. */
 window.UDH.voz({
  'b6b-portada':{v:['En este bloque recorrerás las igualdades notables al revés: te dan el resultado y tienes que reconocer de dónde sale.']},
+ 'b6b-recuerdo':{v:['Desarrolla las tres en un papel sin mirar el cuaderno y después pulsa «Paso ▶».',
+   'Si alguna te ha fallado, repásala ahora: en este bloque se hace el camino contrario.']},
  'b6b-abre':{v:['Fíjate en el primer término y en el último. Escribe en un papel qué paréntesis al cuadrado los daría.',
    'Los extremos te proponen quiénes son a y b. Todavía falta comprobar el término del medio.',
    'El del medio tiene que ser dos veces a por b. Si no coincidiera, la propuesta no valdría.',
