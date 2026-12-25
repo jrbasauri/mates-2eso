@@ -50,6 +50,7 @@ window.APP={
   ]
  ],
  "acs": false,
+ "fuera": [],
  "indice": [
   [
    "b1",

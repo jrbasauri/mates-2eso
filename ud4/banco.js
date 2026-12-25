@@ -279,8 +279,8 @@ function dibuja(id,sub){for(let i=0;i<300;i++){const it=G[id](sub);if(!textos(it
 window.UD4BANCO={G,dibuja,textos,reservado};
 
 /* ================= tipos de práctica ================= */
-[['trad','Del texto a la expresión','b1'],['valor','Valor numérico','b1'],['reduce','Reducir y ordenar','b4'],['mono','Operaciones con monomios','b3'],
- ['resta','Restar polinomios','b5'],['prod','Multiplicar polinomios','b5'],['fcomun','Sacar factor común','b5b'],['notables','Igualdades notables','b6'],
- ['patron','¿Qué patrón es?','b6b'],['prog','Programas de cálculo','b7'],['error','Encuentra el error'],['sentido','¿Tiene sentido?']]
- .forEach(([id,nom,cq])=>H.tipo({id,nom,cq,gen:()=>dibuja(id)}));
+[['trad','Del texto a la expresión','b1','1.1'],['valor','Valor numérico','b1','1.2'],['reduce','Reducir y ordenar','b4','4.1'],['mono','Operaciones con monomios','b3','3'],
+ ['resta','Restar polinomios','b5','5.1'],['prod','Multiplicar polinomios','b5','5.3'],['fcomun','Sacar factor común','b5b','5.5'],['notables','Igualdades notables','b6','6'],
+ ['patron','¿Qué patrón es?','b6b','6.4'],['prog','Programas de cálculo','b7','7.1'],['error','Encuentra el error'],['sentido','¿Tiene sentido?']]
+ .forEach(([id,nom,cq,ep])=>H.tipo({id,nom,cq,ep,gen:()=>dibuja(id)}));
 })();
