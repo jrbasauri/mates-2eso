@@ -8,7 +8,7 @@ Al cambiar archivos de una unidad, subir el parámetro `?v=` de sus `<script>` y
 Prueba local: `python3 -m http.server` en esta carpeta.
 Prueba automática de la UD4 en modo Clase (necesita Playwright): `python3 pruebas/ud4.py b1` (varios bloques: `b1,b2`).
 
-## Qué hemos dado y calendario (`tempo/`)
+## Temporización (`tempo/`)
 
 `tempo/index.html` no contiene datos. Lee `tempo/data/indice.json` y un `tempo/data/udN.json` por unidad, con una lista cerrada de campos.
 Los archivos de `tempo/data/` se generan fuera de este repositorio y pasan un control de datos personales antes de subirse: no se editan a mano.
