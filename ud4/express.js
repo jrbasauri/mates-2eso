@@ -8,14 +8,19 @@ const $=(s,r)=>(r||document).querySelector(s);
 /* ---------- datos del modo: tipo → [nivel 1-3, segundos de resolver, segundos de corregir] [VERIFICAR con clase real] ---------- */
 const TIPOS={
  'trad':[1,60,25],'valor':[1,75,30],'mono':[1,75,30],'reduce':[1,90,35],
- 'error':[2,90,35],'sentido':[2,75,30],'prod':[2,120,40],'resta':[2,120,40],'fcomun':[2,90,35],'patron':[2,75,30],
+ 'error':[2,120,45],'sentido':[2,120,45],'partes':[2,150,50],'prod':[2,120,40],'resta':[2,120,40],'fcomun':[2,90,35],'patron':[2,75,30],
  'notables':[3,120,45],'prog':[3,150,50]};
 const NUCLEO=[['trad','valor','mono'],['reduce','resta','prod']];
 const RONDAS=[[1,1,1,2],[1,2,1,3],[1,2,2,3],[2,2,3,3],[2,3,3,3]];
 const DURS=[15,30,45,60];
 const EXTRA_RETO=25,MIN_TRAB=120,MAX_RONDAS=12;
 
-const TP=()=>Object.keys(TIPOS).filter(k=>H.EXT.some(t=>t.id===k));
+/* «Solo con lo dado»: hasta qué bloque se ha visto en clase (se recuerda en el dispositivo) */
+const TOPE=((window.APP||{}).pre||'')+'xp-tope';
+const BLQ=()=>(((window.APP||{}).indice)||[]).map(b=>b[0]);
+const tope=()=>{try{return localStorage.getItem(TOPE)||''}catch(e){return''}};
+const dado=k=>{const t=tope(),T=H.EXT.find(x=>x.id===k),B=BLQ();return!t||!T||!T.cq||B.indexOf(T.cq)<=B.indexOf(t)};
+const TP=()=>Object.keys(TIPOS).filter(k=>H.EXT.some(t=>t.id===k)&&dado(k));
 const rnd=()=>Math.random();
 const sum=(a,i)=>a.reduce((s,k)=>s+TIPOS[k][i],0);
 const costeRonda=(ex,reto)=>({trab:Math.max(MIN_TRAB,sum(ex,1)),corr:sum(ex,2)+(reto?EXTRA_RETO:0)});
@@ -99,6 +104,8 @@ const CSS=`
 #xp .xp-res>.xp-et{font-size:.65em;text-transform:uppercase;letter-spacing:.05em;color:var(--ok);margin-right:.5em}
 #xp .xp-modelo{margin-top:.8em;font-size:.95em}
 #xp .xp-ini,#xp .xp-fin{flex:1;overflow:auto;padding:1.5em 3.5vw;display:flex;flex-direction:column;gap:1em;justify-content:center;align-items:center;text-align:center}
+#xp .xp-tope{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;justify-content:center}#xp .xp-tope select{font-size:1em;min-height:48px;max-width:100%;background:var(--bg);color:var(--fg);border:2px solid var(--rule);border-radius:.5em}
+#xp .xp-mal{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center}
 #xp .xp-durs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em;width:min(100%,50em)}
 #xp .xp-dur{font-size:1em;min-height:48px;border:3px solid var(--rule);background:var(--surface);border-radius:.8em;padding:.7em .4em;cursor:pointer;color:var(--fg)}
 #xp .xp-dur b{display:block;font-size:1.8em}#xp .xp-dur span{font-size:.8em;color:var(--muted)}
@@ -133,12 +140,14 @@ function abre(){
 function pantallaIni(){
   if(ticker){clearInterval(ticker);ticker=null}
   const P=DURS.map(plan);S={fase:'ini',P};
+  const B=((window.APP||{}).indice)||[],sel=B.length?'<label class="xp-tope">¿Hasta dónde habéis llegado en clase? <select id="xp-tope"><option value="">Toda la unidad</option>'+B.slice(2,-1).map(b=>'<option value="'+b[0]+'"'+(tope()===b[0]?' selected':'')+'>Bloque '+b[1]+': '+b[2]+'</option>').join('')+'</select></label>':'';
   $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés</span><span style="flex:1"></span><button class="xp-btn" id="xp-x">Salir</button></div>'+
    '<div class="xp-ini"><h1 style="margin:0">¿Cuánto tiempo tienes?</h1>'+
    '<p style="max-width:40em;margin:0">Rondas de 3 ejercicios mezclados y un reto. Se hace todo <b>en el cuaderno</b>: al acabar el tiempo sale la corrección paso a paso y la marcas con otro color.</p>'+
-   '<div class="xp-durs">'+P.map((p,i)=>'<button class="xp-dur" data-i="'+i+'"><b>'+p.min+' min</b><span>'+p.rondas.length+' rondas · ~'+Math.round(p.seg/60)+' min</span></button>').join('')+'</div>'+
+   sel+'<div class="xp-durs">'+P.map((p,i)=>'<button class="xp-dur" data-i="'+i+'"><b>'+p.min+' min</b><span>'+p.rondas.length+' rondas · ~'+Math.round(p.seg/60)+' min</span></button>').join('')+'</div>'+
    '<p class="xp-hint" style="text-align:center;margin:0">Espacio: pausa · N: siguiente fase · Esc: salir</p></div>';
   $('#xp-x').onclick=cierra;
+  if($('#xp-tope'))$('#xp-tope').onchange=e=>{try{localStorage.setItem(TOPE,e.target.value)}catch(_){}pantallaIni()};
   $('#xp').querySelectorAll('.xp-dur').forEach(b=>b.onclick=()=>empieza(P[+b.dataset.i]))}
 
 function empieza(p){S={fase:'trab',plan:p,r:0,i:0,rondas:[],pausa:false,t:0,dur:0,marcas:0,instr:true,nuevaRonda:null};ronda(0)}
@@ -146,22 +155,27 @@ function empieza(p){S={fase:'trab',plan:p,r:0,i:0,rondas:[],pausa:false,t:0,dur:
 /* ---------- ronda: trabajo → corrección ---------- */
 function ronda(r){
   const R=S.plan.rondas[r];
-  const items=R.ex.map(gen);if(R.reto)items.push(Object.assign(gen(R.reto),{reto:true}));
-  S.r=r;S.R=R;S.items=items;S.n=R.ex.length;S.fase='trab';S.i=0;S.vistos=new Set([0]);S.t=0;S.dur=R.trab;S.pausa=false;
-  S.ticks=[];let ac=0;const tot=sum(R.ex,1);R.ex.forEach(k=>{ac+=TIPOS[k][1];S.ticks.push(ac/Math.max(tot,R.trab))});S.ticks.pop();
+  /* los tipos marcados con ✗ vuelven en la ronda siguiente, con otros números */
+  const ids=R.ex.slice(),pend=(S.pend||[]).filter(k=>ids.indexOf(k)<0).slice(0,2);pend.forEach((k,j)=>{ids[ids.length-1-j]=k});S.pend=(S.pend||[]).filter(k=>pend.indexOf(k)<0&&ids.indexOf(k)<0);
+  const items=ids.map(gen);if(R.reto)items.push(Object.assign(gen(R.reto),{reto:true}));
+  S.r=r;S.R=Object.assign({},R,{ex:ids,trab:Math.max(MIN_TRAB,sum(ids,1))});S.items=items;S.n=ids.length;S.fase='trab';S.i=0;S.vistos=new Set([0]);S.t=0;S.dur=S.R.trab;S.pausa=false;
+  S.ticks=[];let ac=0;ids.forEach(k=>{ac+=TIPOS[k][1];S.ticks.push(ac/S.dur)});S.ticks.pop();
   pinta()}
 function corrige(){
   S.fase='corr';S.i=0;S.t=0;S.dur=S.R.corr;S.pausa=false;S.ticks=[];let ac=0;S.items.forEach(it=>{ac+=it.cor});S.ticks=[];ac=0;S.items.forEach((it,k)=>{ac+=it.cor;if(k<S.items.length-1)S.ticks.push(ac/S.dur)});pinta()}
 function siguienteRonda(){if(S.r+1<S.plan.rondas.length)ronda(S.r+1);else fin()}
 function fin(){
   if(ticker){clearInterval(ticker);ticker=null}S.fase='fin';
-  let ok=0,no=0;S.plan.rondas.forEach((_,r)=>{});(S.hechos||[]).forEach(m=>{if(m==='ok')ok++;else if(m==='no')no++});
+  let ok=0,no=0;const mal=[];Object.values(S.hechos||{}).forEach(h=>{if(h.m==='ok')ok++;else{no++;if(mal.indexOf(h.id)<0)mal.push(h.id)}});
+  const nom=k=>H.EXT.find(t=>t.id===k).nom;
   $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés · terminado</span></div><div class="xp-fin"><h1 style="margin:0">'+(ok+no?'Has marcado '+ok+' ✓ y '+no+' ✗':'Cuenta tus ✓')+'</h1>'+
-   '<p style="margin:0">'+S.plan.rondas.length+' rondas hechas. Repasa en el cuaderno los ejercicios con ✗.</p><div style="display:flex;gap:.8em;flex-wrap:wrap;justify-content:center"><button class="xp-btn pri" id="xp-otra">Otra tanda</button><button class="xp-btn" id="xp-x">Salir</button></div></div>'+
-   '<div class="xp-bar"><span class="xp-hint" style="text-align:center">Aquí nada se guarda ni cuenta para nota.</span></div>';
-  $('#xp-x').onclick=cierra;$('#xp-otra').onclick=pantallaIni}
+   '<p style="margin:0">'+S.plan.rondas.length+' rondas hechas.'+(mal.length?' Te ha costado esto: practícalo ahora.':'')+'</p>'+(mal.length?'<div class="xp-mal">'+mal.map(k=>'<button class="xp-btn" data-pr="'+k+'">'+nom(k)+'</button>').join('')+'</div>':'')+'<div style="display:flex;gap:.8em;flex-wrap:wrap;justify-content:center"><button class="xp-btn pri" id="xp-otra">Otra tanda</button><button class="xp-btn" id="xp-x">Salir</button></div></div>'+
+   '<div class="xp-bar"><span class="xp-hint" style="text-align:center">Nada de esto cuenta para nota.</span></div>';
+  $('#xp-x').onclick=cierra;$('#xp-otra').onclick=pantallaIni;
+  $('#xp').querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const k=b.dataset.pr;cierra();const c=document.querySelector('#app [data-ex="'+k+'"]');if(c)c.click()})}
 
-function marca(m){const it=S.items[S.i];it.marca=m;(S.hechos=S.hechos||[]).push(m);
+function marca(m){const it=S.items[S.i];it.marca=m;(S.hechos=S.hechos||{})[S.r+'-'+S.i]={m,id:it.id};
+  S.pend=(S.pend||[]).filter(k=>k!==it.id);if(m==='no')S.pend.push(it.id);
   if(S.i<S.items.length-1){S.i++;pinta()}else siguienteRonda()}
 
 function chips(){return S.items.map((it,k)=>{
@@ -174,7 +188,7 @@ function pinta(){
   const ult=S.i===S.items.length-1,hayReto=S.items.length>S.n;
   const ron='Ronda '+(S.r+1)+' de '+S.plan.rondas.length+(S.R.nucleo?' · núcleo':'');
   const barra='<div class="xp-bar"><span class="xp-clk" id="xp-clk"></span><div class="xp-prog" aria-hidden="true"><i id="xp-pb"></i>'+S.ticks.map(t=>'<b style="left:'+(t*100).toFixed(1)+'%"></b>').join('')+'</div>'+
-   '<button class="xp-btn" id="xp-pa">⏸ Pausa</button><button class="xp-btn pri" id="xp-nx">'+(trab?'Ir a corrección':(S.r+1<S.plan.rondas.length?'Siguiente ronda':'Terminar'))+'</button><button class="xp-btn" id="xp-x">Salir</button></div>';
+   (trab?'<button class="xp-btn" id="xp-mas">+1 min</button>':'')+'<button class="xp-btn" id="xp-pa">⏸ Pausa</button><button class="xp-btn pri" id="xp-nx">'+(trab?'Ir a corrección':(S.r+1<S.plan.rondas.length?'Siguiente ronda':'Terminar'))+'</button><button class="xp-btn" id="xp-x">Salir</button></div>';
   if(trab){
     o.innerHTML='<div class="xp-top"><span class="xp-rl">'+ron+'</span>'+chips()+'<span class="xp-hint">Hazlo en el cuaderno</span></div>'+
      '<div class="xp-main"><div class="xp-enun">'+enun(it)+'</div></div>'+
@@ -188,6 +202,7 @@ function pinta(){
      '<button class="xp-ok" id="xp-ok">✓ Bien'+(ult?'<small>'+(S.r+1<S.plan.rondas.length?'→ siguiente ronda':'→ terminar')+'</small>':'')+'</button><button class="xp-ko" id="xp-ko">✗ Corrijo'+(ult?'<small>'+(S.r+1<S.plan.rondas.length?'→ siguiente ronda':'→ terminar')+'</small>':'')+'</button></div></div>'+barra;
     $('#xp-ok').onclick=()=>marca('ok');$('#xp-ko').onclick=()=>marca('no')}
   o.querySelectorAll('.xp-fi').forEach(b=>b.onclick=()=>va(+b.dataset.k));
+  if($('#xp-mas'))$('#xp-mas').onclick=()=>{S.dur+=60;S.ticks=[];o.querySelectorAll('.xp-prog b').forEach(x=>x.remove());tic()};
   $('#xp-pa').onclick=pausa;$('#xp-nx').onclick=avanza;$('#xp-x').onclick=cierra;
   if(!trab){const c=$('.xp-cols',o);if(c)c.scrollTop=0}
   arranca();tic()}
@@ -212,9 +227,9 @@ function tecla(e){if(!S)return;const k=e.key;
 /* ---------- entrada: tarjeta en «Preparar el examen», antes de «Practica por tipo» ---------- */
 function inserta(){
   const app=$('#app');if(!app||$('#xp-card',app))return;
-  const h=[...app.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Practica por tipo');if(!h)return;
+  const h=$('#ex-sim-h',app)||[...app.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Entender');if(!h||!app.querySelector('[data-ex]'))return;
   const w=document.createElement('div');w.id='xp-card';
-  w.innerHTML='<h2>Repaso exprés</h2><div class="card stack"><p><b>Sesiones de 15, 30, 45 o 60 minutos</b> en el cuaderno: rondas de 3 ejercicios mezclados y un reto, con reloj; al acabar el tiempo sale la corrección paso a paso.</p><p class="presets"><button type="button" class="btn pri" id="xp-go">Empezar un repaso exprés</button></p></div>';
+  w.innerHTML='<h2>2. Repaso exprés</h2><div class="card stack"><p><b>Sesiones de 15, 30, 45 o 60 minutos</b> en el cuaderno: rondas de 3 ejercicios mezclados y un reto, con reloj; al acabar el tiempo sale la corrección paso a paso.</p><p class="presets"><button type="button" class="btn pri" id="xp-go">Empezar un repaso exprés</button></p></div>';
   h.parentNode.insertBefore(w,h);$('#xp-go',w).onclick=abre}
 const obs=new MutationObserver(()=>{try{inserta()}catch(e){}});
 function init(){const app=$('#app');if(!app)return;obs.observe(app,{childList:true,subtree:true});inserta()}

@@ -348,7 +348,8 @@ function sec4(g,nv){return[
    return{key:vk(A,e),o:mkNC(m,e,'Escribe correctamente en notación científica '+txt+'.',PS([['Delante tiene que haber un número entre 1 y 10: se mueve la coma y el exponente se ajusta.',txt+' = <b>'+cm(m)+' · 10<sup>'+sg(e)+'</sup></b>']]))}})]}
 
 /* 5 · Medidas pequeñas con unidad */
-const OBJ=['un glóbulo rojo','un virus','una bacteria','un grano de polen','un ácaro'];
+/* nombres neutros: con exponentes al azar, un objeto real (glóbulo, virus…) saldría con un tamaño imposible */
+const OBJ=['una partícula P','una partícula Q','una partícula R','una partícula S','una partícula T'];
 function sec5(g,nv){return rf(()=>{const o=shuf(g,OBJ);let e1=-(nv===1?g.ent(4,6):g.ent(5,7)),e2=e1+g.pick([-1,1]);
   const dm=()=>nv===3?[g.ent(11,99),1]:[g.ent(1,9),0];let a=dm(),b=dm();
   if(nv===3&&e2<e1&&(b[0]/10)<=(a[0]/10))b=[Math.min(99,a[0]+g.ent(5,40)),1];
