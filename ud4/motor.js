@@ -1837,8 +1837,8 @@ function exRespX(ex,uid){
   if(ex.kind==='pm')return'<label class="exnum">Tu respuesta <button type="button" class="btn" data-xpm title="Escribir el signo ±" aria-label="Escribir el signo más o menos">±</button><input type="text" class="xpm" inputmode="text" autocomplete="off" aria-label="Tu respuesta"></label><p class="muted">Escribe las dos soluciones.</p>';
   if(ex.kind==='rr')return'<div class="exnum"><label>Raíz entera <input type="text" class="xrr-r" inputmode="numeric" autocomplete="off" style="width:5rem"></label><label>Resto <input type="text" class="xrr-s" inputmode="numeric" autocomplete="off" style="width:5rem"></label></div>';
   if(ex.kind==='opc')return CAJA.html('opc',{ops:ex.ops,id:uid});
-  if(ex.kind==='multi')return'<div class="stack ud4-multi">'+ex.fields.map(multiCampo).join('')+'</div><p class="muted">Exponentes: con las teclas ² ³, o con ^ (x^2).</p>';
-  if(ex.kind==='poly')return'<div class="cjw"><span>Tu respuesta</span>'+CAJA.html('poly')+'</div><p class="muted">Exponentes: con las teclas ² ³, o con ^ (x^2).</p>';
+  if(ex.kind==='multi')return'<div class="stack ud4-multi">'+ex.fields.map(multiCampo).join('')+'</div><p class="muted">Exponentes: con las teclas ² ³, o con ^ (x^2). Dividir: con / (x/2).</p>';
+  if(ex.kind==='poly')return'<div class="cjw"><span>Tu respuesta</span>'+CAJA.html('poly')+'</div><p class="muted">Exponentes: con las teclas ² ³, o con ^ (x^2). Dividir: con / (x/2).</p>';
   return''}
 function exBindX(root){root.querySelectorAll('[data-xpm]').forEach(b=>b.onclick=()=>{const n=b.nextElementSibling;if(!/^±/.test(n.value.trim()))n.value='±'+n.value.trim();n.focus()})}
 {const b0=CAJA.bind;CAJA.bind=function(r){b0.call(CAJA,r);exBindX(r);if(CAJA.bindPoly)CAJA.bindPoly(r)}}
@@ -2444,7 +2444,7 @@ Object.assign(UDH.L,(()=>{
 
 /* Respuesta «poly» (una expresión algebraica): casilla de texto, teclas y vista previa */
 CAJA.poly=()=>'<span class="cj cj-poly" data-cjp><input type="text" class="cj-p" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Tu respuesta (una expresión)">'+
-  '<span class="cj-teclas">'+['x','y','²','³','^','(',')','·','−','+'].map(k=>'<button type="button" class="btn cj-k" data-cjk="'+k+'" aria-label="Escribir '+({'²':'al cuadrado','³':'al cubo','^':'exponente','(':'abrir paréntesis',')':'cerrar paréntesis','·':'por','−':'menos','+':'más'}[k]||k)+'">'+k+'</button>').join('')+'</span></span>'+
+  '<span class="cj-teclas">'+['x','y','²','³','^','(',')','·','/','−','+'].map(k=>'<button type="button" class="btn cj-k" data-cjk="'+k+'" aria-label="Escribir '+({'²':'al cuadrado','³':'al cubo','^':'exponente','(':'abrir paréntesis',')':'cerrar paréntesis','·':'por','/':'entre','−':'menos','+':'más'}[k]||k)+'">'+k+'</button>').join('')+'</span></span>'+
   '<span class="cj-ver cj-vp" aria-live="polite"></span>';
 CAJA.bindPoly=root=>root.querySelectorAll('[data-cjp]').forEach(w=>{const i=$('.cj-p',w),ver=w.parentNode.querySelector('.cj-vp');
   const pinta=()=>{if(ver)ver.innerHTML=i.value.trim()&&UDH.A.parse(i.value)?'Se lee: '+UDH.A.fmt(i.value):''};

@@ -150,6 +150,17 @@ G.prod=sub=>{sub=sub||pick(['bt','bt','mp']);
   return poly(p('Multiplica y reduce:')+p(X(ex)),sol,'red',errs,
     [X(mono(S[0][0],1))+' por el trinomio: '+X(P(f1)),X(mono(S[1][0],0))+' por el trinomio: '+X(P(f2)),'Se juntan los semejantes: '+X(sol)],{sub,ex})};
 
+/* ================= dividir un polinomio entre un monomio ================= */
+G.divide=()=>{const b=ent(2,6),m=ent(1,2),f=mono(b,m),Q=[[ent(1,5),2],[nz(1,6),1],[Math.random()<.5?pick([1,-1]):nz(2,6),0]],D=por([[b,m]],Q),sol=P(Q),ex='('+P(D)+'):('+f+')';
+  const errs=[[P([Q[0]].concat(D.slice(1))),'Solo has dividido el primer término: se dividen los tres.'],
+    [P(Q.slice(0,2)),'Falta el último término: al dividirlo queda un número, no desaparece.'],
+    [P(Q.map((t,j)=>[t[0],D[j][1]])),'Al dividir, los exponentes se restan.'],
+    [P(Q.map((t,j)=>[D[j][0],t[1]])),'Los coeficientes también se dividen.'],
+    [P([Q[0],Q[1],[-Q[2][0],0]]),'Revisa el signo del último término.'],
+    [P([Q[0],[-Q[1][0],1],Q[2]]),'Revisa el signo del segundo término.']];
+  return poly(p('Divide cada término entre el monomio:')+p(X(ex)),sol,'red',errs,
+    D.map((t,j)=>X('('+mono(t[0],t[1])+'):('+f+')')+' = '+X(mono(Q[j][0],Q[j][1]))).concat(['Resultado: '+X(sol),'Comprueba: al multiplicar por '+X(f)+' tiene que salir '+X(P(D))]),{ex})};
+
 /* ================= factor común ================= */
 G.fcomun=sub=>{sub=sub||pick(['x','x','xy']);if(sub==='xy')return fcxy();const n=ent(2,6),g=ent(1,2),m=pick([1,-1]);let a,b,i=0;
   do{a=ent(2,5);b=nz(2,5)}while(i++<50&&gcd(a,b)>1&&Math.random()<.5);
@@ -283,14 +294,15 @@ const SIT={
    mal:['No: una temperatura no puede ser negativa','No: las horas no pueden ser más que los grados iniciales','No: la temperatura no puede cambiar'],
    cu:t+' − '+r+' · '+h+' = '+dec(v)}},
  autocar:()=>{const c=pick([30,40,50]),q=ent(2,5),N=c*q+pick([c/2,c/5]),v=N/c;
-  return{N,c,v,si:false,en:'Van de excursión '+N+' personas en autocares de '+c+' plazas. La cuenta '+X('n/'+c)+' con n personas dice cuántos autocares se llenan.',pr:'¿Se pueden contratar exactamente los autocares que salen para n = '+N+'?',
-   ok:'No: no se puede contratar un trozo de autocar; hay que pedir uno más',
-   mal:['Sí: se contrata justo ese número, con decimales','No: sale un número negativo de autocares','Sí: se redondea hacia abajo y caben todos'],
+  return{N,c,v,si:false,en:'Van de excursión '+N+' personas en autocares de '+c+' plazas. La cuenta '+X('n/'+c)+' con n personas dice cuántos autocares se llenan.',pr:'¿Cuántos autocares hay que contratar para n = '+N+'?',
+   ok:(q+1)+' autocares: el último no va lleno',
+   mal:[dec(v)+' autocares: es lo que da la cuenta',q+' autocares: se quita la parte decimal',(q+2)+' autocares: conviene que sobre uno'],
+   pi:'No se puede contratar un trozo de autocar, y con '+q+' no caben todos.',
    cu:N+' : '+c+' = '+dec(v)}}
 };
 G.sentido=sub=>{sub=sub||pick(Object.keys(SIT));const s=SIT[sub](Math.random()<.5);
   return escribe(p(s.en)+p(s.pr)+p('En el cuaderno: haz la cuenta, responde sí o no y explica por qué, hablando de la situación.'),s.ok,
-    '<p><b>Cuenta:</b> '+s.cu+'</p><p><b>'+s.ok+'.</b></p>',
+    '<p><b>Cuenta:</b> '+s.cu+'</p>'+(s.pi?'<p>'+s.pi+'</p>':'')+'<p><b>'+s.ok+'.</b></p>',
     ['La cuenta, con su resultado','«Sí» o «no», igual que en el modelo','El porqué, explicado con la situación (no solo con números)'],{sub,d:s})};
 
 /* ---- valores reservados: solo se guarda la huella [longitud, hash de 16 bits] ---- */
@@ -310,7 +322,7 @@ window.UD4BANCO={G,dibuja,textos,reservado};
 
 /* ================= tipos de práctica ================= */
 [['trad','Del texto a la expresión','b1','1.1'],['valor','Valor numérico','b1','1.2'],['reduce','Reducir y ordenar','b4','4.1'],['mono','Operaciones con monomios','b3','3'],
- ['resta','Restar polinomios','b5','5.1'],['prod','Multiplicar polinomios','b5','5.3'],['fcomun','Sacar factor común','b5b','5.5'],['partes','Grado y término independiente','b5','5.1'],['notables','Igualdades notables','b6','6'],
+ ['resta','Restar polinomios','b5','5.1'],['prod','Multiplicar polinomios','b5','5.3'],['divide','Dividir entre un monomio','b5b','5.4'],['fcomun','Sacar factor común','b5b','5.5'],['partes','Grado y término independiente','b5','5.1'],['notables','Igualdades notables','b6','6'],
  ['patron','¿Qué patrón es?','b6b','6.4'],['prog','Programas de cálculo','b7','7.1'],['error','Encuentra el error','b6'],['sentido','¿Tiene sentido?','b7']]
  .forEach(([id,nom,cq,ep])=>H.tipo({id,nom,cq,ep,gen:()=>dibuja(id)}));
 
