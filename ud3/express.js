@@ -154,13 +154,13 @@ function corrige(){
 function siguienteRonda(){if(S.r+1<S.plan.rondas.length)ronda(S.r+1);else fin()}
 function fin(){
   if(ticker){clearInterval(ticker);ticker=null}S.fase='fin';
-  let ok=0,no=0;S.plan.rondas.forEach((_,r)=>{});(S.hechos||[]).forEach(m=>{if(m==='ok')ok++;else if(m==='no')no++});
+  let ok=0,no=0;S.plan.rondas.forEach((_,r)=>{});Object.values(S.hechos||{}).forEach(m=>{if(m==='ok')ok++;else if(m==='no')no++});
   $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés · terminado</span></div><div class="xp-fin"><h1 style="margin:0">'+(ok+no?'Has marcado '+ok+' ✓ y '+no+' ✗':'Cuenta tus ✓')+'</h1>'+
    '<p style="margin:0">'+S.plan.rondas.length+' rondas hechas. Repasa en el cuaderno los ejercicios con ✗.</p><div style="display:flex;gap:.8em;flex-wrap:wrap;justify-content:center"><button class="xp-btn pri" id="xp-otra">Otra tanda</button><button class="xp-btn" id="xp-x">Salir</button></div></div>'+
    '<div class="xp-bar"><span class="xp-hint" style="text-align:center">Aquí nada se guarda ni cuenta para nota.</span></div>';
   $('#xp-x').onclick=cierra;$('#xp-otra').onclick=pantallaIni}
 
-function marca(m){const it=S.items[S.i];it.marca=m;(S.hechos=S.hechos||[]).push(m);
+function marca(m){const it=S.items[S.i];it.marca=m;(S.hechos=S.hechos||{})[S.r+'-'+S.i]=m;
   if(S.i<S.items.length-1){S.i++;pinta()}else siguienteRonda()}
 
 function chips(){return S.items.map((it,k)=>{

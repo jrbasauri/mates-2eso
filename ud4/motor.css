@@ -752,6 +752,11 @@ a.btn[aria-disabled="true"]{opacity:1;pointer-events:auto}
 .exres{border:1px solid var(--line);border-radius:.5rem;padding:.4rem .7rem;background:var(--bg)}.exres p{margin:.15rem 0}
 .exres.bien{border-color:var(--ok);background:var(--ok-bg)}.exres.casi{border-color:#9A5B00;background:var(--surface)}.exres.mal{border-color:var(--no);background:var(--no-bg)}
 .exnota{border-width:2px}.exnota.ok{border-color:var(--ok);background:var(--ok-bg)}.exnota.no{border-color:var(--no);background:var(--no-bg)}
+.ud4-dado{color:var(--fg);font-size:1.15em;font-weight:700}
+.ud4-chk{display:flex;gap:.6rem;align-items:center;min-height:44px;cursor:pointer}.ud4-chk input{width:1.4rem;height:1.4rem;flex:none}
+.ud4-multi{width:100%;max-width:100%;min-width:0}
+.cjw[data-f],label.exnum[data-f]{flex-wrap:wrap;min-width:0;max-width:100%}
+.cjw[data-f] .cj-poly,.cjw[data-f] .cj-p{min-width:0;max-width:100%}
 .exnn{font-size:3rem;font-weight:800;margin:0;line-height:1}.exnn span{font-size:1.2rem;font-weight:600;color:var(--muted)}
 .exc form{flex-direction:column;align-items:stretch}
 .exc .exnum{flex-direction:row;align-items:center;gap:.5rem;font-size:1.05rem;color:var(--fg);max-width:none;flex:0 0 auto}
