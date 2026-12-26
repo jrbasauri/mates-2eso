@@ -1,4 +1,4 @@
-/* UD4 Mt · banco.js: práctica por tipo de la unidad. Los ejercicios se generan con números nuevos cada vez. Sin simulacro. */
+/* UD4 Mt · banco.js: práctica por tipo de la unidad. Los ejercicios se generan con números nuevos cada vez. Al final, el simulacro de examen. */
 (function(){'use strict';
 const H=window.UDH,A=H.A;
 const X=t=>A.fmt(t);
@@ -29,6 +29,8 @@ const num=(q,sol,errs,pasos,dat)=>({kind:'num',sol,solTxt:sg(sol),errs:EN(sol,er
 function opc(q,L,pasos,dat,fijo){const O=fijo?L:shuf(L),sol=O.findIndex(o=>o[1]);
   return{kind:'opc',sol,ops:O.map(o=>o[0]),opM:O.map(o=>o[1]?'':o[2]),solTxt:O[sol][0],errs:[],noeq:'Vuelve a mirarlo.',q:()=>q,pasos:PS(pasos),dat}}
 const p=h=>'<p>'+h+'</p>';
+/* respuesta escrita: se compara con un modelo y el alumnado marca lo que ha puesto */
+const escribe=(q,solTxt,modelo,checks,dat)=>({kind:'escribe',sol:'',solTxt,errs:[],modelo,checks,q:()=>q,pasos:[],dat});
 
 const G={};
 
@@ -160,7 +162,7 @@ G.divide=()=>{const b=ent(2,6),m=ent(1,2),f=mono(b,m),Q=[[ent(1,5),2],[nz(1,6),1
     D.map((t,j)=>X('('+mono(t[0],t[1])+'):('+f+')')+' = '+X(mono(Q[j][0],Q[j][1]))).concat(['Resultado: '+X(sol),'Comprueba: al multiplicar por '+X(f)+' tiene que salir '+X(P(D))]),{ex})};
 
 /* ================= factor común ================= */
-G.fcomun=()=>{const n=ent(2,6),g=ent(1,2),m=pick([1,-1]);let a,b,i=0;
+G.fcomun=sub=>{sub=sub||pick(['x','x','xy']);if(sub==='xy')return fcxy();const n=ent(2,6),g=ent(1,2),m=pick([1,-1]);let a,b,i=0;
   do{a=ent(2,5);b=nz(2,5)}while(i++<50&&gcd(a,b)>1&&Math.random()<.5);
   const D=[[a,2],[b,1],[m,0]],E=por([[n,g]],D),ex=P(E),sol=factor(n,g,P(D)),f=mono(n,g);
   const errs=[[factor(n,g,P(D.slice(0,2))),'Falta el 1 dentro del paréntesis: ese término también se divide entre el factor común.'],
@@ -170,6 +172,24 @@ G.fcomun=()=>{const n=ent(2,6),g=ent(1,2),m=pick([1,-1]);let a,b,i=0;
   return poly(p('Saca el mayor factor común:')+p(X(ex)),sol,'prod',errs,
     ['El mayor número que divide a los tres coeficientes es '+n+'.','La letra que está en los tres, con el menor exponente: '+X(mono(1,g))+'. Factor común: '+X(f)]
     .concat(E.map(t=>X('('+mono(t[0],t[1])+'):('+f+')')+' = '+X(mono(t[0]/n,t[1]-g))),['Resultado: '+X(sol),'Comprueba: al multiplicar tiene que salir '+X(ex)]),{ex})};
+
+function fcxy(){const n=ent(2,6),m=pick([1,-1]),a=ent(2,7);let b,i=0;do{b=ent(2,7)*pick([1,-1])}while(gcd(a,b)>1&&i++<50);
+  const co=(c,l)=>(c<0?'-':'+')+Math.abs(c)+l,uno=m>0?'+1':'-1',f=n+'xy',ex=n*a+'x^2*y'+co(n*b,'x*y^2')+co(m*n,'x*y'),sol=f+'('+a+'x'+co(b,'y')+uno+')';
+  return poly(p('Saca el mayor factor común:')+p(X(ex)),sol,'prod',
+    [[f+'('+a+'x'+co(b,'y')+')','Falta el 1 dentro del paréntesis: ese término también se divide entre el factor común.'],
+     [f+'('+a+'x'+co(b,'y')+(m>0?'-1':'+1')+')','Revisa el signo del último término de dentro.'],
+     [f+'('+ex+')','Has copiado los términos sin dividirlos entre el factor común.']],
+    ['El mayor número que divide a los tres coeficientes es '+n+'.','Las letras que están en los tres, con su menor exponente: x, y. Factor común: '+X(f),'Cada término entre '+X(f)+' da: '+X(a+'x')+', '+X(co(b,'y').replace(/^\+/,''))+' y '+(m>0?'1':'−1'),'Resultado: '+X(sol),'Comprueba: al multiplicar tiene que salir '+X(ex)],{ex})}
+
+/* ================= grado y término independiente ================= */
+const grado=R=>R.length?R[0][1]:0,indep=R=>(R.find(t=>t[1]===0)||[0])[0];
+function restaMulti(S,T,R,intro,pre){const sol=P(R);
+  return{kind:'multi',sol:'',solTxt:(pre||'P(x) − Q(x)')+' = '+X(sol)+'; grado '+grado(R)+'; término independiente '+sg(indep(R)),errs:[],q:()=>intro,
+    fields:[{lab:'Resultado reducido',kind:'poly',sol,forma:'red'},{lab:'Grado',sol:grado(R)},{lab:'Término independiente',sol:indep(R)}],
+    pasos:['Cambia el signo de todos los términos del segundo polinomio: '+X(P(neg(T))),'Junta los semejantes: '+X(sol),'Grado (mayor exponente): '+grado(R),'Término independiente (el que no lleva x): '+sg(indep(R))],dat:{}}}
+const dosPol=()=>{let S,T,R,i=0;do{S=[[ent(2,6),3],[nz(1,7),2],[nz(1,7),1],[nz(1,9),0]];T=[[ent(1,5),2],[nz(1,6),1],[nz(1,9),0]];R=junta(S.concat(neg(T)))}while(R.length<3&&++i<200);return{S,T,R}};
+G.partes=()=>{const{S,T,R}=dosPol(),ex='('+P(S)+')-('+P(T)+')';
+  return restaMulti(S,T,R,p('Resta y reduce. Escribe también el grado y el término independiente del resultado:')+p(X(ex)),'Resultado')};
 
 /* ================= igualdades notables ================= */
 const LADO=(a,b,s)=>'('+mono(a,1)+(s<0?'-':'+')+b+')';
@@ -194,29 +214,38 @@ G.patron=sub=>{sub=sub||(Math.random()<1/3?pick(['medio','sumacuad']):pick(['sum
   else if(sub==='sxd'){ex=P([[A2,2],[-B2,0]]);sol=2;fin=X(LADO(a,b,1)+'*'+LADO(a,b,-1));por_=['Son dos cuadrados que se restan, sin término central.']}
   else if(sub==='medio'){const s=pick([1,-1]);ex=P([[A2,2],[s*a*b,1],[B2,0]]);sol=3;fin='No es ninguno';por_=['El término central tendría que ser '+X(mono(2*a*b,1))+' (en positivo o en negativo), y es '+X(mono(s*a*b,1))+'.']}
   else{ex=P([[A2,2],[B2,0]]);sol=3;fin='No es ninguno';por_=['Es una suma de cuadrados: falta el término central y no hay resta.']}
-  const msg=i=>sol===3?(sub==='medio'?'Calcula el doble del producto y compáralo con el término central.':'Para suma por diferencia los dos cuadrados tienen que restarse.')
-    :i===3?'Sí cumple un patrón: comprueba los extremos y el término central.':sol===2?'No hay término central: no es el cuadrado de un binomio.':i===2?'Suma por diferencia solo tiene dos términos.':'Fíjate en el signo del término central.';
-  return opc(p('¿Qué patrón es '+X(ex)+'?'),PAT.map((t,i)=>[t,i===sol,i===sol?'':msg(i)]),
-    [['¿Son cuadrados los extremos?',X(mono(A2,2))+' = '+X('('+ax+')^2')+' y '+B2+' = '+b+'²'],['¿Y el centro?',por_[0]],['Conclusión.','<b>'+PAT[sol]+'</b>'+(sol<3?': '+fin:'')]],{sub,ex},true)};
+  const nom=PAT[sol]+(sol<3?': '+fin:'');
+  return escribe(p('¿Qué patrón es '+X(ex)+'?')+p('En el cuaderno: escribe el nombre del patrón (o «ninguno de los tres») y el motivo. Si es un patrón, escríbelo como cuadrado o como producto.'),nom,
+    '<p><b>'+PAT[sol]+'</b></p><p>'+X(mono(A2,2))+' = '+X('('+ax+')^2')+' y '+B2+' = '+b+'². '+por_[0]+'</p>'+(sol<3?'<p>'+X(ex)+' = <b>'+fin+'</b></p>':''),
+    ['El nombre del patrón, o «ninguno de los tres»','El motivo: qué has mirado en los extremos y en el centro',sol<3?'La expresión escrita como cuadrado o como producto':'Qué le falta o le sobra para ser un patrón'],{sub,ex})};
 
 /* ================= programas de cálculo ================= */
 let turno=0;
-G.prog=sub=>{sub=sub||(turno++%2?'cambia':'expr');const quien=pick(['Nora','Hugo','Alma','Bruno']),a=ent(2,9),m=ent(2,6),c=Math.random()<.5?0:ent(1,m*a-1),r=m*a-c,sol=c?m+'x+'+c:m+'x';
-  const prog='<p>'+quien+' propone este programa de cálculo:</p><ol><li>Piensa un número.</li><li>Súmale '+a+'.</li><li>Multiplica por '+m+'.</li><li>Réstale '+r+'.</li></ol>';
-  const pasos=['Piensa un número: '+X('x'),'Súmale '+a+': '+X('x+'+a),'Multiplica por '+m+', con paréntesis: '+X(m+'(x+'+a+')'),'Quita el paréntesis: '+X(m+'x+'+m*a),'Réstale '+r+': '+X(sol)];
-  if(sub==='expr')return poly(prog+p('Escribe la expresión del resultado, reducida (llama x al número pensado).'),sol,'red',
+const progPar=()=>{const a=ent(2,9),m=ent(2,6),c=Math.random()<.5?0:ent(1,m*a-1);let k;do{k=ent(1,m*a-1)}while(k===c);
+  return{quien:pick(['Nora','Hugo','Alma','Bruno']),a,m,c,k,N:ent(3,9),r:m*a-c}};
+const progTxt=d=>'<p>'+d.quien+' propone este programa de cálculo:</p><ol><li>Piensa un número.</li><li>Súmale '+d.a+'.</li><li>Multiplica por '+d.m+'.</li><li>Réstale '+d.r+'.</li></ol>';
+const progSol=d=>d.c?d.m+'x+'+d.c:d.m+'x';
+const progPasos=d=>['Piensa un número: '+X('x'),'Súmale '+d.a+': '+X('x+'+d.a),'Multiplica por '+d.m+', con paréntesis: '+X(d.m+'(x+'+d.a+')'),'Quita el paréntesis: '+X(d.m+'x+'+d.m*d.a),'Réstale '+d.r+': '+X(progSol(d))];
+function progExpr(d){const{a,m,r}=d;
+  return poly(progTxt(d)+p('Escribe la expresión del resultado, reducida (llama x al número pensado).'),progSol(d),'red',
     [['x+'+a+'*'+m+'-'+r,'Falta el paréntesis: se multiplica todo lo que llevas, no solo el '+a+'.'],
      [m+'x+'+a+'-'+r,'Al multiplicar el paréntesis, el '+m+' multiplica también al '+a+'.'],
-     [m+'x+'+m*a,'Falta el último paso.'],[m+'x+'+(m*a+r),'El último paso resta.']],pasos,{sub,a,m,r});
-  let k;do{k=ent(1,m*a-1)}while(k===c);const nuevo=m*a-k;
-  return num(prog+p('Cambia solo el último paso para que el resultado sea '+X(m+'x+'+k)+'. El último paso pasa a ser «Réstale…». ¿Qué número va?'),nuevo,
-    [[k,'Ese es el número que tiene que quedar, no el que se resta.'],[m*a+k,'Restar más deja menos: hay que restar lo que sobra hasta '+k+'.'],[r,'Con ese número sale el resultado del programa original.'],[a-k,'Antes de restar, el '+m+' multiplica también al '+a+'.']],
-    [['Escribe lo que llevas antes del último paso.',X(m+'(x+'+a+')')+' = '+X(m+'x+'+m*a)],['Tiene que quedar '+X(m+'x+'+k)+'.',X(m*a+'')+' − ? = '+k],['Calcula el número que se resta.',m*a+' − '+k+' = <b>'+nuevo+'</b>']],{sub,a,m,r,k})};
+     [m+'x+'+m*a,'Falta el último paso.'],[m+'x+'+(m*a+r),'El último paso resta.']],progPasos(d),{sub:'expr',a,m,r})}
+function progPorPasos(d){const{a,m,r}=d;
+  return{kind:'multi',sol:'',solTxt:X('x+'+a)+'; '+X(m+'(x+'+a+')')+'; '+X(progSol(d)),errs:[],q:()=>progTxt(d)+p('Llama x al número pensado. Escribe la expresión que llevas después de los pasos 2, 3 y 4 (la del 4, reducida).'),
+    fields:[{lab:'Tras el paso 2',kind:'poly',sol:'x+'+a,forma:'expr'},{lab:'Tras el paso 3',kind:'poly',sol:m+'(x+'+a+')',forma:'expr'},{lab:'Tras el paso 4, reducida',kind:'poly',sol:progSol(d),forma:'red'}],
+    pasos:progPasos(d),dat:{sub:'pasos',a,m,r}}}
+function progCambia(d){const{a,m,k,N,r}=d,nuevo=m*a-k,obj=X(m+'x+'+k);
+  return{kind:'multi',sol:'',solTxt:'Réstale '+nuevo+'; con '+N+' sale '+(m*N+k),errs:[],
+    q:()=>progTxt(d)+p('Cambia solo el paso 4 para que el resultado sea '+obj+'. Después compruébalo: si piensas el '+N+', ¿qué sale con el programa cambiado?'),
+    fields:[{lab:'El paso 4 pasa a ser «Réstale»',sol:nuevo},{lab:'Si piensas el '+N+', sale',sol:m*N+k}],
+    pasos:['Antes del paso 4 llevas '+X(m+'(x+'+a+')')+' = '+X(m+'x+'+m*a),'Tiene que quedar '+obj+': hay que restar '+m*a+' − '+k+' = <b>'+nuevo+'</b>','Comprueba con '+N+': ('+N+' + '+a+') · '+m+' − '+nuevo+' = '+(m*N+k),'Coincide con '+m+' · '+N+' + '+k+' = '+(m*N+k)],dat:{sub:'cambia',a,m,r,k}}}
+G.prog=sub=>{sub=sub||['expr','pasos','cambia'][turno++%3];return({expr:progExpr,pasos:progPorPasos,cambia:progCambia})[sub](progPar())};
 
 /* ================= encuentra el error ================= */
 const DESC={doble:'Falta el doble del producto',signo:'No ha cambiado el signo de todos los términos del paréntesis',junta:'Ha juntado términos que no son semejantes',
   reparte:'No ha multiplicado todos los términos del paréntesis',uno:'Falta un 1 dentro del paréntesis',expmul:'Ha multiplicado los exponentes en lugar de sumarlos',
-  expsum:'Ha cambiado el exponente al sumar términos semejantes',coef:'No ha elevado al cuadrado el número'};
+  expsum:'Ha cambiado el exponente al sumar términos semejantes',grados:'Ha juntado términos con distinta parte literal: no son semejantes',coef:'No ha elevado al cuadrado el número'};
 const ERRO={
  doble:()=>{const a=ent(1,7),b=ent(2,9);return['('+mono(a,1)+'+'+b+')^2',P([[a*a,2],[b*b,0]]),P([[a*a,2],[2*a*b,1],[b*b,0]])]},
  signo:()=>{const p_=ent(5,9),q=ent(2,4),r=ent(2,9);return[mono(p_,1)+'-('+mono(q,1)+'-'+r+')',mono(p_-q,1)+'-'+r,mono(p_-q,1)+'+'+r]},
@@ -225,15 +254,15 @@ const ERRO={
  uno:()=>{const n=ent(2,6),a=ent(2,5),b=ent(2,5);return[P([[n*a,3],[n*b,2],[n,1]]),factor(n,1,P([[a,2],[b,1]])),factor(n,1,P([[a,2],[b,1],[1,0]]))]},
  expmul:()=>{const n=ent(2,3),m=ent(3,4),a=ent(2,6),b=ent(2,6);return[mono(a,n)+'*'+mono(b,m),mono(a*b,n*m),mono(a*b,n+m)]},
  expsum:()=>{const a=ent(2,9),b=ent(2,9),n=ent(2,3);return[mono(a,n)+'+'+mono(b,n),mono(a+b,2*n),mono(a+b,n)]},
+ grados:()=>{const a=ent(2,9),b=ent(2,9);return[a+'x^2+'+b+'x',(a+b)+'x^3',a+'x^2+'+b+'x']},
  coef:()=>{const a=ent(2,9);return['('+mono(a,1)+')^2',mono(a,2),mono(a*a,2)]}
 };
 G.error=sub=>{sub=sub||pick(Object.keys(ERRO));const[izq,mal,bien]=ERRO[sub]();
-  const otros=shuf(Object.keys(DESC).filter(k=>k!==sub)).slice(0,3);
-  const quien=pick(['Nora','Hugo','Alma','Bruno']);
-  const L=[[DESC[sub],true,'']].concat(otros.map(k=>[DESC[k],false,'Eso no es lo que ha pasado aquí. Haz tú la operación y compara línea a línea.']));
-  const igual=sub==='junta';
-  return opc(p(quien+' ha escrito: '+X(izq)+' = '+X(mal))+p('¿Cuál es el error?'),L,
-    [['El error.','<b>'+DESC[sub]+'</b>.'],['Lo correcto.',igual?X(izq)+' <b>se queda así</b>: no se puede reducir.':X(izq)+' = <b>'+X(bien)+'</b>'],['Comprueba con x = 3.',X(izq)+' vale '+A.val(izq,{x:3})[0]+' y '+X(mal)+' vale '+A.val(mal,{x:3})[0]+'.']],{sub,izq,mal})};
+  const quien=pick(['Nora','Hugo','Alma','Bruno']),igual=sub==='junta'||sub==='grados';
+  const bienTxt=igual?X(izq)+' se queda así: no se puede reducir':X(izq)+' = '+X(bien);
+  return escribe(p(quien+' ha escrito: '+X(izq)+' = '+X(mal))+p('En el cuaderno: explica con una frase qué ha hecho mal y escribe la igualdad correcta.'),DESC[sub]+'. '+bienTxt,
+    '<p><b>El error:</b> '+DESC[sub].charAt(0).toLowerCase()+DESC[sub].slice(1)+'.</p><p><b>Lo correcto:</b> '+bienTxt+'.</p><p><b>Comprobación con x = 3:</b> '+X(izq)+' vale '+A.val(izq,{x:3})[0]+' y '+X(mal)+' vale '+A.val(mal,{x:3})[0]+'.</p>',
+    ['Qué ha hecho mal (la misma idea que el modelo, con tus palabras)','La igualdad correcta (o que no se puede reducir)'],{sub,izq,mal})};
 
 /* ================= ¿tiene sentido? ================= */
 const dec=x=>String(x).replace('.',',').replace('-',M);
@@ -272,8 +301,9 @@ const SIT={
    cu:N+' : '+c+' = '+dec(v)}}
 };
 G.sentido=sub=>{sub=sub||pick(Object.keys(SIT));const s=SIT[sub](Math.random()<.5);
-  const L=[[s.ok,true,'']].concat(s.mal.map(t=>[t,false,'Calcula el resultado y piensa qué significa en esta situación.']));
-  return opc(p(s.en)+p(s.pr),L,[['Calcula.',s.cu],['Piensa qué significa en la situación.',s.pi||(s.si?'El valor y el resultado son posibles.':'Algo no es posible en la realidad.')],['Decide.','<b>'+s.ok+'</b>']],{sub,d:s})};
+  return escribe(p(s.en)+p(s.pr)+p('En el cuaderno: haz la cuenta, responde sí o no y explica por qué, hablando de la situación.'),s.ok,
+    '<p><b>Cuenta:</b> '+s.cu+'</p>'+(s.pi?'<p>'+s.pi+'</p>':'')+'<p><b>'+s.ok+'.</b></p>',
+    ['La cuenta, con su resultado','«Sí» o «no», igual que en el modelo','El porqué, explicado con la situación (no solo con números)'],{sub,d:s})};
 
 /* ---- valores reservados: solo se guarda la huella [longitud, hash de 16 bits] ---- */
 const HU=[[4,5137],[5,50092],[6,45838],[7,27362],[7,30968],[7,40356],[7,52989],[7,55461],[8,18107],[8,18941],[8,38022],[8,54311],[9,31602],[9,40566],[10,7345],[11,18957],[12,14793],[12,15984],[12,16267],[12,20675],[12,46151],[12,50075],[13,15675],[13,58831],[14,16929],[16,33743],[16,61230]];
@@ -292,7 +322,46 @@ window.UD4BANCO={G,dibuja,textos,reservado};
 
 /* ================= tipos de práctica ================= */
 [['trad','Del texto a la expresión','b1','1.1'],['valor','Valor numérico','b1','1.2'],['reduce','Reducir y ordenar','b4','4.1'],['mono','Operaciones con monomios','b3','3'],
- ['resta','Restar polinomios','b5','5.1'],['prod','Multiplicar polinomios','b5','5.3'],['divide','Dividir entre un monomio','b5b','5.4'],['fcomun','Sacar factor común','b5b','5.5'],['notables','Igualdades notables','b6','6'],
- ['patron','¿Qué patrón es?','b6b','6.4'],['prog','Programas de cálculo','b7','7.1'],['error','Encuentra el error'],['sentido','¿Tiene sentido?']]
+ ['resta','Restar polinomios','b5','5.1'],['prod','Multiplicar polinomios','b5','5.3'],['divide','Dividir entre un monomio','b5b','5.4'],['fcomun','Sacar factor común','b5b','5.5'],['partes','Grado y término independiente','b5','5.1'],['notables','Igualdades notables','b6','6'],
+ ['patron','¿Qué patrón es?','b6b','6.4'],['prog','Programas de cálculo','b7','7.1'],['error','Encuentra el error','b6'],['sentido','¿Tiene sentido?','b7']]
  .forEach(([id,nom,cq,ep])=>H.tipo({id,nom,cq,ep,gen:()=>dibuja(id)}));
+
+/* ================= simulacro: los mismos 8 ejercicios y 21 apartados que el examen, con otros números ================= */
+const libre=f=>{for(let i=0;i<300;i++){const r=f();if(![].concat(r).some(it=>textos(it).some(reservado)))return r}throw new Error('banco UD4: simulacro sin ejercicio libre')};
+const semilla=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function ej2(){const{S,T,R}=dosPol(),x=pick([-3,-2]),s=[[ent(2,4),1],[-ent(1,5),0]],M2=junta(por(s,T)),val=S.reduce((v,[c,g])=>v+c*Math.pow(x,g),0),q=p('');
+  const a=restaMulti(S,T,R,'Calcula P(x) − Q(x). Escribe también su grado y su término independiente.');
+  const b=poly('Multiplica y reduce: '+X('('+P(s)+')')+' · Q(x).',P(M2),'red',[[P(junta(por([s[0]],T))),'Falta multiplicar por el segundo término del paréntesis.'],[P(junta(por([s[0]],T).concat(neg(por([s[1]],T))))),'El segundo término es negativo: cambia los signos de sus productos.']],
+    [X(mono(s[0][0],1))+' por Q(x): '+X(P(por([s[0]],T))),X(mono(s[1][0],0))+' por Q(x): '+X(P(por([s[1]],T))),'Se juntan los semejantes: '+X(P(M2))],{});
+  const c=num('Calcula P('+sg(x)+'). Escribe en el cuaderno la sustitución con paréntesis.',val,[[S.reduce((v,[k,g])=>v+k*Math.pow(-x,g),0),'x vale '+sg(x)+', con el signo menos.']],
+    [['Sustituye la x por '+sg(x)+', con paréntesis.',S.map(([k,g],i)=>(k<0?' − ':i?' + ':'')+(g?Math.abs(k)+' · ('+sg(x)+')'+(g>1?'<sup>'+g+'</sup>':''):Math.abs(k))).join('')],['Calcula.','= <b>'+sg(val)+'</b>']],{});
+  return{dado:'P(x) = '+X(P(S))+'<br>Q(x) = '+X(P(T)),items:[a,b,c]}}
+const distintos=(n,L)=>shuf(L).slice(0,n);
+const EST=[{id:1,t:'Del texto a la expresión'},{id:2,t:'Operaciones con polinomios'},{id:3,t:'Igualdades notables'},{id:4,t:'Factor común'},{id:5,t:'¿Qué patrón es?'},{id:6,t:'Programa de cálculo'},{id:7,t:'Encuentra el error'},{id:8,t:'¿Tiene sentido?'}];
+const enunDe=it=>it.q();
+function simGen(seed){const R0=Math.random;Math.random=semilla(seed);
+  try{
+    const it=(k,pr,ex)=>({k,pr,ex}),x=(pr,ex)=>it(ex.kind==='escribe'?'esc':ex.kind==='num'?'num':'x',pr,ex),lib=(id,sub)=>dibuja(id,sub);
+    const dos=libre(()=>{const e=ej2();e.items.dado=e.dado;return e.items});
+    const pd=libre(()=>{const d=progPar();return[progPorPasos(d),progCambia(d)]});
+    const G8b=Math.random()<.5?['taller',false]:['deposito',true];
+    const sentido=(sub,si)=>libre(()=>{const s=SIT[sub](si);return escribe(p(s.en)+p(s.pr)+p('En el cuaderno: haz la cuenta, responde sí o no y explica por qué, hablando de la situación.'),s.ok,'<p><b>Cuenta:</b> '+s.cu+'</p><p><b>'+s.ok+'.</b></p>',['La cuenta, con su resultado','«Sí» o «no», igual que en el modelo','El porqué, explicado con la situación'],{sub})});
+    const cont=[
+      distintos(4,['doblemas','doblesuma','parte','entradas','horas','triple','mitadsuma','cuadmas','cuadsuma','cromos','ahorro','rect','edad','siguiente','reparto']).map(k=>x('trad',lib('trad',k))),
+      [x('partes',dos[0]),x('prod',dos[1]),x('valor',dos[2])],
+      ['suma','dif','sxd'].map(k=>x('notables',lib('notables',k))),
+      ['x','xy'].map(k=>x('fcomun',lib('fcomun',k))),
+      shuf([pick(['suma','dif']),'sxd',pick(['medio','sumacuad'])]).map(k=>x('patron',lib('patron',k))),
+      pd.map(e=>x('prog',e)),
+      ['doble',pick(['grados','expsum'])].map(k=>x('error',lib('error',k))),
+      [x('sentido',sentido('temperatura',true)),x('sentido',sentido(G8b[0],G8b[1]))]];
+    const secs=EST.map((e,i)=>({id:e.id,n:e.id,t:e.t,pts:cont[i].length,nota:i===1?'<b class="ud4-dado">'+dos.dado+'</b>':'',
+      items:cont[i].map((o,j)=>Object.assign(o,{id:e.id+'abcd'[j],enun:enunDe(o.ex)}))}));
+    return{secs,niv:0}
+  }finally{Math.random=R0}}
+const simAps=S=>{const L=[];S.secs.forEach(s=>s.items.forEach(it=>L.push({id:it.id,ej:s.id,max:1,pr:it.pr,k:it.k,ex:it.ex})));return L};
+if(H.simulacro)H.simulacro({simGen,simAps,simEstructura:EST,simTot:21,simSinNota:true,simTitulo:'Simulacro de la unidad 4',
+  simDesc:'Los mismos ejercicios que tendrá el examen (8 ejercicios, 21 apartados), con otros números. 45 minutos.',
+  simIntro:'<ul class="uso"><li>Hazlo en el cuaderno o en un folio, <b>sin apuntes</b> y con calculadora, como en el examen.</li><li>Cuando termines, o se acabe el tiempo, pulsa «He terminado» y escribe tus resultados.</li><li>En las explicaciones, escríbelas en el cuaderno: después verás una respuesta modelo y marcarás lo que has puesto.</li><li>El reloj sigue aunque cambies de pantalla. Al llegar a 0 te avisa, pero puedes seguir: se anota el tiempo extra.</li></ul>',
+  simAviso:'No es la nota del examen: en el examen también puntúa el desarrollo, y un resultado sin desarrollo vale 0.'});
 })();

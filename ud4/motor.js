@@ -1784,8 +1784,13 @@ function cuaderno(foco){
   if(foco){const e=$('#cq-'+foco);if(e)setTimeout(()=>{try{e.scrollIntoView({block:'start'})}catch(_){}},0)}
 }
 /* ---------- Progreso por tipo (solo en este dispositivo) ---------- */
-const exEst=id=>{const p=(LS.get(APP.pre+'ex',{}))[id]||{};return p.b>=3?'ok':p.l==='mal'?'mal':p.n?'ing':'no'};
-const EXET={no:'Sin empezar',ing:'En marcha',ok:'Dominado (3 seguidos)',mal:'Último intento mal'};
+/* «Dominado»: 3 aciertos seguidos a la primera, repartidos en al menos 2 días. Un fallo lo borra. */
+const exDom=p=>(p.s||0)>=3&&(p.d||[]).length>=2;
+const exEst=id=>{const p=(LS.get(APP.pre+'ex',{}))[id]||{};return exDom(p)?'ok':p.l==='mal'?'mal':(p.s||0)>=3?'dia':p.n?'ing':'no'};
+const EXET={no:'Sin empezar',ing:'En marcha',dia:'3 seguidas: repite otro día',ok:'Dominado',mal:'Último intento mal'};
+const exDia=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function exAcierto(p){p.s=(p.s||0)+1;p.b=Math.max(p.b||0,p.s);p.d=p.d||[];if(p.d.indexOf(exDia())<0)p.d=p.d.concat(exDia()).slice(-3)}
+function exFallo(p){p.s=0;p.d=[]}
 function exGuarda(id,fn){const o=LS.get(APP.pre+'ex',{}),p=o[id]||(o[id]={n:0,b:0,s:0,l:''});fn(p);LS.set(APP.pre+'ex',o)}
 /* ---------- Preparar el examen: entrada ---------- */
 function examen(){
@@ -1793,10 +1798,10 @@ function examen(){
   salirClase();limpia();SEC='examen';ruta={ses:null,ap:'examen'};setHash('examen');pintaModo();
   const E=SESIONES.map(s=>({s,ap:s.apartados.filter(a=>a[0]!=='cuaderno')})).filter(x=>x.ap.length);
   app.innerHTML='<div class="sestitle"><p class="muted">'+APP.unidad+'</p><h1>Preparar el examen'+(window.ACSMOD&&window.ACSMOD.ok()?'<button type="button" class="acspill" id="ex-acs" title="Activar el modo ACS">ACS</button>':'')+'</h1></div>'+
-   '<div class="card stack"><p><b>¿No sabes por dónde empezar?</b> Entra en «Practica por tipo» y empieza por un tipo sin empezar o en rojo. Haz siempre los ejercicios <b>en el cuaderno</b>, con un renglón para cada paso, y escribe aquí solo el resultado. Aquí nada se guarda ni cuenta para nota.</p></div>'+
-   (REG.simGen?'<h2>Simulacro</h2><div class="card stack"><p>'+(REG.simCorto||'<b>Examen de prueba, 45 minutos</b>, con la estructura del examen de esta unidad.')+'</p><p class="presets"><button type="button" class="btn pri" id="ex-sim">'+(simLoad().cur?'Continuar el simulacro en curso':'Empezar el simulacro')+'</button></p>'+simHist(simLoad().h).replace(/^<div class="card stack">/,'<div class="stack">')+'</div>':'')+
-   exEnvioHTML('pra','Enviar mi progreso al profesor','Enviar mi progreso')+'<h2>Practica por tipo</h2><div class="sesiones">'+EXT.map(t=>{const e=exEst(t.id),p=(LS.get(APP.pre+'ex',{}))[t.id]||{};
-     return'<button type="button" class="card sesion" data-ex="'+t.id+'"><span class="f"><span class="exdot '+e+'" aria-hidden="true"></span>'+EXET[e]+'</span><span class="t">'+t.nom+'</span><span class="muted">'+(p.s?'Racha actual: '+p.s:'Ejercicios con números nuevos cada vez')+'</span></button>'}).join('')+'</div>'+
+   '<div class="card stack"><p><b>Prepara el examen en este orden:</b></p><ol class="uso"><li><b>Practica por tipo</b> lo que tengas sin empezar o en rojo.</li><li><b>Repaso exprés</b>, para mezclar tipos.</li>'+(REG.simGen?'<li><b>Simulacro</b>, al final, como un examen.</li>':'')+'</ol><p>Haz siempre los ejercicios <b>en el cuaderno</b>, con un renglón para cada paso. Nada cuenta para nota; tu progreso se guarda solo en este dispositivo.</p></div>'+
+   exEnvioHTML('pra','Enviar mi progreso al profesor','Enviar mi progreso')+'<h2>1. Practica por tipo</h2><div class="sesiones">'+EXT.map(t=>{const e=exEst(t.id),p=(LS.get(APP.pre+'ex',{}))[t.id]||{};
+     return'<button type="button" class="card sesion" data-ex="'+t.id+'"><span class="f"><span class="exdot '+(e==='dia'?'ing':e)+'" aria-hidden="true"></span>'+EXET[e]+'</span><span class="t">'+t.nom+'</span><span class="muted">'+(p.s?'Racha actual: '+p.s:'Ejercicios con números nuevos cada vez')+'</span></button>'}).join('')+'</div>'+
+   (REG.simGen?'<h2 id="ex-sim-h">3. Simulacro</h2><div class="card stack"><p>'+(REG.simCorto||'<b>Examen de prueba, 45 minutos</b>, con la estructura del examen de esta unidad.')+'</p><p class="presets"><button type="button" class="btn pri" id="ex-sim">'+(simLoad().cur?'Continuar el simulacro en curso':'Empezar el simulacro')+'</button></p>'+simHist(simLoad().h).replace(/^<div class="card stack">/,'<div class="stack">')+'</div>':'')+
    '<h2>Entender</h2><p class="muted">Visores paso a paso y práctica de cada bloque.</p><div class="sesiones">'+E.map(x=>'<div class="card stack"><span class="t">'+(x.s.etq?x.s.etq+'. ':'')+x.s.titulo+'</span><span class="presets">'+x.ap.map(a=>'<button type="button" class="btn" data-ab="'+x.s.id+'|'+a[0]+'">'+a[1]+'</button>').join('')+'</span></div>').join('')+'</div>';
   app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>exTipo(b.dataset.ex));
   {const bs=$('#ex-sim');if(bs)bs.onclick=()=>simulacro()}
@@ -1815,7 +1820,12 @@ function exLeeFr(root){
   return[+n,dd]}
 
 /* ---------- Respuestas con forma propia: pot (aⁿ), nc (a·10ⁿ), pm (±n), rr (raíz y resto), opc (elegir una) ---------- */
-const EXK=k=>k==='pot'||k==='nc'||k==='pm'||k==='rr'||k==='opc'||k==='poly';
+const EXK=k=>k==='pot'||k==='nc'||k==='pm'||k==='rr'||k==='opc'||k==='poly'||k==='multi';
+/* «escribe»: explicación en el cuaderno, respuesta modelo y autocorrección con casillas */
+function escHTML(ex,pract){return'<div class="ud4-esc"><p class="presets"><button type="button" class="btn'+(pract?' pri':'')+'" data-esc-ver>Ya lo he escrito: ver la respuesta modelo</button></p><div class="stack" data-esc hidden><div class="box">'+ex.modelo+'</div><p><b>Compara con tu cuaderno y marca solo lo que has escrito:</b></p>'+ex.checks.map((c,i)=>'<label class="ud4-chk"><input type="checkbox" data-chk="'+i+'"><span>'+c+'</span></label>').join('')+(pract?'<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p>':'')+'</div></div>'}
+function escBind(root){root.querySelectorAll('[data-esc-ver]').forEach(b=>b.onclick=()=>{const w=b.closest('.ud4-esc');$('[data-esc]',w).hidden=false;b.parentNode.hidden=true})}
+function escLee(root){const w=$('[data-esc]',root);if(!w||w.hidden)return null;return[...w.querySelectorAll('[data-chk]')].map(c=>c.checked)}
+const multiCampo=(f,i)=>f.kind==='poly'?'<div class="cjw" data-f="'+i+'"><span>'+f.lab+'</span>'+CAJA.html('poly')+'</div>':'<label class="exnum" data-f="'+i+'">'+f.lab+' <input type="text" inputmode="text" autocomplete="off" aria-label="'+f.lab.replace(/<[^>]+>/g,'')+'"></label>';
 const exNorm=t=>String(t==null?'':t).replace(/[−–—]/g,'-').replace(/[   ]/g,' ').trim();
 /* Número escrito por el alumnado: coma o punto decimal, «−» o «-», espacios o puntos de millar (solo si la solución es entera). null = vacío, NaN = no es un número */
 function exParseNum(t,ex){let s=exNorm(t).replace(/\s+/g,'').replace(/^\+/,'');if(!s)return null;
@@ -1827,12 +1837,17 @@ function exRespX(ex,uid){
   if(ex.kind==='pm')return'<label class="exnum">Tu respuesta <button type="button" class="btn" data-xpm title="Escribir el signo ±" aria-label="Escribir el signo más o menos">±</button><input type="text" class="xpm" inputmode="text" autocomplete="off" aria-label="Tu respuesta"></label><p class="muted">Escribe las dos soluciones.</p>';
   if(ex.kind==='rr')return'<div class="exnum"><label>Raíz entera <input type="text" class="xrr-r" inputmode="numeric" autocomplete="off" style="width:5rem"></label><label>Resto <input type="text" class="xrr-s" inputmode="numeric" autocomplete="off" style="width:5rem"></label></div>';
   if(ex.kind==='opc')return CAJA.html('opc',{ops:ex.ops,id:uid});
+  if(ex.kind==='multi')return'<div class="stack ud4-multi">'+ex.fields.map(multiCampo).join('')+'</div><p class="muted">Exponentes: con las teclas ² ³, o con ^ (x^2). Dividir: con / (x/2).</p>';
   if(ex.kind==='poly')return'<div class="cjw"><span>Tu respuesta</span>'+CAJA.html('poly')+'</div><p class="muted">Exponentes: con las teclas ² ³, o con ^ (x^2). Dividir: con / (x/2).</p>';
   return''}
 function exBindX(root){root.querySelectorAll('[data-xpm]').forEach(b=>b.onclick=()=>{const n=b.nextElementSibling;if(!/^±/.test(n.value.trim()))n.value='±'+n.value.trim();n.focus()})}
 {const b0=CAJA.bind;CAJA.bind=function(r){b0.call(CAJA,r);exBindX(r);if(CAJA.bindPoly)CAJA.bindPoly(r)}}
 /* Lee la respuesta: '' si está en blanco, {fmt} si no se entiende, o el valor (pot [b,e] · nc {m,e} · pm {pos,neg,v} · rr [r,s] · opc índice) */
 function exLeeX(root,ex){
+  if(ex.kind==='multi'){const v=[];let vacios=0,mal='';ex.fields.forEach((f,i)=>{const w=$('[data-f="'+i+'"]',root),t=$(f.kind==='poly'?'.cj-p':'input',w).value.trim();
+      if(!t){vacios++;v.push('');return}
+      if(f.kind==='poly'){const r=UDH.A.check(t,f.sol,f);if(r.st==='fmt')mal=mal||r.m;v.push(t)}else{const n=exParseNum(t,f);if(n===null||Number.isNaN(n))mal=mal||'En «'+f.lab.replace(/<[^>]+>/g,'')+'» escribe solo un número.';v.push(n)}});
+    if(vacios===ex.fields.length)return'';if(vacios)return{fmt:'Faltan casillas por rellenar.'};return mal?{fmt:mal}:v}
   if(ex.kind==='poly'){const t=$('.cj-p',root).value.trim();if(!t)return'';const r=UDH.A.check(t,ex.sol,ex);return r.st==='fmt'?{fmt:r.m}:t}
   if(ex.kind==='opc'){const r=root.querySelector('.opc input:checked');return r?+r.value:''}
   if(ex.kind==='pot'){const t=CAJA.leer(root);if(t==='')return'';if(t===null)return{fmt:'Falta la base de la potencia.'};
@@ -1854,6 +1869,7 @@ function exLeeX(root,ex){
   return''}
 /* Cómo se muestra lo que ha escrito (resultado del simulacro) */
 function exShowX(ex,a){
+  if(ex.kind==='multi')return a.map((v,i)=>ex.fields[i].kind==='poly'?UDH.A.fmt(v):String(v).replace('-','−')).join(' | ');
   if(ex.kind==='poly')return UDH.A.fmt(a);
   if(ex.kind==='pot')return a[0]<0?'('+exTx([a[0],1])+')<sup>'+exTx([a[1],1])+'</sup>':a[0]+'<sup>'+exTx([a[1],1])+'</sup>';
   if(ex.kind==='nc')return String(a.raw).replace(/10\^(-?\d+)/,(z,k)=>'10<sup>'+k.replace('-','−')+'</sup>');
@@ -1864,6 +1880,10 @@ function exShowX(ex,a){
 const exPow=(b,e)=>Math.pow(b,e);
 function exCheckX(ex,a){
   const nok=ex.noeq;
+  if(ex.kind==='multi'){let casi=null;for(let i=0;i<ex.fields.length;i++){const f=ex.fields[i],lab=f.lab.replace(/<[^>]+>/g,'');
+      if(f.kind==='poly'){const r=UDH.A.check(a[i],f.sol,f);if(r.st==='casi'){casi=casi||'En «'+lab+'»: '+r.m;continue}if(r.st!=='ok')return{st:'mal',m:'Revisa «'+lab+'».'+(r.m?' '+r.m:'')}}
+      else if(Math.abs(a[i]-f.sol)>1e-9)return{st:'mal',m:'Revisa «'+lab+'».'}}
+    return casi?{st:'casi',m:casi}:{st:'ok'}}
   if(ex.kind==='poly'){const r=UDH.A.check(a,ex.sol,ex);return{st:r.st,m:r.m||(r.st==='mal'?nok:undefined)}}
   if(ex.kind==='opc'){if(a===ex.sol)return{st:'ok'};return{st:'mal',m:(ex.opM&&ex.opM[a])||nok}}
   if(ex.kind==='pot'){const[b,e]=a;if(b===ex.sol[0]&&e===ex.sol[1])return{st:'ok'};
@@ -1901,7 +1921,7 @@ function exTipo(id){
   $('#ex-atras').onclick=examen;
   const zona=$('#ex-zona');let ex,ints,hecho,vistos;
   function nuevo(){ex=T.gen();ints=0;hecho=false;vistos=false;if(window.__EX)window.__EX.cur=ex;pinta()}
-  function racha(){const p=(LS.get(APP.pre+'ex',{}))[id]||{};return'Racha: <b>'+(p.s||0)+'</b> bien seguidos'+(p.b?', mejor: '+p.b:'')}
+  function racha(){const p=(LS.get(APP.pre+'ex',{}))[id]||{};return exDom(p)?'<b>Dominado</b>':'Bien a la primera y seguidas: <b>'+(p.s||0)+'</b> de 3'+((p.s||0)>=3?'. Vuelve otro día para dominarlo':'')}
   function resp(){
     if(EXK(ex.kind))return exRespX(ex,id);
     if(ex.kind==='cls')return'<div class="stack">'+ex.items.map((it,i)=>'<div class="exclf" data-i="'+i+'"><span><b>'+'abcdef'[i]+')</b> '+exN(it.h)+'</span><select aria-label="Tipo de decimal"><option value="">Elige…</option><option value="ex">Decimal exacto</option><option value="pu">Periódico puro</option><option value="mi">Periódico mixto</option><option value="ir">Número irracional</option></select><p class="exvfe" hidden></p></div>').join('')+'</div>';
@@ -1909,22 +1929,26 @@ function exTipo(id){
     if(ex.kind==='frac')return'<div class="cjw"><span>Tu respuesta (fracción irreducible)</span>'+CAJA.html('frac',{neg:true})+'</div><p class="muted">Si el resultado es un número entero, escríbelo en la casilla de arriba y deja la de abajo vacía.</p>';
     return'<label class="exnum">Tu respuesta <input type="text" id="ex-in" inputmode="'+(/^[-−]|\//.test(String(ex.sol))?'text':'decimal')+'" autocomplete="off" aria-label="Tu respuesta"> '+(ex.unit||'')+'</label>'}
   function pinta(){
-    zona.innerHTML='<section class="card stack exc item"><p class="muted">'+racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.</p>'+ex.q()+
-     '<form novalidate class="stack">'+resp()+'<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p></form>'+
+    zona.innerHTML='<section class="card stack exc item"><p class="muted">'+racha()+'. Hazlo en el cuaderno'+(ex.kind==='escribe'?'.':' y escribe aquí el resultado.')+'</p>'+ex.q()+
+     '<form novalidate class="stack">'+(ex.kind==='escribe'?escHTML(ex,true):resp()+'<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p>')+'</form>'+
      '<div class="fb" id="ex-fb" hidden></div><div id="ex-pasos" class="stack" hidden></div>'+
      '<p class="presets"><button type="button" class="btn" id="ex-ver" hidden>Ver los pasos</button><button type="button" class="btn" id="ex-otro">Otro igual</button>'+(T.cq?'<button type="button" class="btn" id="ex-how">¿Cómo se hacía?</button>':'')+'</p>'+
      '<div id="ex-como" class="card stack" hidden><p><b>¿Cómo se hacía?</b></p><p class="presets"><button type="button" class="btn" id="ex-c1">Ver la copia del cuaderno</button>'+(T.vis?'<button type="button" class="btn" id="ex-c2">Ver el visor paso a paso</button>':'')+'</p></div></section>';
-    CAJA.bind(zona);
+    CAJA.bind(zona);escBind(zona);
     const fb=$('#ex-fb'),form=$('form',zona);
     const msg=(c,h)=>{fb.hidden=false;fb.className='fb '+c;fb.innerHTML=h};
     const stats=(f)=>exGuarda(id,p=>{f(p)});
     form.addEventListener('submit',ev=>{ev.preventDefault();if(hecho)return;
+      if(ex.kind==='escribe'){const c=escLee(form);if(!c)return;const bien=c.every(x=>x);hecho=true;form.querySelectorAll('input,button').forEach(x=>x.disabled=true);
+        stats(p=>{p.n++;if(bien){exAcierto(p);p.l='ok'}else{exFallo(p);p.l='mal'}});
+        msg(bien?'good':'sol',bien?'Explicación completa.':'Te ha faltado: '+ex.checks.filter((_,i)=>!c[i]).join('; ')+'. Complétalo en el cuaderno.');
+        $('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno.';return}
       if(ex.kind==='cls'){const rs=[...form.querySelectorAll('.exclf select')].map(x=>x.value);
         if(rs.some(x=>!x)){msg('hint','Clasifica los seis números antes de comprobar.');return}
         let bien=0;rs.forEach((r,i)=>{const row=form.querySelector('.exclf[data-i="'+i+'"]'),it=ex.items[i],ok=r===it.t;if(ok)bien++;
           row.classList.add(ok?'bien':'mal');const e=$('.exvfe',row);e.hidden=false;e.innerHTML=(ok?'<b class="cok">Correcto.</b> ':'<b class="cno">Incorrecto: es '+REG.EXCLN[it.t].toLowerCase()+'.</b> ')+it.e});
         form.querySelectorAll('select').forEach(x=>x.disabled=true);hecho=true;
-        stats(p=>{p.n++;if(bien===6){p.s++;p.b=Math.max(p.b,p.s);p.l='ok'}else{p.s=0;p.l='mal'}});
+        stats(p=>{p.n++;if(bien===6){exAcierto(p);p.l='ok'}else{exFallo(p);p.l='mal'}});
         msg(bien===6?'good':'sol','Has acertado '+bien+' de 6.'+(bien===6?'':' Mira la explicación de los que has fallado.'));
         $('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';return}
       if(ex.kind==='vf'){
@@ -1933,7 +1957,7 @@ function exTipo(id){
         let bien=0;rs.forEach((r,i)=>{const row=form.querySelector('.exvf[data-i="'+i+'"]'),it=ex.items[i],ok=r===it.v;if(ok)bien++;
           row.classList.add(ok?'bien':'mal');const e=$('.exvfe',row);e.hidden=false;e.innerHTML=(ok?'<b class="cok">Correcto.</b> ':'<b class="cno">Incorrecto: es '+(it.v?'verdadera':'falsa')+'.</b> ')+it.e});
         form.querySelectorAll('input').forEach(x=>x.disabled=true);hecho=true;
-        stats(p=>{p.n++;if(bien===4){p.s++;p.b=Math.max(p.b,p.s);p.l='ok'}else{p.s=0;p.l='mal'}});
+        stats(p=>{p.n++;if(bien===4){exAcierto(p);p.l='ok'}else{exFallo(p);p.l='mal'}});
         msg(bien===4?'good':'sol','Has acertado '+bien+' de 4.'+(bien===4?'':' Mira la explicación de las que has fallado.'));
         $('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';return}
       let a;
@@ -1942,18 +1966,18 @@ function exTipo(id){
       else{a=exParseNum($('#ex-in').value,ex);if(a===null){msg('hint','Escribe tu respuesta antes de comprobar.');return}if(Number.isNaN(a)){msg('hint','Escribe solo un número.');return}}
       const r=exCheck(ex,a);
       if(r.st==='ok'){hecho=true;form.querySelectorAll('input,button').forEach(x=>x.disabled=true);
-        stats(p=>{p.n++;p.l='ok';if(!vistos){p.s++;p.b=Math.max(p.b,p.s)}});
+        stats(p=>{p.n++;p.l='ok';if(!vistos&&!ints)exAcierto(p)});
         msg('good','Correcto.'+(ints?'':' A la primera.'));$('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';$('#ex-ver').hidden=false;$('#ex-ver').textContent='Ver cómo se hace';return}
       if(r.st==='casi'){msg('casi',r.m);return}
-      ints++;stats(p=>{p.n++;p.l='mal';if(ints>=2)p.s=0});
+      ints++;stats(p=>{p.n++;p.l='mal';exFallo(p)});
       msg('hint','<b class="cno">No es correcto.</b> '+(r.m||'Revisa tus pasos en el cuaderno.')+(ints>=2?' Mira los pasos y repítelo en tu cuaderno.':' Inténtalo otra vez.'));
       if(ints>=2){$('#ex-ver').hidden=false;$('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.'}});
     $('#ex-ver').onclick=()=>{const w=$('#ex-pasos');if(!w.hidden){w.hidden=true;return}vistos=true;w.hidden=false;pasos(w)};
-    $('#ex-otro').onclick=()=>{if(!hecho&&ex.kind==='vf')exGuarda(id,p=>{});nuevo()};
+    $('#ex-otro').onclick=()=>{if(!hecho&&!ints)exGuarda(id,exFallo);nuevo()};
     if(T.cq){$('#ex-how').onclick=()=>{$('#ex-como').hidden=!$('#ex-como').hidden};$('#ex-c1').onclick=()=>cuaderno(T.cq)}
     const c2=$('#ex-c2');if(c2)c2.onclick=()=>abrir(T.vis[0],T.vis[1]);
   }
-  function pasos(w){if(ex.kind==='vf'||ex.kind==='cls'){w.hidden=true;return}exPasosTo(w,ex)}
+  function pasos(w){if(ex.kind==='vf'||ex.kind==='cls'||ex.kind==='escribe'){w.hidden=true;return}exPasosTo(w,ex)}
   nuevo();
 }
 
@@ -1961,7 +1985,7 @@ function exTipo(id){
 function exPasosTo(w,ex){
   w.innerHTML='<h3>Paso a paso</h3><div class="pasos"></div>';const h=$('.pasos',w);
   if(ex.pizarra){h.innerHTML='<div class="pizarra" data-a="'+ex.pizarra.a+'" data-b="'+ex.pizarra.b+'" data-k="'+ex.pizarra.k+'"></div>';const z=$('.pizarra',h);REG.pizarraMM(z,ex.pizarra.a,ex.pizarra.b,ex.pizarra.k);return}
-  if(ex.kind==='poly'&&Array.isArray(ex.pasos)){h.innerHTML='<ol class="ud4-pasos">'+ex.pasos.map(x=>'<li>'+x+'</li>').join('')+'</ol>';return}
+  if(Array.isArray(ex.pasos)){h.innerHTML='<ol class="ud4-pasos">'+ex.pasos.map(x=>'<li>'+x+'</li>').join('')+'</ol>';return}
   h.innerHTML='<div class="pizarra"></div>';const z=$('.pizarra',h);
   const st=ex.pasos?ex.pasos():exPasos(ex.tree);
   Player(z,st,(wk,i)=>st[i].L?exDraw(wk,st[i]):exDrawTxt(wk,st[i]))}
@@ -2009,8 +2033,8 @@ function simNivHTML(sd){const N=REG.simNiveles,f=sd>=1e9?simNv(sd):0;
   return'<p><b>Elige el nivel</b> (una sola vez, antes de empezar):</p><div class="stack">'+[1,2,3].filter(v=>!f||v===f).map(v=>'<div class="card stack"><p><b>'+N[v].nom+'</b>: '+N[v].desc+'</p><p class="presets"><button type="button" class="btn'+(v===2?' pri':'')+'" data-nv="'+v+'" id="sim-ini'+v+'">Empezar «'+N[v].nom+'»</button></p></div>').join('')+'</div><p class="box"><b>'+N.aviso+'</b></p>'}
 function simHist(h){
   if(!h.length)return'';
-  return'<div class="card stack"><h2>Tus últimos simulacros</h2><div class="scroll"><table class="t"><tr><th>Fecha</th><th>Nota</th><th>Tiempo</th></tr>'+h.map(x=>{const d=new Date(x.f);
-    return'<tr><td>'+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+'</td><td>'+(x.v===1?'<b>Con ayudas</b>':'<b>'+String(x.n).replace('.',',')+'</b> / 10'+(x.v===3?', Reto':''))+'</td><td>'+exMS(x.t)+(x.x>0?' <span class="cno">(+'+exMS(x.x)+')</span>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
+  return'<div class="card stack"><h2>Tus últimos simulacros</h2><div class="scroll"><table class="t"><tr><th>Fecha</th><th>'+(REG.simSinNota?'Resultados / explicaciones':'Nota')+'</th><th>Tiempo</th></tr>'+h.map(x=>{const d=new Date(x.f);
+    return'<tr><td>'+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+'</td><td>'+(x.res?'<b>'+x.res+'</b> / <b>'+x.expl+'</b>':x.v===1?'<b>Con ayudas</b>':'<b>'+String(x.n).replace('.',',')+'</b> / 10'+(x.v===3?', Reto':''))+'</td><td>'+exMS(x.t)+(x.x>0?' <span class="cno">(+'+exMS(x.x)+')</span>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
 /* Enunciados */
 /* Cuerpo del simulacro a partir de REG.simEstructura (lista de secciones) y S.secs (ítems ya generados) */
 function simCuerpoE(S,fase){
@@ -2021,6 +2045,7 @@ function simCuerpoE(S,fase){
        if(inp){if(it.k==='vf')r='<span class="opc" role="radiogroup"><label class="op"><input type="radio" name="s'+it.id+'" value="1"><span>Verdadero</span></label><label class="op"><input type="radio" name="s'+it.id+'" value="0"><span>Falso</span></label></span>';
          else if(it.k==='frac')r='<div class="cjw"><span>Tu respuesta (fracción irreducible)</span>'+CAJA.html('frac',{neg:true})+'</div>';
          else if(it.k==='x')r=exRespX(it.ex,'s'+it.id);
+         else if(it.k==='esc')r=escHTML(it.ex,false);
          else r='<label class="exnum">Tu respuesta <input type="text" inputmode="'+(it.ex&&Number.isInteger(it.ex.sol)&&it.ex.sol>=0?'decimal':'text')+'" autocomplete="off" aria-label="Tu respuesta"> '+((it.ex&&it.ex.unit)||'')+'</label>'}
        return'<div class="exap'+(it.k==='vf'?' exvf':'')+'" data-id="'+it.id+'"><p><b>'+L[i]+')</b> '+it.enun+'</p>'+(S.niv===1&&it.pista?'<details class="pista"><summary>💡 Pista</summary><p class="muted">'+it.pista+'</p></details>':'')+r+'</div>'}).join('')+'</section>'});
   return h}
@@ -2045,10 +2070,10 @@ function simPagina(cur,S,A,fase){
    (exam?'<button type="button" class="btn pri" id="sim-fin">He terminado</button>':'<span class="muted">Tiempo empleado: <b>'+exMS(cur.te-cur.t0)+'</b>'+(cur.te-cur.t0>SIMDUR?' <span class="cno">(+'+exMS(cur.te-cur.t0-SIMDUR)+')</span>':'')+'</span>')+'</div>'+
    '<div class="exalerta" id="sim-alerta" role="alert" hidden>⏰ Se ha acabado el tiempo (45:00). Puedes seguir, pero anota cuánto te pasas: el tiempo extra se registra.</div>'+
    '<div class="sestitle"><p class="muted">Preparar el examen: Simulacro</p><h1>'+(REG.simTitulo||'Simulacro: UD2 Fracciones y decimales')+(REG.simNiveles&&S.niv?', '+REG.simNiveles[S.niv].nom:'')+'</h1></div>'+
-   (exam?'<div class="card"><p><b>Hazlo en el cuaderno o en un folio.</b> Cuando termines, pulsa «He terminado» y escribe aquí tus resultados.</p></div>':'<div class="card"><p><b>Escribe tus resultados.</b> Lo que dejes en blanco cuenta como mal. Después pulsa «Calcular mi nota».</p></div>')+
-   '<div class="stack">'+simCuerpo(S,fase)+'</div>'+(exam?'':'<p class="presets"><button type="button" class="btn pri" id="sim-nota">Calcular mi nota</button></p><p class="dfalta" id="sim-aviso" hidden></p>')+'</div>';
+   (exam?'<div class="card"><p><b>Hazlo en el cuaderno o en un folio.</b> Cuando termines, pulsa «He terminado» y escribe aquí tus resultados.</p></div>':'<div class="card"><p><b>Escribe tus resultados.</b> Lo que dejes en blanco cuenta como mal. Después pulsa «'+(REG.simSinNota?'Ver resultados':'Calcular mi nota')+'».</p></div>')+
+   '<div class="stack">'+simCuerpo(S,fase)+'</div>'+(exam?'':'<p class="presets"><button type="button" class="btn pri" id="sim-nota">'+(REG.simSinNota?'Ver resultados':'Calcular mi nota')+'</button></p><p class="dfalta" id="sim-aviso" hidden></p>')+'</div>';
   const top=($('.top')||{offsetHeight:0}).offsetHeight;$('#sim-bar').style.top=top+'px';$('#sim-alerta').style.top=(top+($('#sim-bar').offsetHeight||60))+'px';
-  CAJA.bind(app);
+  CAJA.bind(app);escBind(app);
   if(exam){
     simBar(cur,'exam');exTick=setInterval(()=>simBar(cur,'exam'),500);
     $('#sim-fin').onclick=()=>{const o=simLoad();if(!o.cur)return;o.cur.fase='corr';o.cur.te=Date.now();simSave(o);simulacro()}}
@@ -2065,6 +2090,8 @@ function simNota(cur,S,A){
     else if(a.k==='frac'){const v=exLeeFr(box);r.cor=exTx(a.ex.sol);
       if(v===''){r.est='blanco';r.resp=''}else if(v.fmt){r.est='fmt';r.resp='(no válido)';r.nota=v.fmt}
       else{r.resp=exTx(v);const c=exCheck(a.ex,v);if(c.st==='ok'){r.est='ok';r.pts=a.max}else if(c.st==='casi'){r.est='casi';r.pts=a.max*.75;r.nota='El valor es correcto, pero no está simplificado: cuenta el 75 %.'}else{r.est='mal';r.nota=c.m||'';r.cod=exCod(c.m)}}}
+    else if(a.k==='esc'){const c=escLee(box);r.cor='';r.resp='';
+      if(!c){r.est='blanco'}else if(c.every(x=>x)){r.est='ok';r.pts=a.max}else{r.est='mal';r.nota='Te ha faltado: '+a.ex.checks.filter((_,i)=>!c[i]).join('; ')+'.'}r.esc=1}
     else if(a.k==='x'){const v=exLeeX(box,a.ex);r.cor=a.ex.solTxt||(a.ex.kind==='poly'?UDH.A.fmt(a.ex.sol):a.ex.solTxt);
       if(v===''){r.est='blanco';r.resp=''}else if(v.fmt){r.est='fmt';r.resp='(no válido)';r.nota=v.fmt}
       else{r.resp=exShowX(a.ex,v);const c=exCheck(a.ex,v);if(c.st==='ok'){r.est='ok';r.pts=a.max}else{r.est='mal';r.nota=c.m||'';r.cod=exCod(c.m)}}}
@@ -2073,8 +2100,10 @@ function simNota(cur,S,A){
       else{r.resp=String(vn).replace('.',',');const c=exCheck(a.ex,vn);if(c.st==='ok'){r.est='ok';r.pts=a.max}else{r.est='mal';r.nota=c.m||'';r.cod=exCod(c.m)}}}
     R.push(r)});
   const pts=R.reduce((s,r)=>s+r.pts,0),nota=Math.round(pts/SIMTOT()*100)/10,te=cur.te-cur.t0,x=Math.max(0,te-SIMDUR);
-  const o=simLoad();o.h=[{f:Date.now(),n:nota,p:Math.round(pts*100)/100,t:te,x,v:simNv(cur.seed)}].concat(o.h||[]).slice(0,5);o.cur=null;simSave(o);
-  simResultado(S,A,R,pts,nota,te,x,cur.seed)}
+  const par=esc=>{const L=R.filter(r=>!!r.esc===esc);return L.filter(r=>r.est==='ok').length+' de '+L.length};
+  const dos=REG.simSinNota?{res:par(false),expl:par(true)}:null;
+  const o=simLoad();o.h=[{...dos,f:Date.now(),n:nota,p:Math.round(pts*100)/100,t:te,x,v:simNv(cur.seed)}].concat(o.h||[]).slice(0,5);o.cur=null;simSave(o);
+  simResultado(S,A,R,pts,nota,te,x,cur.seed,dos)}
 /* Informe al profesor: el formulario lo crea el docente (un campo largo para el resumen; el nombre se escribe a mano en el formulario). Sin FORM_SIM la app no ofrece el envío. */
 const FORM_SIM='';
 const exCod=m=>{if(!m)return'';const k=Object.keys(MSG).find(z=>MSG[z]===m);return k||String(m).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,'').trim().split(/\s+/).slice(0,3).join('_')};
@@ -2105,7 +2134,7 @@ function simNivSig(nv,pc,nota,N){if(!REG.simNiveles)return'';
   if(nv===1)return'<div class="card stack"><p><b>'+(pc>=.8?N.sube:pc>=.5?N.repite:N.practica)+'</b></p>'+(pc>=.8?'<p class="presets"><button type="button" class="btn pri" id="sim-sube">Probar Tipo examen</button></p>':'')+'</div>';
   if(nv===2&&nota>=7)return'<div class="card stack"><p><b>'+N.aReto+'</b></p><p class="presets"><button type="button" class="btn pri" id="sim-reto">Probar el Reto</button></p></div>';
   return''}
-function simResultado(S,A,R,pts,nota,te,x,seed){
+function simResultado(S,A,R,pts,nota,te,x,seed,dos){
   limpia();SEC='examen';pintaModo();setHash('examen-sim');
   const col=nota>=5?'ok':'no',falls=[...new Set(R.filter(r=>r.est!=='ok').map(r=>r.pr))];
   const N=REG.simNiveles||{},nv=REG.simNiveles?simNv(seed):2,pc=pts/SIMTOT(),nOk=R.filter(r=>r.est==='ok').length;
@@ -2115,12 +2144,13 @@ function simResultado(S,A,R,pts,nota,te,x,seed){
   let tab='';
   (REG.simEstructura?REG.simEstructura.map(s=>s.id):[1,2,3,4,5,6]).forEach(ej=>{const L=R.filter(r=>r.ej===ej),p=L.reduce((s,r)=>s+r.pts,0),m=L.reduce((s,r)=>s+r.max,0);
     tab+='<section class="card stack"><h2>'+EJN[ej]+' <span class="muted">'+String(Math.round(p*100)/100).replace('.',',')+' de '+String(Math.round(m*100)/100).replace('.',',')+' p</span></h2>'+
-      L.map(r=>{const a=A.find(z=>z.id===r.id);return'<div class="exres '+(r.est==='ok'?'bien':r.est==='casi'?'casi':'mal')+'" data-id="'+r.id+'"><p><b>'+r.id.slice(1)+')</b> '+EV[r.est]+(r.resp?'. Tu respuesta: <b>'+r.resp+'</b>':'')+(r.est!=='ok'?'. Correcta: <b>'+r.cor+'</b>':'')+'</p>'+
+      L.map(r=>{const a=A.find(z=>z.id===r.id);return'<div class="exres '+(r.est==='ok'?'bien':r.est==='casi'?'casi':'mal')+'" data-id="'+r.id+'"><p><b>'+r.id.slice(1)+')</b> '+EV[r.est]+(r.resp?'. Tu respuesta: <b>'+r.resp+'</b>':'')+(r.est!=='ok'&&r.cor?'. Correcta: <b>'+r.cor+'</b>':'')+'</p>'+
         (r.nota&&r.est!=='ok'?'<p class="muted">'+r.nota+'</p>':'')+(a.ex&&a.ex.modelo?'<div class="box">'+a.ex.modelo+'</div>':'')+
         ((a.ex&&(a.ex.tree||a.ex.pasos||a.ex.pizarra))?'<p class="presets"><button type="button" class="btn" data-pasos="'+r.id+'">Ver los pasos</button></p><div class="stack" data-ph="'+r.id+'" hidden></div>':'')+'</div>'}).join('')+'</section>'});
   app.innerHTML='<div class="sestitle"><p class="muted">Preparar el examen: Simulacro</p><h1>Resultado del simulacro</h1></div>'+
+   (dos?'<div class="card stack exnota"><p class="exnn">'+dos.res+' <span>resultados correctos</span></p><p class="exnn">'+dos.expl+' <span>explicaciones completas</span></p><p>Tiempo: <b>'+exMS(te)+'</b>'+(x>0?'; <span class="cno">te has pasado '+exMS(x)+'</span>':'')+'.</p><p class="muted">'+REG.simAviso+'</p></div>':
    '<div class="card stack exnota '+(nv===1?(pc>=.8?'ok':'no'):col)+'">'+(nv===1?'<p><b>Con ayudas</b>: Has acertado '+nOk+' de '+A.length+' apartados.</p>':'<p class="exnn">'+String(nota).replace('.',',')+' <span>/ 10</span></p>')+'<p>'+(nv===1?'':'Sobre '+pf2(SIMTOT())+' puntos corregibles: <b>'+pf2(pts)+'</b> de '+pf2(SIMTOT())+'. ')+'Tiempo: <b>'+exMS(te)+'</b>'+(x>0?'; <span class="cno">te has pasado '+exMS(x)+'</span>':'')+'.</p>'+
-   '<p class="muted">'+((nv===1?N.sinNota:nv===3?N.avisoReto:'')||REG.simAviso||'Solo cuentan resultados: en el examen real también puntúan la comprobación del apartado 5, la variante del apartado 7 y el procedimiento (hasta 1,25 puntos más), así que esta nota puede salir algo más baja que la real.')+'</p></div>'+
+   '<p class="muted">'+((nv===1?N.sinNota:nv===3?N.avisoReto:'')||REG.simAviso||'Solo cuentan resultados: en el examen real también puntúan la comprobación del apartado 5, la variante del apartado 7 y el procedimiento (hasta 1,25 puntos más), así que esta nota puede salir algo más baja que la real.')+'</p></div>')+
    simNivSig(nv,pc,nota,N)+(falls.length?'<div class="card stack"><h2>Practica lo que has fallado</h2><p class="presets">'+falls.map(id=>'<button type="button" class="btn" data-pr="'+id+'">'+nom(id)+'</button>').join('')+'</p></div>':'')+
    exEnvioHTML('sim','Enviar mi resultado al profesor','Enviar mi resultado')+tab+'<p class="presets"><button type="button" class="btn pri" id="sim-otro">Otro simulacro</button><button type="button" class="btn" id="ex-atras">← Preparar el examen</button></p>'+simHist(simLoad().h);
   exEnvioBind('sim',()=>exResumenSim(R,pts,nota,te,x,seed));
