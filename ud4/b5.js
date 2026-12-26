@@ -138,7 +138,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Operaciones con polinomios',etqCopia:'Al cuad
      PR(XC('(3x-2)*(x^2-4x+5)'))+
      caja(['3x','-2'],['x^2','-4x','5'],{vis:r<4?0:r<5?3:6,diag:r>=6?1:0,col:r<6?1:0})+
      LN(hid(r>=7,'= '+XC('3x^3-14x^2+23x-10')))+
-     MU('Con términos negativos ya no es un área: es una tabla que ordena.'),
+     BOX('Con términos negativos ya no es un área: es una tabla que ordena.'),
    rev:['','','','','','',''],cmin:3,cuad:CUAD3,
    nota:'Verificado: cuentas con código. Control: antes de reducir hay (términos del primero) · (términos del segundo) productos. Dónde es fácil equivocarse al explicar: el signo de −2 y de −4x viaja con el término. Error típico: multiplicar solo primero con primero y último con último. Formativa.'},
 
