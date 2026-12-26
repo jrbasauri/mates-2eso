@@ -56,7 +56,7 @@ window.UDH.bloque({id:'b3',etq:'Bloque 3: Operaciones con monomios',etqCopia:'Al
      BIG(Xc('7x^2+2x^2')+hid(r>=1,' = (7 + 2) '+cL(X('x^2'))+' = '+OK(X('9x^2'))))+
      BIG(hid(r>=2,Xc('4y-y')+' = '+X('4y-1y')+' = '+OK(X('3y'))))+
      BIG(hid(r>=3,Xc('6x^2+5x')+' → <b>no son semejantes</b>: está terminado'))+
-     hid(r>=1,MU('7 veces una cantidad más 2 veces la misma cantidad.')),
+     hid(r>=1,BOX('7 veces una cantidad más 2 veces la misma cantidad: 9 veces esa cantidad.')),
    rev:['','',''],cmin:3,cuad:CUAD1,
    nota:'Verificado: cuentas con código. Es la distributiva: (7 + 2)x². Dónde es fácil equivocarse al explicar: no presentar la letra como un objeto; es siempre un número. Errores típicos: 4y − y = 4; 7x² + 2x² = 9x⁴; 6x² + 5x = 11x³.'},
 
@@ -83,7 +83,7 @@ window.UDH.bloque({id:'b3',etq:'Bloque 3: Operaciones con monomios',etqCopia:'Al
      BIG(Xc('3x^2*4x^3')+hid(r>=1,' = 3 · 4 · x · x · x · x · x = '+OK(X('12x^5'))))+
      BIG(hid(r>=2,Xc('-5a^2b*3ab^4')+' = '+OK(X('-15a^3b^5'))))+
      BIG(hid(r>=3,Xc('12x^5y^2:(4x^2y)')+' = '+OK(X('3x^3y'))))+
-     hid(r>=3,MU('Al multiplicar, se suman los exponentes. Al dividir, se restan.')),
+     hid(r>=3,BOX('Al multiplicar, los exponentes se <b>suman</b>. Al dividir, se <b>restan</b>.')),
    rev:['','',''],cmin:3,cuad:CUAD2,
    nota:'Verificado: cuentas con código. Regla de potencias de la unidad 3. Dónde es fácil equivocarse al explicar: en 3ab⁴ la a tiene exponente 1; el divisor va entre paréntesis. Dividir solo tiene sentido si el divisor no vale 0, y si un exponente saliera negativo el resultado no es un monomio: se deja como fracción.'},
 

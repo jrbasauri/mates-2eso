@@ -897,6 +897,8 @@ html.enpant .pant header .acs{margin-right:88px}   /* en Clase no hay cabecera: 
 .cj-teclas .cj-k{min-width:2.6rem;min-height:2.6rem;padding:.2rem .5rem;font-size:1.15rem}
 .cjw:has(.cj-poly){max-width:100%}
 .cj-vp{font-weight:400}
+/* figura ya explicada: en el móvil deja sitio a las cuentas */
+@media (max-width:700px){svg.ud4-chico{max-width:9rem!important;display:block;margin:0 auto}}
 ol.ud4-pasos{margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:.4rem;font-size:1.2rem}
 .ud4-opc{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0}
 .ud4-op{display:flex;gap:.7rem;align-items:flex-start;border:2px solid var(--rule);border-radius:.7rem;padding:.6rem .8rem;font-size:1.5rem}

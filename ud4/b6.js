@@ -15,9 +15,9 @@ const FSUM=A('a²')+' + 2'+A('a')+B('b')+' + '+B('b²'),FDIF=A('a²')+' − 2'+A
 const SPD='('+A('a')+' + '+B('b')+') · ('+A('a')+' − '+B('b')+')';
 
 /* Cuadrado de lado a + b en cuatro piezas; k = piezas destapadas (a², ab, ab, b²) */
-const CUADRO=k=>{const P=[[40,40,200,200,'a²','#7e22ce'],[240,40,110,200,'ab','#64748b'],[40,240,200,110,'ab','#64748b'],[240,240,110,110,'b²','#0e7490']];
+const CUADRO=(k,chico)=>{const P=[[40,40,200,200,'a²','#7e22ce'],[240,40,110,200,'ab','#64748b'],[40,240,200,110,'ab','#64748b'],[240,240,110,110,'b²','#0e7490']];
   const T=(x,y,t,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-weight="700" fill="'+c+'">'+t+'</text>';
-  return'<svg viewBox="0 0 356 356" role="img" aria-label="Cuadrado de lado a + b partido en cuatro piezas" font-size="30" style="width:100%;max-width:min(23rem,48vh);height:auto">'+
+  return'<svg viewBox="0 0 356 356" role="img" aria-label="Cuadrado de lado a + b partido en cuatro piezas"'+(chico?' class="ud4-chico"':'')+' font-size="30" style="width:100%;max-width:min(23rem,48vh);height:auto">'+
     P.map((p,i)=>'<rect x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+p[5]+'" fill-opacity="'+(i<k?'.18':'0')+'" stroke="currentColor" stroke-width="2"/>'+(i<k?T(p[0]+p[2]/2,p[1]+p[3]/2,p[4],p[5]):'')).join('')+
     T(140,20,'a','#7e22ce')+T(295,20,'b','#0e7490')+T(20,140,'a','#7e22ce')+T(20,295,'b','#0e7490')+'</svg>'};
 
@@ -69,8 +69,8 @@ window.UDH.bloque({id:'b6',etq:'Bloque 6: Igualdades notables',etqCopia:'Al cuad
  pantallas:[
   {id:'b6-portada',sub:'portada',ep:'6.1',parte:1,kick:'UD4: Expresiones algebraicas',titulo:'Bloque 6. Igualdades notables',min:1,
    g:['Página nueva en el cuaderno. Los deberes van en dos tandas: anotar las dos.'],
-   cuerpo:idxU('b6',COP)+MU('En el libro: pp. 86 y 88.')+
-     '<p class="box"><b>Deberes</b> (libro)<br><b>1.ª tanda</b>, tras el cuadrado de una diferencia: pág. 86, 28 (a, d, f) y 29.<br><b>2.ª tanda</b>, tras la suma por diferencia: pág. 88, 35 (a, c) y 36 (a, b); pág. 89, 42.</p>',
+   cuerpo:idxU('b6',COP)+
+     '<p class="box"><b>Deberes</b> (libro, pp. 86 y 88). <b>1.ª tanda</b>, tras el cuadrado de una diferencia: pág. 86, 28 (a, d, f) y 29.<br><b>2.ª tanda</b>, tras la suma por diferencia: pág. 88, 35 (a, c) y 36 (a, b); pág. 89, 42.</p>',
    nota:'Verificado: cuentas con código. De reserva: pág. 86, 28 b) (1.ª tanda) y pág. 88, 37 (2.ª). Son identidades: valen para cualquier número, no se resuelven.'},
 
   {id:'b6-abre',sub:'6.1',ep:'6.1',parte:1,marca:'6.1',kick:K1,titulo:'¿Es lo mismo?',min:4,solo:1,
@@ -95,7 +95,7 @@ window.UDH.bloque({id:'b6',etq:'Bloque 6: Igualdades notables',etqCopia:'Al cuad
       'Con 2x y 7. ¿Quién es a? ¿Quién es b? Pizarrita antes de destapar.',
       'Paso intermedio con paréntesis: (2x)² es 4x², no 2x².',
       'Al cuaderno: la fórmula, la frase y el ejemplo. Tres minutos.'],
-   cuerpo:r=>DOS(CUADRO(Math.min(r,4)),
+   cuerpo:r=>DOS(CUADRO(Math.min(r,4),r>=5),
      '<p class="preg">¿Cuánto vale '+SUM+'?</p>'+
      (r>=5?LN('('+A('a')+' + '+B('b')+') · ('+A('a')+' + '+B('b')+')<br>= '+A('a²')+' + '+A('a')+B('b')+' + '+A('a')+B('b')+' + '+B('b²')):'')+
      (r>=6?BOX(SUM+' = '+FSUM):'')+

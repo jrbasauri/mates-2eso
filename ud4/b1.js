@@ -40,8 +40,8 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
       'Sale 2x + 3. Con una sola expresión decimos lo que hace la máquina con todos los números.'],
    cuerpo:r=>'<div class="scroll"><table class="t"><tr><th>Entra</th><th>Sale</th></tr>'+[['4','11'],['5','13'],['10','23']].map(f=>'<tr><td>'+f[0]+'</td><td>'+f[1]+'</td></tr>').join('')+
        '<tr><td>'+hid(r>=1,M('x'))+'</td><td>'+hid(r>=2,OK(X('2x+3')))+'</td></tr></table></div>'+
-     PREG(r<1?'¿Qué hace la máquina?':'¿Y si entra '+M('x')+'?')+
-     (r>=1?LN('Multiplica por 2 y suma 3.'):''),
+     PREG('¿Qué hace la máquina?')+
+     (r>=1?LN('Multiplica por 2 y suma 3.')+PREG('¿Y si entra '+M('x')+'?'):''),
    rev:['',''],
    nota:'Verificado: cuentas con código. Sirve comprobar la regla con las tres filas: con una sola hay muchas reglas posibles (con 4 → 11 también vale «suma 7»). Error típico: decir «suma 7» mirando solo la primera fila.'},
 
@@ -96,8 +96,8 @@ UDH.bloque({id:'b1',etq:'Bloque 1: Expresiones algebraicas',etqCopia:'Al cuadern
       'Primero la potencia: (−5) al cuadrado es 25. Después los productos: 75 y, por −2, más 10.',
       'Sale 89.',
       'Al cuaderno: los tres pasos y el ejemplo. Tres minutos.'],
-   cuerpo:r=>PREG('¿Cuánto vale '+M('3x^2-2x+4')+' si '+M('x')+' = '+(r<1?'5':'−5')+'?')+
-     (r>=1?LN('Con x = 5: 3 · 5² − 2 · 5 + 4 = 75 − 10 + 4 = <b>69</b>'):'')+
+   cuerpo:r=>PREG('¿Cuánto vale '+M('3x^2-2x+4')+' si '+M('x')+' = 5?')+
+     (r>=1?LN('Con x = 5: 3 · 5² − 2 · 5 + 4 = 75 − 10 + 4 = <b>69</b>')+PREG('¿Y si '+M('x')+' = −5?'):'')+
      (r>=2?LN('3 · (−5)² − 2 · (−5) + 4'):'')+(r>=3?LN('= 3 · 25 + 10 + 4'):'')+(r>=4?LN('= 75 + 10 + 4 = '+OK('89')):''),
    rev:['','','',''],cmin:3,cuad:CUAD2,
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: sin paréntesis, −5² sería −25; y −2 · (−5) es +10, mejor decirlo con la regla de signos entera. El mismo valor va en todas las x.'},
