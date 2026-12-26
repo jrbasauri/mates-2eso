@@ -1929,7 +1929,7 @@ function exTipo(id){
     if(ex.kind==='frac')return'<div class="cjw"><span>Tu respuesta (fracción irreducible)</span>'+CAJA.html('frac',{neg:true})+'</div><p class="muted">Si el resultado es un número entero, escríbelo en la casilla de arriba y deja la de abajo vacía.</p>';
     return'<label class="exnum">Tu respuesta <input type="text" id="ex-in" inputmode="'+(/^[-−]|\//.test(String(ex.sol))?'text':'decimal')+'" autocomplete="off" aria-label="Tu respuesta"> '+(ex.unit||'')+'</label>'}
   function pinta(){
-    zona.innerHTML='<section class="card stack exc item"><p class="muted">'+racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.</p>'+ex.q()+
+    zona.innerHTML='<section class="card stack exc item"><p class="muted">'+racha()+'. Hazlo en el cuaderno'+(ex.kind==='escribe'?'.':' y escribe aquí el resultado.')+'</p>'+ex.q()+
      '<form novalidate class="stack">'+(ex.kind==='escribe'?escHTML(ex,true):resp()+'<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p>')+'</form>'+
      '<div class="fb" id="ex-fb" hidden></div><div id="ex-pasos" class="stack" hidden></div>'+
      '<p class="presets"><button type="button" class="btn" id="ex-ver" hidden>Ver los pasos</button><button type="button" class="btn" id="ex-otro">Otro igual</button>'+(T.cq?'<button type="button" class="btn" id="ex-how">¿Cómo se hacía?</button>':'')+'</p>'+
