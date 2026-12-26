@@ -1,5 +1,5 @@
 /* UD4 Mt · Bloque 5b · Factor común (libro pp. 84-85; antes, la división entre un monomio, 5.4) — 24/12/2026. Canon v2.2 y anexo v6.
-   Copia: 5.5.1 (cmin 3). Colores: coeficiente azul, parte literal naranja. */
+   Copias: 5.4.1 (cmin 2) y 5.5.1 (cmin 3). Colores: coeficiente azul, parte literal naranja. */
 (function(){
 'use strict';
 const {CP}=window.UDH;
@@ -7,15 +7,26 @@ const {X,idxU,opciones,area,tarjetas,hid,col,OK,NO,MU,BOX}=window.UDH.L;
 const C_=t=>X(t,{col:1});
 const LN=(h,s)=>'<p class="xl" style="margin:.35rem 0'+(s?';font-size:'+s:'')+'">'+h+'</p>';
 const TX=h=>'<p style="font-size:1.45rem;margin:.35rem 0;max-width:36em">'+h+'</p>';
-const COP=['5.5.1 Sacar factor común'];
+const COP=['5.4.1 Dividir entre un monomio','5.5.1 Sacar factor común'];
 const K='5.5 Factor común',K54='5.4 División entre un monomio';
 
-const CUAD=CP(COP[0],[
+const CUAD0=CP(COP[0],[
+  ['Divide <b>cada término</b> entre el monomio.'],
+  ['En cada división: los coeficientes se <b>dividen</b> y los exponentes se <b>restan</b>.'],
+  ['<b>Comprueba</b> multiplicando: tantos términos como al principio.']],
+  '<p class="xl">('+C_('12x^4-8x^3+4x')+') : ('+C_('4x')+') = '+C_('3x^3-2x^2+1')+'</p>');
+
+const CUAD=CP(COP[1],[
   ['<b>Número</b>: el mayor que divide a todos los coeficientes.'],
   ['<b>Letras</b>: las que están en todos, con el <b>menor</b> exponente.'],
   ['Escribe factor común · (cada término dividido entre él).'],
   ['<b>Comprueba</b> multiplicando: tantos términos dentro como al principio.']],
   '<p class="xl">'+C_('12x^4-18x^3+6x^2')+' = '+C_('6x^2*(2x^2-3x+1)')+'</p>');
+
+const DIV=(a,b)=>'<span style="white-space:nowrap">('+X(a)+')</span> : <span style="white-space:nowrap">('+X(b)+')</span>';
+const PR0=[
+  {q:DIV('15x^3+10x^2-5x','5x'),fin:X('3x^2+2x-1'),pasos:[X('15x^3')+' : '+X('5x')+' = '+X('3x^2'),X('10x^2')+' : '+X('5x')+' = '+X('2x'),X('-5x')+' : '+X('5x')+' = −1','= '+X('3x^2+2x-1')+' '+OK('✓')]},
+  {q:DIV('18x^5-12x^3','6x^2'),fin:X('3x^3-2x'),pasos:[X('18x^5')+' : '+X('6x^2')+' = '+X('3x^3'),X('-12x^3')+' : '+X('6x^2')+' = '+X('-2x'),'= '+X('3x^3-2x')+' '+OK('✓')]}];
 
 const PR=[
   {q:X('20x^3-12x^2-4x'),fin:X('4x*(5x^2-3x-1)'),pasos:['Número: <b>4</b>; letra: '+C_('x'),X('4x*(5x^2-3x-1)'),'Compruebo: '+X('20x^3-12x^2-4x')+' '+OK('✓')]},
@@ -29,7 +40,7 @@ const OPT=[
   ['D',X('6x*(x+3)'),false,'Multiplicando sale 6x² + 18x.']];
 
 /* el resultado, entero en su línea */
-PR.forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
+PR.concat(PR0).forEach(it=>{it.fin='<span style="white-space:nowrap">'+it.fin+'</span>'});
 
 window.UDH.bloque({id:'b5b',etq:'Bloque 5b: Factor común',etqCopia:'Al cuaderno',fecha:'pp. 84-85',titulo:'Factor común',
  resumen:'Factor común: la distributiva al revés, mayor número y menor exponente, el 1 que queda dentro y comprobación multiplicando.',
@@ -45,12 +56,20 @@ window.UDH.bloque({id:'b5b',etq:'Bloque 5b: Factor común',etqCopia:'Al cuaderno
   {id:'b5-div',sub:'5.4',ep:'5.4',parte:1,kick:K54,titulo:'Dividir entre un monomio',min:3,solo:1,
    g:['Se divide cada término entre el monomio. ¿Cuántos términos tendrá el resultado?',
       'Tres divisiones: en cada una, los coeficientes se dividen y los exponentes se restan. La última es 4x entre 4x.',
-      'El último término da 1, no desaparece. Se puede comprobar multiplicando el resultado por 4x.'],
+      'El último término da 1, no desaparece. Se puede comprobar multiplicando el resultado por 4x.',
+      'Al cuaderno: los tres pasos y el ejemplo. Dos minutos.'],
    cuerpo:r=>LN(C_('(12x^4-8x^3+4x)')+' : ('+C_('4x')+')')+'<p class="preg">Divide <b>cada</b> término.</p>'+
      LN(hid(r>=1,C_('12x^4')+' : '+C_('4x')+' = '+C_('3x^3')+' &nbsp; '+C_('-8x^3')+' : '+C_('4x')+' = '+C_('-2x^2')+' &nbsp; '+C_('4x')+' : '+C_('4x')+' = '+C_('1')))+
      LN(hid(r>=2,'= '+OK(X('3x^3-2x^2+1')))),
-   rev:['',''],
-   nota:'Verificado: cuentas con código. Peso mínimo en la unidad: un solo ejemplo. Dónde es fácil equivocarse al explicar: el último término da 1. Error típico: dividir solo el primer término, o borrar el último. Formativa.'},
+   rev:['',''],cmin:2,cuad:CUAD0,
+   nota:'Verificado: cuentas con código. Peso pequeño en la unidad: un ejemplo, la copia y dos ejercicios. Dónde es fácil equivocarse al explicar: el último término da 1. Error típico: dividir solo el primer término, o borrar el último. Formativa.'},
+
+  {id:'b5-div-pr',sub:'5.4',ep:'5.4',parte:1,kick:K54,titulo:'Practica: dividir entre un monomio',min:3,solo:1,ej:PR0,ejHasta:0,
+   g:['Dos apartados, uno a uno con «Paso ▶». Pizarrita antes de cada paso. En el primero, ¿cuánto da el último término?',
+      'Mismo número de términos antes y después. Comprobar uno de los dos multiplicando.'],
+   cuerpo:(r,st)=>'<p class="preg">Divide cada término:</p>'+tarjetas(PR0,r,st)+(r>=1?BOX('Mismo número de términos antes y después.'):''),
+   rev:[''],
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: en a), −5x entre 5x es −1, no 0. Error típico: perder ese término, o dividir los exponentes en lugar de restarlos. Formativa: no se registra.'},
 
   {id:'b5b-abre',sub:'5.5',ep:'5.5',parte:1,marca:'5.5',kick:K,titulo:'La distributiva al revés',min:3,solo:1,
    g:['Sin calculadora y sin hacer las dos multiplicaciones: ¿cuánto es? Pizarrita.',

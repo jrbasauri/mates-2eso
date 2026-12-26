@@ -75,8 +75,9 @@ UDH.bloque({id:'b4',etq:'Bloque 4: Polinomios',etqCopia:'Al cuaderno',fecha:'p. 
       '¿Y P(−2)? El número negativo va siempre entre paréntesis. Pizarrita.',
       'El cubo de un negativo es negativo; y menos 2 por menos 2 da más 4.'],
    cuerpo:r=>LN(col('coef','P(x)')+' = '+XC('5x^3-2x+9'))+TX('Se lee «P de x». <b>No</b> es P por x.')+
-     PR(r<2?'Calcula <b>P(2)</b>':'Calcula <b>P(−2)</b>')+
+     PR('Calcula <b>P(2)</b>')+
      LN(hid(r>=1,'P(2) = '+X('5*2^3-2*2+9')+' = '+X('40-4+9')+' = '+OK('45')))+
+     hid(r>=2,PR('Calcula <b>P(−2)</b>'))+
      LN(hid(r>=3,'P(−2) = '+X('5*(-2)^3-2*(-2)+9')+' = '+X('-40+4+9')+' = '+OK('−27'))),
    rev:['','',''],
    nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: al sustituir un negativo, escribir siempre el paréntesis, en (−2)³ y en −2 · (−2). Error típico: leer P(x) como un producto; hacer −2 · (−2) = −4. Formativa.'},

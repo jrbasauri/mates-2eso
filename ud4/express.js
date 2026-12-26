@@ -8,7 +8,7 @@ const $=(s,r)=>(r||document).querySelector(s);
 /* ---------- datos del modo: tipo → [nivel 1-3, segundos de resolver, segundos de corregir] [VERIFICAR con clase real] ---------- */
 const TIPOS={
  'trad':[1,60,25],'valor':[1,75,30],'mono':[1,75,30],'reduce':[1,90,35],
- 'error':[2,90,35],'sentido':[2,75,30],'prod':[2,120,40],'resta':[2,120,40],'fcomun':[2,90,35],'patron':[2,75,30],
+ 'error':[2,90,35],'sentido':[2,75,30],'prod':[2,120,40],'resta':[2,120,40],'fcomun':[2,90,35],'divide':[2,90,35],'patron':[2,75,30],
  'notables':[3,120,45],'prog':[3,150,50]};
 const NUCLEO=[['trad','valor','mono'],['reduce','resta','prod']];
 const RONDAS=[[1,1,1,2],[1,2,1,3],[1,2,2,3],[2,2,3,3],[2,3,3,3]];
@@ -136,8 +136,8 @@ function pantallaIni(){
   $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés</span><span style="flex:1"></span><button class="xp-btn" id="xp-x">Salir</button></div>'+
    '<div class="xp-ini"><h1 style="margin:0">¿Cuánto tiempo tienes?</h1>'+
    '<p style="max-width:40em;margin:0">Rondas de 3 ejercicios mezclados y un reto. Se hace todo <b>en el cuaderno</b>: al acabar el tiempo sale la corrección paso a paso y la marcas con otro color.</p>'+
-   '<div class="xp-durs">'+P.map((p,i)=>'<button class="xp-dur" data-i="'+i+'"><b>'+p.min+' min</b><span>'+p.rondas.length+' rondas · ~'+Math.round(p.seg/60)+' min</span></button>').join('')+'</div>'+
-   '<p class="xp-hint" style="text-align:center;margin:0">Espacio: pausa · N: siguiente fase · Esc: salir</p></div>';
+   '<div class="xp-durs">'+P.map((p,i)=>'<button class="xp-dur" data-i="'+i+'"><b>'+p.min+' min</b><span>'+p.rondas.length+' rondas, ~'+Math.round(p.seg/60)+' min</span></button>').join('')+'</div>'+
+   '<p class="xp-hint" style="text-align:center;margin:0">Espacio: pausa. N: siguiente fase. Esc: salir.</p></div>';
   $('#xp-x').onclick=cierra;
   $('#xp').querySelectorAll('.xp-dur').forEach(b=>b.onclick=()=>empieza(P[+b.dataset.i]))}
 
@@ -156,7 +156,7 @@ function siguienteRonda(){if(S.r+1<S.plan.rondas.length)ronda(S.r+1);else fin()}
 function fin(){
   if(ticker){clearInterval(ticker);ticker=null}S.fase='fin';
   let ok=0,no=0;S.plan.rondas.forEach((_,r)=>{});(S.hechos||[]).forEach(m=>{if(m==='ok')ok++;else if(m==='no')no++});
-  $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés · terminado</span></div><div class="xp-fin"><h1 style="margin:0">'+(ok+no?'Has marcado '+ok+' ✓ y '+no+' ✗':'Cuenta tus ✓')+'</h1>'+
+  $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés: terminado</span></div><div class="xp-fin"><h1 style="margin:0">'+(ok+no?'Has marcado '+ok+' ✓ y '+no+' ✗':'Cuenta tus ✓')+'</h1>'+
    '<p style="margin:0">'+S.plan.rondas.length+' rondas hechas. Repasa en el cuaderno los ejercicios con ✗.</p><div style="display:flex;gap:.8em;flex-wrap:wrap;justify-content:center"><button class="xp-btn pri" id="xp-otra">Otra tanda</button><button class="xp-btn" id="xp-x">Salir</button></div></div>'+
    '<div class="xp-bar"><span class="xp-hint" style="text-align:center">Aquí nada se guarda ni cuenta para nota.</span></div>';
   $('#xp-x').onclick=cierra;$('#xp-otra').onclick=pantallaIni}
@@ -172,7 +172,7 @@ function chips(){return S.items.map((it,k)=>{
 function pinta(){
   const o=$('#xp'),it=S.items[S.i],trab=S.fase==='trab';
   const ult=S.i===S.items.length-1,hayReto=S.items.length>S.n;
-  const ron='Ronda '+(S.r+1)+' de '+S.plan.rondas.length+(S.R.nucleo?' · núcleo':'');
+  const ron='Ronda '+(S.r+1)+' de '+S.plan.rondas.length+(S.R.nucleo?' (núcleo)':'');
   const barra='<div class="xp-bar"><span class="xp-clk" id="xp-clk"></span><div class="xp-prog" aria-hidden="true"><i id="xp-pb"></i>'+S.ticks.map(t=>'<b style="left:'+(t*100).toFixed(1)+'%"></b>').join('')+'</div>'+
    '<button class="xp-btn" id="xp-pa">⏸ Pausa</button><button class="xp-btn pri" id="xp-nx">'+(trab?'Ir a corrección':(S.r+1<S.plan.rondas.length?'Siguiente ronda':'Terminar'))+'</button><button class="xp-btn" id="xp-x">Salir</button></div>';
   if(trab){
@@ -182,7 +182,7 @@ function pinta(){
     $('#xp-pr').onclick=()=>va(S.i-1);$('#xp-sg').onclick=()=>va(S.i+1)}
   else{
     const prim=S.r===0&&S.i===0;
-    o.innerHTML='<div class="xp-top"><span class="xp-rl">Corrección · '+ron+'</span>'+chips()+'<span class="xp-hint">'+(it.reto?'Reto ★':'Ejercicio '+(S.i+1)+' de '+S.n)+'</span></div>'+
+    o.innerHTML='<div class="xp-top"><span class="xp-rl">Corrección: '+ron+'</span>'+chips()+'<span class="xp-hint">'+(it.reto?'Reto ★':'Ejercicio '+(S.i+1)+' de '+S.n)+'</span></div>'+
      '<div class="xp-cols"><div class="xp-e"><div class="xp-enun">'+enun(it)+'</div></div><div class="xp-d">'+pasosHTML(it)+'</div>'+
      '<div class="xp-m">'+(prim?'<p class="xp-instr">Con otro color: ✓ si está bien; ✗ y escribe el paso correcto.</p>':'')+
      '<button class="xp-ok" id="xp-ok">✓ Bien'+(ult?'<small>'+(S.r+1<S.plan.rondas.length?'→ siguiente ronda':'→ terminar')+'</small>':'')+'</button><button class="xp-ko" id="xp-ko">✗ Corrijo'+(ult?'<small>'+(S.r+1<S.plan.rondas.length?'→ siguiente ronda':'→ terminar')+'</small>':'')+'</button></div></div>'+barra;
