@@ -75,8 +75,8 @@ function ui(H){
   '.rp-oh{display:flex;align-items:center;gap:.6em;min-height:3em}'+
   '.rp-oh>b{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:var(--band);color:var(--band-fg);display:flex;align-items:center;justify-content:center;font-size:1.15em}'+
   '.rp-oh .tx{flex:1;font-size:2.25em;line-height:1.25;overflow-wrap:anywhere;text-align:center}'+
-  '.rp-o.ok{border-color:var(--ok);background:var(--ok-bg)}.rp-o.ok .rp-oh>b{background:var(--ok)}'+
-  '.rp-o.no{border-color:var(--no);background:var(--no-bg)}.rp-o.no .rp-oh>b{background:var(--no)}'+
+  '.rp-o.ok{border-color:var(--ok);background:var(--ok-bg)}.rp-o.ok .rp-oh>b{background:var(--ok);color:var(--ok-bg)}'+
+  '.rp-o.no{border-color:var(--no);background:var(--no-bg)}.rp-o.no .rp-oh>b{background:var(--no);color:var(--no-bg)}'+
   '.rp-ex{border:2px solid var(--rule);border-radius:.6em;padding:.45em .8em;background:var(--bg);font-size:1.05em}'+
   '.rp-ex ul{list-style:none;margin:.3em 0 0;padding:0;display:flex;flex-direction:column;gap:.2em}'+
   '.rp-ex li.ok b{color:var(--ok)}.rp-ex li.no b{color:var(--no)}'+
@@ -96,7 +96,7 @@ function ui(H){
   '.rpo{text-decoration:overline}'+
   '.rpb{margin-left:.7rem;padding:.12rem .7rem;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.85rem}'+
   '.rp-gc{font-variant-numeric:tabular-nums;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:.05em .8em}'+
-  '.rp-gc.amb{background:#f5b301;color:#000;border-color:#f5b301}.rp-gc.rojo{background:var(--no);color:#fff;border-color:var(--no)}'+
+  '.rp-gc.amb{background:#f5b301;color:#000;border-color:#f5b301}.rp-gc.rojo{background:var(--no);color:var(--no-bg);border-color:var(--no)}'+
   '.rp-t.cd{font-size:2.8em;font-weight:600;color:var(--fg)}.rp-t.cd.amb{color:#b45309}.rp-t.cd.rojo{color:var(--no)}';
 
   let ov=null,st=null,tmr=null;
@@ -161,7 +161,7 @@ function ui(H){
     ov.innerHTML=cab('RP de inicio','Preparar')+
     '<div class="rp-body"><h1>Preparar la RP</h1>'+
     '<div><p class="rp-m">Grupo</p><div class="rp-row">'+gs.map(g=>'<button type="button" class="rp-b'+(g===st.g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')+'</div></div>'+
-    '<div><p class="rp-m">Alumnado presente que responde</p><div class="rp-row"><input type="number" id="rp-n" min="1" max="40" value="'+(st.g?nGet(st.g):'')+'"><span class="rp-m">Se usa para calcular los «sin respuesta» y el 25 %.</span></div></div>'+
+    '<div><p class="rp-m">Alumnado presente que responde</p><div class="rp-row"><input type="number" id="rp-n" aria-label="Alumnado presente que responde" min="1" max="40" value="'+(st.g?nGet(st.g):'')+'"><span class="rp-m">Se usa para calcular los «sin respuesta» y el 25 %.</span></div></div>'+
     '<div><p class="rp-m">Contenido dado hasta (inclusive)</p><div class="rp-row"><select id="rp-h">'+eps().map(e=>'<option value="'+e+'"'+(e===hd.val?' selected':'')+'>'+e+' '+REG.ETQ[e]+'</option>').join('')+'</select>'+
     '<span class="rp-m" id="rp-hs">'+(hd.sug?'Propuesto por el registro de clase.':'Elígelo a mano.')+'</span></div></div>'+
     '<p class="rp-m">Tiempo por pregunta (inicial → medido): '+['rec','c1','c2'].map(c=>CL[c]+' '+T0[c]+' s → '+(calN(c)>=N_CAL?tResp(c)+' s (n='+calN(c)+')':'sin calibrar (n='+calN(c)+'/'+N_CAL+')')).join('; ')+'</p>'+(H.TEST||!H.getReg()?'<p class="rp-warn">Esta sesión no guarda en el registro (modo prueba o navegador sin marcar como docente).</p>':'')+
@@ -250,7 +250,7 @@ function ui(H){
     '<table class="rp-tb"><tr><th>#</th><th>Epígrafe</th><th>Aciertan</th><th>Sin respuesta</th><th>Error más elegido</th><th>Decisión</th><th>Tiempo real / prev.</th></tr>'+
     rs.map((r,i)=>{const it=st.items[i],mx=masElegido(it,r),re=reexp(r)&&(r.n[0]+r.n[1]+r.n[2]>0);
       return'<tr class="'+(re?'re':'')+'"><td>'+(i+1)+'</td><td>'+r.ep+' '+REG.ETQ[r.ep]+'</td><td>'+pct(r.n[r.ci],r.pr)+' %</td><td>'+pct(r.n[3],r.pr)+' %</td><td>'+(mx>=0?esc(it.o[mx].c):'—')+'</td><td>'+(r.n[0]+r.n[1]+r.n[2]===0?'sin datos':re?'Reexplicar':'Seguir')+'</td><td>'+r.s+' s / '+(r.pv!=null?r.pv:'—')+' s</td></tr>'}).join('')+'</table>'+
-    '<p class="rp-m">'+(H.TEST||!H.getReg()?'Modo prueba / navegador sin marcar como docente: no se ha guardado nada.':'Guardado en el registro de hoy ('+esc(st.g)+'), pendiente de enviar junto con el tiempo de la clase.')+'</p>'+
+    '<p class="rp-m">'+(H.TEST||!H.getReg()?'Modo prueba / navegador sin marcar como docente: no se ha guardado nada.':'Guardado en el registro del día ('+esc(st.g)+'), pendiente de enviar junto con el tiempo de la clase.')+'</p>'+
     '<div class="rp-row">'+(link?'<a class="rp-sec" id="rp-env" target="_blank" rel="noopener" href="'+esc(link)+'">Enviar ahora al registro</a><button type="button" class="rp-sec" id="rp-ya">Ya enviado ✓</button><button type="button" class="rp-sec" id="rp-cp">Copiar registro</button>':'')+'</div><p id="rp-msg" class="rp-m"></p></div>'+
     '<div class="rp-nav"><button type="button" class="rp-main" id="rp-new">Nueva RP</button><button type="button" class="rp-sec" id="rp-end">Cerrar</button></div>';
     enlaza();

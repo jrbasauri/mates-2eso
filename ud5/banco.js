@@ -24,7 +24,7 @@ const mas=(t)=>/^-/.test(t)?t:'+'+t;
 const p=h=>'<p>'+h+'</p>';
 const eqp=t=>'<p class="xl">'+m(t)+'</p>';
 /* pasos: [etiqueta, ecuación en texto (o html si empieza por «<»)] */
-const PS=L=>L.filter((x,i)=>!i||!x[1]||x[1]!==L[i-1][1]).map(x=>(x[0]?'<span class="muted">'+x[0]+':</span> ':'')+(x[1]?(x[1][0]==='<'?x[1]:m(x[1])):''));
+const PS=L=>L.filter((x,i)=>!i||!x[1]||x[1]!==L[i-1][1]).map(x=>(x[0]?'<span class="muted">'+x[0]+(x[1]?':':'.')+'</span> ':'')+(x[1]?(x[1][0]==='<'?x[1]:m(x[1])):''));
 function EN(sol,L){const r=[];L.forEach(([v,msg])=>{if(Number.isFinite(v)&&v!==sol&&!r.some(x=>x.v===v))r.push({v,m:msg})});return r}
 const num=(q,sol,errs,pasos,dat)=>({kind:'num',sol,solTxt:sg(sol),errs:EN(sol,errs),q:()=>q,pasos:PS(pasos),dat});
 /* L = [[texto, es la correcta, mensaje si se elige], …]; se barajan salvo que fijo */
