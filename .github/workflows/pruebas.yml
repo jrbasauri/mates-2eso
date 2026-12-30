@@ -31,3 +31,9 @@ jobs:
           /tmp/v/bin/pip install -q playwright
           /tmp/v/bin/playwright install --with-deps chromium
       - run: /tmp/v/bin/python pruebas/ud4.py todos
+      # La unidad 5, en tres partes a la vez; si ud5/ no está en la rama, no hace nada
+      - run: |
+          /tmp/v/bin/python pruebas/ud5.py b1,b2,b3 & a=$!
+          /tmp/v/bin/python pruebas/ud5.py b3b,b3c,b5 & b=$!
+          /tmp/v/bin/python pruebas/ud5.py b4,b4b,practica & c=$!
+          r=0; wait $a || r=1; wait $b || r=1; wait $c || r=1; exit $r
