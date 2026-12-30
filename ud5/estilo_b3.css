@@ -1,0 +1,34 @@
+/* UD5 · bloque 3 */
+.b3-balanza{display:block;width:100%;max-width:30rem;margin:0 auto}
+.b3-rot{text-align:center}
+.b3-regla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;text-align:center}
+.b3-largo{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;column-gap:.6rem;font-size:2rem;margin:.6rem 0}
+.b3-largo .op{font-size:1rem;font-weight:700;border-top:2px solid currentColor}
+.b3-largo .op:empty{border:0}
+.b3-curva{width:7.5rem;height:2.2rem}
+.b3-contra{margin:.6rem auto 0}
+.b3-semanas{display:flex;justify-content:center;align-items:flex-end;gap:.8rem}
+.b3-sem{display:flex;flex-direction:column;align-items:center;min-width:5rem}
+.b3-par{display:flex;gap:.25rem;align-items:flex-end;height:8rem;border-bottom:2px solid currentColor}
+.b3-col{display:flex;flex-direction:column;align-items:center;font-size:.85rem;white-space:nowrap}
+.b3-col i{display:block;width:1.4rem}
+.b3-col.nora i{background:var(--fg);opacity:.55}
+.b3-col.hugo i{background:repeating-linear-gradient(45deg,var(--fg) 0 3px,transparent 3px 7px);border:1px solid var(--fg);box-sizing:border-box}
+.b3-leyenda{display:flex;flex-wrap:wrap;gap:.3rem 2rem;justify-content:center}
+.b3-rondas{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.b3-cajas{display:flex;gap:.8rem;align-items:center;justify-content:center;text-align:center}
+.b3-error{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start;justify-content:center}
+.b3-marca{display:inline-block;white-space:nowrap;border:2px dashed var(--no);border-radius:.3rem;padding:0 .2rem;margin-right:.15rem}
+.b3-centro .u5-lineas{justify-content:center}
+@media (max-width:640px){
+  .b3-regla{grid-template-columns:1fr}
+  .b3-semanas{gap:.15rem}
+  .b3-sem{min-width:0;flex:1}
+  .b3-par{gap:1px}
+  .b3-col{font-size:.65rem}
+  .b3-col i{width:.8rem}
+}
+.b3-copia{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:center;text-align:center}
+.b3-copia .b3-balanza{width:15rem}
+.b3-copia p{margin:.2rem 0}
+.b3-copia .u5-lineas{font-size:1.2rem}
