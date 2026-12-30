@@ -40,7 +40,7 @@ const TABLA=r=>'<table class="t b2-tabla"><tr><th>x</th><th>'+m('x^2 + x')+'</th
 const EQS=['3x = 12','x + 5 = 9','2x − 1 = 7','x² = 16'];
 const ROT=t=>t.replace(/x/g,'<tspan font-style="italic">x</tspan>');
 const UNE=r=>{if(window.F5.recta)return'<div class="b2-tarj">'+EQS.map((e,k)=>hid(k<3||r>=2,'<div class="card xl">'+m(e)+'</div>')).join('')+'</div>'+
-    window.F5.recta(-5,5,r>=2?[{x:4,et:'4'},{x:-4,et:'−4'}]:r>=1?[{x:4,et:'4'}]:[]);
+    window.F5.recta(-5,5,r>=2?[[4,'4'],[-4,'−4']]:r>=1?[[4,'4']]:[]);
   const px=v=>320+v*56;let s='<svg class="b2-une" viewBox="0 0 640 250" role="img" aria-label="Ecuaciones unidas a sus soluciones en una recta" fill="currentColor">'+
     '<path d="M20 205H620" stroke="currentColor" stroke-width="2.5"/>';
   for(let v=-5;v<=5;v++)s+='<path d="M'+px(v)+' 199v12" stroke="currentColor" stroke-width="2"/><text x="'+px(v)+'" y="236" text-anchor="middle" font-size="22">'+(v<0?'−'+-v:v)+'</text>';
