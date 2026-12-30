@@ -6,8 +6,10 @@ const H=window.UDH;if(!H||!H.EXT)return;
 const $=(s,r)=>(r||document).querySelector(s);
 
 /* ---------- datos del modo: tipo → [nivel 1-3, segundos de resolver, segundos de corregir] [VERIFICAR con clase real] ---------- */
-const TIPOS={};
-const NUCLEO=[[],[]];
+const TIPOS={'lineal':[1,30,15],'solec':[1,40,20],'completapar':[1,50,20],'tabla':[1,60,25],'comprueba':[1,60,25],'despeja':[1,40,20],'tablas':[2,120,35],'cuantas':[2,60,25],'quequeda':[2,60,25],'metodo':[2,40,20],'plantea':[2,90,35],'error':[2,120,45],'sentido':[2,90,40],'sustitucion':[2,150,45],'igualacion':[2,150,45],'reduccion':[2,140,45],'reducciondoble':[3,180,50],'ordenar':[3,180,50],'problema':[3,180,50]};
+const NUCLEO=[['comprueba','sustitucion','reduccion'],['igualacion','plantea','problema']];
+/* 15 minutos: solo lo esencial; si sobra tiempo, se repite uno de estos con otros números */
+const ESENCIAL=['comprueba','sustitucion','reduccion','plantea'];
 const RONDAS=[[1,1,1,2],[1,2,1,3],[1,2,2,3],[2,2,3,3],[2,3,3,3]];
 const DURS=[15,30,45,60];
 const EXTRA_RETO=25,MIN_TRAB=120,MAX_RONDAS=12;
@@ -28,6 +30,10 @@ function plan(min){
   const pick=(lv,en)=>{for(const l of [lv,lv-1,lv+1,lv-2,lv+2]){
     let c=ids.filter(k=>TIPOS[k][0]===l&&!en.has(k));const nu=c.filter(k=>!usados.has(k));if(nu.length)c=nu;
     if(c.length)return c[Math.floor(rnd()*c.length)]}return null};
+  if(min===15){const E=ESENCIAL.filter(k=>ids.includes(k));
+    for(const ex of [E.slice(0,2),E.slice(2)]){if(!ex.length)continue;const c=costeRonda(ex,false);if(t+c.trab+c.corr>B)break;t+=c.trab+c.corr;L.push({ex,reto:null,nucleo:true,trab:c.trab,corr:c.corr})}
+    const k=E[Math.floor(rnd()*E.length)];if(k){const c=costeRonda([k],false);if(t+c.trab+c.corr<=B){t+=c.trab+c.corr;L.push({ex:[k],reto:null,nucleo:true,trab:c.trab,corr:c.corr})}}
+    return{min,B,rondas:L,seg:t}}
   for(let r=0;r<MAX_RONDAS;r++){
     let ex,reto=null,nucleo=r<2&&NUCLEO[r].some(k=>ids.includes(k));
     if(nucleo){ex=NUCLEO[r].filter(k=>ids.includes(k))}
