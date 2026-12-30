@@ -34,6 +34,8 @@ ol,ul{list-style:none;margin:0;padding:0}
 .aviso{border-left:4px solid #ca8a04;background:var(--a2);color:#5c3a06;border-radius:8px;padding:10px 14px;margin:0 0 16px}
 .prox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:16px}.prox p{margin:0}.prox h2{margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.prox h2 span{font-weight:400;font-size:1rem;color:var(--m)}
 .solo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.solo input{width:20px;height:20px}
+.ahora{margin-left:8px;border-radius:6px;padding:1px 8px;background:var(--sub);color:var(--az);font-size:.875rem;font-weight:600}
+.otra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border:2px solid var(--az);background:var(--az2);border-radius:12px;padding:10px 14px;margin:0 0 16px}.otra p{margin:0}.otra button{border-color:var(--az);color:var(--az);font-weight:600}
 .sem{margin-bottom:20px}.sem h2{margin-bottom:8px}
 .cal{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;line-height:1.4}.cal th,.cal td{border:1px solid var(--l);padding:8px;text-align:left;vertical-align:top;background:#fff}
 .cal thead th{background:#F5EFE4}.cal .g{width:4.6rem;font-size:1rem;vertical-align:middle;text-align:center}.cal td p{margin:0 0 3px;overflow-wrap:break-word}.cal .s{font-weight:700}.cal .hoy{box-shadow:inset 0 0 0 3px var(--az)}
@@ -53,7 +55,7 @@ ol,ul{list-style:none;margin:0;padding:0}
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const G=['2ºA','2ºB'],TIPO={practica:'Práctica y repaso',repaso:'Repaso',trabajo:'Trabajo en equipo',examen:'Examen',sinclase:'Sin clase',festivo:'Festivo',sindetalle:'Clase sin detalle publicado'};
 const f=(s,o)=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('es-ES',o)},larga=s=>f(s,{weekday:'long',day:'numeric',month:'long'});
-let I,U,n,g=G[0],v='dia',solo=true;try{const x=localStorage.getItem('tempo-grupo');if(G.includes(x))g=x}catch(e){}
+let I,U,n,act,g=G[0],v='dia',solo=true;try{const x=localStorage.getItem('tempo-grupo');if(G.includes(x))g=x}catch(e){}
 const leer=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('no se encuentra '+p);return r.json()});
 const fallo=e=>{$('#vista').innerHTML='<p class="error" role="alert">No se han podido cargar los datos ('+esc(e.message)+'). Comprueba la conexión y vuelve a abrir la página.</p>'};
 const boton=(k,t,on)=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+on+'">'+esc(t)+'</button>';
@@ -100,18 +102,19 @@ function calendario(tit){
 function pinta(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===v));$('#vista').setAttribute('aria-labelledby','t-'+v);
   $('#grupos').innerHTML=G.map(x=>boton(x,x.replace('º','.º '),x===g)).join('');
-  $('#uds').innerHTML=I.uds.map(u=>boton(u.n,'Unidad '+u.n,u.n===n)).join('');
+  $('#uds').innerHTML=I.uds.map(u=>boton(u.n,'Unidad '+u.n,u.n===n).replace('</button>',u.n===act?'<span class="ahora">Ahora</span></button>':'</button>')).join('');
   const d=U.grupos[g],app=I.uds.find(u=>u.n===n).app,tit={};U.bloques.forEach(b=>b.epigrafes.forEach(e=>tit[e.id]=e.titulo));
   const ult=d.sesiones.length&&d.sesiones[d.sesiones.length-1].fecha,E=Object.values(d.estado),dados=E.filter(x=>x==='dado').length;
   const corta=s=>+s.slice(8)+'/'+ +s.slice(5,7),cuando=id=>{const s=d.sesiones.find(s=>s.epigrafes.some(e=>e.id===id&&e.estado==='dado'));return s?' el '+corta(s.fecha):''},prev=id=>{const s=d.previstas.find(s=>s.epigrafes.some(e=>(e.id||e)===id));return s?', previsto el '+corta(s.fecha):''};
   const et=(e,id)=>U.cerrada&&e!=='dado'?['','No consta']:e==='dado'?['dado','Dado'+cuando(id)]:e==='medias'?['medias','A medias']:['','Por dar'+prev(id)];
-  $('#vista').innerHTML='<section class="caja cab"><p>Unidad '+U.n+'<b>'+esc(U.titulo)+'</b></p>'+
+  $('#vista').innerHTML=(act&&n!==act?'<div class="otra"><p><b>'+(n>act?'La unidad '+n+' todavía no la hemos empezado.':'Estás viendo la unidad '+n+'.')+'</b> Ahora estamos en la unidad '+act+'.</p>'+(I.uds.some(u=>u.n===act)?'<button type="button" id="a-actual">Ver la unidad '+act+'</button>':'')+'</div>':'')+'<section class="caja cab"><p>Unidad '+U.n+'<b>'+esc(U.titulo)+'</b></p>'+
     (d.examen?'<p>Examen<b>'+larga(d.examen)+'</b></p>':'')+
     (U.cerrada?'<p>Estado<b>Unidad terminada</b></p>':ult?'<p>Datos hasta<b>'+larga(ult)+'</b></p>':'')+
     (app&&/^ud\d+\/$/.test(app)?'<a class="app" href="../'+app+'">Repasar en la app</a>':'')+'</section>'+
     (v==='cal'?calendario(tit):(U.provisional&&d.previstas.length?'<p class="aviso"><b>Fechas provisionales.</b> Las fechas previstas pueden cambiar.</p>':'')+'<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit,app)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
     '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id],e.id);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+'</p><span class="fin"><span class="e '+x[0]+'">'+x[1]+'</span>'+rep(app,e.id,d.estado[e.id])+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
     '<p class="pie">El número de cada punto es el del índice de la unidad.</p>');
+  const aa=$('#a-actual');if(aa)aa.onclick=()=>abre(act).then(()=>foco('#uds',n));
   const c=$('#solo');if(c)c.onchange=()=>{solo=c.checked;pinta();$('#solo').focus()};
   try{history.replaceState(null,'','#ud'+n+(v==='cal'?'-calendario':''))}catch(e){}}
 const abre=k=>leer('data/ud'+k+'.json').then(u=>{U=u;n=k;pinta()}).catch(fallo);
@@ -119,8 +122,10 @@ const foco=(id,k)=>{const b=document.querySelector(id+' [data-k="'+k+'"]');if(b)
 $('#grupos').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.k;try{localStorage.setItem('tempo-grupo',g)}catch(x){}pinta();foco('#grupos',g)};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){v=b.dataset.k;pinta()}};
 $('#uds').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.k).then(()=>foco('#uds',n))};
-leer('data/indice.json').then(i=>{I=i;const h=(location.hash.match(/^#ud(\d+)/)||[])[1];if(/calendario$/.test(location.hash))v='cal';if(i.uds.some(u=>u.n===+h))return abre(+h);
-  // Sin unidad en la dirección: la última que ya tenga clases o fechas publicadas
+// Unidad que se está dando: la de ../actual.json, la misma que resalta la portada
+Promise.all([leer('data/indice.json'),leer('../actual.json').catch(()=>({}))]).then(([i,a])=>{I=i;act=a.unidad;const h=(location.hash.match(/^#ud(\d+)/)||[])[1];if(/calendario$/.test(location.hash))v='cal';if(i.uds.some(u=>u.n===+h))return abre(+h);
+  if(i.uds.some(u=>u.n===act))return abre(act);
+  // Sin unidad en la dirección ni unidad actual: la última que ya tenga clases o fechas publicadas
   const hay=u=>Object.values(u.grupos).some(x=>x.sesiones.length||x.previstas.length),busca=k=>leer('data/ud'+i.uds[k].n+'.json').then(u=>hay(u)||!k?abre(u.n):busca(k-1));
   return busca(i.uds.length-1)}).catch(fallo);
 })();

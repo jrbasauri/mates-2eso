@@ -1,0 +1,8 @@
+/* UD5 · bloque 3b */
+.b3b-fle,.pant svg.b3b-fle{display:block;width:var(--w)!important;max-width:100%;height:auto;margin:.2rem auto}
+.b3b-fle text{font-size:28px;font-weight:700;fill:currentColor}
+.b3b-fle .b3b-x{fill:var(--inc)}.b3b-fle .b3b-n{fill:var(--ind)}
+.b3b-v{font-style:italic;font-family:"Cambria Math",Cambria,"Times New Roman",serif}
+.b3b-arco{fill:none;stroke:currentColor;stroke-width:2.5}.b3b-punta{fill:currentColor}
+.b3b-dos{display:grid;grid-template-columns:repeat(2,minmax(0,18rem));justify-content:center;gap:1rem;text-align:center}
+.b3b-centro{text-align:center}.b3b-centro .box{display:inline-block;margin:.2rem 0}

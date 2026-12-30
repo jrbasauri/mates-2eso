@@ -3,6 +3,8 @@
 Sitio estático (sin build). `index.html` es el portal; cada unidad vive en su carpeta (`ud3/`, …) con su propio motor y contenido.
 
 Para añadir una unidad: copiar `ud3/` como `udN/`, sustituir `config.js` y los bloques, y añadir una entrada en `index.html`.
+El `index.html` de la unidad nueva tiene que cargar `../actual.js`, que avisa si todavía no se ha empezado.
+Al empezar una unidad en clase, cambiar el número de `actual.json`: mueve a la vez la marca de la portada, la de la temporización y el aviso.
 Al cambiar archivos de una unidad, subir el parámetro `?v=` de sus `<script>` y `<link>` para evitar la caché.
 
 Prueba local: `python3 -m http.server` en esta carpeta.

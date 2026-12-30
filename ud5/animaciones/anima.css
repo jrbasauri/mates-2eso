@@ -1,0 +1,55 @@
+/* UD5: animaciones (balanza y recta) y juegos. Colores, de motor.css. */
+/* raya de fracción tan larga como lo más ancho de las dos partes (la fórmula de segundo grado) */
+.u5-m .fr>span+span{align-self:stretch;text-align:center}
+.u5-an,.u5-juego{display:grid;gap:.75rem}
+.u5-an.anda [data-fin]{visibility:hidden}
+.u5-an.anda .u5-rep,.u5-an.anda[data-r="2"] .u5-l:nth-child(2)>span,.u5-an.anda[data-r="3"] .u5-l:nth-child(3)>span{visibility:hidden}
+.u5-lado{display:grid}.u5-lado>*{grid-area:1/1}.u5-lado>.u5-aviso{align-self:end}
+.u5-dos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;align-items:center}
+.u5-juego .u5-dos{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.u5-esc svg{display:block;width:100%;height:auto}.u5-esc.ancha{max-width:52rem;width:100%;margin:0 auto}
+.u5-juego .u5-esc>.u5-pie{min-height:0}
+.u5-pie{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;font-size:.85rem;min-height:2.6rem;margin:0}
+.u5-pie .btn{font-size:1rem}
+.u5-an .u5-lineas{font-size:1.9rem}
+.u5-an .u5-et{font-size:1rem}
+.u5-an.anda .u5-c{min-width:2.4ch}
+.pbody:has(.u5-an) .rev:empty{display:none}
+.u5-aviso{font-size:1.5rem;text-align:center;margin:0}
+.u5-ecg{font-size:2.6rem;text-align:center;margin:0}.u5-c{color:var(--cc);display:inline-block;text-align:center;font-variant-numeric:tabular-nums}
+svg.u5-bal,svg.u5-recta{width:100%;height:auto;overflow:visible}
+.u5-bal .can{fill:var(--ind);stroke:var(--fg);stroke-width:1.5}
+.u5-bal .bol{fill:var(--inc);stroke:var(--fg);stroke-width:1.5}.u5-bal .nudo{stroke:var(--bg);stroke-width:3;fill:none}
+.u5-bal .fan{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
+.u5-bal .bx{fill:var(--bg);font:italic 700 26px "Cambria Math",Cambria,"Times New Roman",serif;text-anchor:middle}.u5-bal .bx.fan{fill:var(--muted);stroke:none}
+.u5-bal .brz{stroke:var(--rule);stroke-width:12;stroke-linecap:round}.u5-bal .pos{stroke:var(--rule);stroke-width:8}
+.u5-bal .pla{fill:var(--rule)}.u5-bal .pie{fill:var(--surface);stroke:var(--rule);stroke-width:2.5}.u5-bal .eje{fill:var(--fg)}
+.u5-bal .rot{fill:var(--fg);font:700 28px var(--font);text-anchor:middle}
+.u5-recta .eje{stroke:var(--fg);stroke-width:2.5;fill:none}
+.u5-recta text{fill:var(--fg);font:400 24px var(--font);text-anchor:middle}.u5-recta .on{font-weight:700}
+.u5-recta .pun{fill:var(--inc);stroke:var(--bg);stroke-width:2}
+.u5-recta .dis{stroke:var(--inc);stroke-width:3;stroke-dasharray:7 5}.u5-recta .cen{stroke:var(--fg);stroke-width:2}
+.u5-recta .etq{font-weight:700;fill:var(--inc)}
+.u5-ron,.u5-bts{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center}
+.u5-juego .btn{min-height:2.6rem;font-size:1.05rem}.u5-juego .btn[aria-pressed=true]:disabled{opacity:1}
+.u5-juego .btn.pri .u5-m{color:inherit}
+.u5-panel{display:grid;gap:.4rem}.u5-tit{font-weight:700;font-size:1.2rem;margin:.2rem 0 0}
+.u5-q{min-width:2ch;text-align:center;font-size:1.5rem}.u5-oc2{visibility:hidden}.u5-mv{display:none}
+.u5-msg{min-height:7.4rem;font-size:1.2rem}.u5-msg p{margin:0 0 .4rem}
+.u5-marca{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:0;border-top:1px solid var(--line);padding-top:.35rem}
+.u5-hist .u5-lineas{font-size:1.35rem}
+.u5-izd{display:grid;gap:.75rem;justify-items:start;align-content:start}
+@media (min-width:900px){.u5-juego.dos:has(>.u5-izd+.u5-izd){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem}}.u5-juego.dos .u5-ecg{font-size:2.2rem}
+.u5-comp{display:grid;grid-template-columns:repeat(2,auto);gap:1rem;align-items:start}
+.u5-res{margin:.35rem 0 0;padding-left:1.6rem;display:grid;gap:.45rem;font-size:1.2rem}
+@media (max-width:640px){
+  .u5-dos,.u5-juego .u5-dos,.u5-comp{grid-template-columns:minmax(0,1fr);width:100%}
+  .u5-an .u5-lineas{font-size:1.5rem}.u5-ecg{font-size:1.8rem}.u5-aviso{font-size:1.2rem}
+  .u5-juego .btn,.u5-pie .btn{min-height:44px;min-width:44px}
+  .u5-res{font-size:1.05rem}
+  /* juegos en el móvil: tamaño real (botones de 44 px), con la balanza fija arriba mientras se baja */
+  .pbody:has(.u5-juego)>*{zoom:1!important}.u5-juego .u5-dos{display:block}.u5-juego .u5-esc{position:sticky;top:0;z-index:1;background:var(--bg)}
+  .u5-mv{display:inline}.u5-pc,.u5-hist{display:none}.u5-ahora{font-size:1.4rem}
+  .u5-ron,.u5-bts{gap:.35rem}.u5-juego,.u5-juego .u5-dos{gap:.35rem}.u5-panel{gap:.25rem}.u5-tit{font-size:1.05rem;margin:0}
+  .u5-juego .btn{padding:.3rem .55rem;font-size:1rem}.u5-msg{min-height:6.2rem;font-size:1rem}
+}
