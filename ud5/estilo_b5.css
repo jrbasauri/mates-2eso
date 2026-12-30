@@ -1,0 +1,13 @@
+/* UD5 · bloque 5 */
+.b5-barras svg{max-width:32rem!important}
+.b5-dos svg{max-width:26rem!important;width:100%}
+.cuad .b5-tabla,.copia .b5-tabla{font-size:.9rem;margin-bottom:.2rem}
+.cuad .b5-tabla td,.cuad .b5-tabla th,.copia .b5-tabla td,.copia .b5-tabla th{padding:.1rem .5rem}
+.b5-sin svg rect:last-of-type{visibility:hidden}
+.b5-tabla{border-collapse:collapse;margin:0 auto .6rem;font-size:1.2rem}
+.b5-tabla th,.b5-tabla td{border:2px solid var(--rule);padding:.3rem .9rem;text-align:left}
+.b5-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem 2rem;align-items:center}
+.b5-fila{display:flex;flex-wrap:wrap;gap:.4rem 3rem;justify-content:center;margin:.5rem 0}
+.b5-tarjetas{display:grid;gap:1rem;text-align:center}
+.b5-tarjetas .card{padding:.5rem 1rem}.b5-tarjetas .card p{margin:.25rem 0}
+@media (max-width:640px){.b5-dos{grid-template-columns:minmax(0,1fr)}.b5-dos svg{max-width:16rem!important}.b5-tabla{font-size:1rem}.b5-tabla th,.b5-tabla td{padding:.25rem .4rem}}

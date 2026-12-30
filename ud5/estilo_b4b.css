@@ -1,0 +1,14 @@
+/* UD5 · bloque 4b */
+.b4b-otra{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;margin-top:1rem;border-top:2px solid var(--rule);padding-top:.75rem}
+.b4b-c0{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 2rem;align-items:center}
+.b4b-arbol{display:grid;grid-template-columns:auto auto auto;gap:.3rem 1.2rem;align-items:center;justify-content:center;font-size:1.5rem}
+.b4b-arbol>span:not(.b4b-baja){padding:.35rem .7rem;border:3px solid transparent;border-radius:.5rem}
+.b4b-arbol .b4b-q{border-color:var(--rule);text-align:center;font-weight:700}
+.b4b-arbol .b4b-q.act{border-color:currentColor}
+.b4b-arbol .b4b-r.act,.b4b-arbol .b4b-e.act{border-color:currentColor}
+.b4b-baja{font-size:1rem;color:var(--muted);text-align:center;line-height:1.2}
+/* el motor parte la solución en los espacios: los trozos siguientes no llevan sangría */
+.u5-tu li>.fq-f~.u5-sol,.u5-tu li>.fq-f~.fq-f>.u5-sol:first-child{margin-left:0}
+@media (max-width:640px){.b4b-c0{grid-template-columns:1fr}
+ .b4b-arbol{grid-template-columns:1fr;font-size:1.2rem;gap:.2rem;text-align:center}
+ .b4b-arbol>span:empty{display:none}.b4b-e{margin-bottom:.3rem}}
