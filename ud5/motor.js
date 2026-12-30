@@ -1303,10 +1303,10 @@ function clase(ses){
     op.querySelectorAll('[data-oj]').forEach(b=>b.onclick=()=>{const k=+b.dataset.oj,kk=APP.pre+'obj-'+PROG.hoy()+'_'+g;
       if(k<0){try{localStorage.removeItem(NS+kk)}catch(e){}}else LS.set(kk,{ses:ses.id,hasta:infoPant(ses.id).pid[k]});op.hidden=true;plan()})}
   /* Encaja el contenido en el alto disponible: si sobra sitio, amplía hasta 1,3 (no en los visores, para que no cambie de tamaño a cada paso);
-     si no cabe, reduce de 0,05 en 0,05 hasta que no desborde (mínimo 0,6) */
+     si no cabe, reduce de 0,05 en 0,05 hasta que no desborde (mínimo 0,6; en el móvil 0,8 y se desliza, para que se pueda leer) */
   function ajusta(){const b=e.b,cabe=()=>b.scrollHeight<=b.clientHeight+2&&(!P[i].ejSel||b.scrollWidth<=b.clientWidth+2),pon=x=>b.style.setProperty('--fit',String(x));
     const calc=mx=>{pon(1);let f=1;if(cabe()){while(f<mx){const g=Math.round((f+0.025)*1000)/1000;pon(g);if(!cabe()){pon(f);break}f=g}}
-      while(!cabe()&&f>0.6){f=Math.round((f-0.025)*1000)/1000;pon(f)}return f};
+      while(!cabe()&&f>(innerWidth<=640?0.8:0.6)){f=Math.round((f-0.025)*1000)/1000;pon(f)}return f};
     b.style.overflowY='hidden';
     if(P[i].visor&&r===0&&activo&&activo.scan){const a=activo,key=b.clientHeight+'x'+b.clientWidth;
       if(!VF||VF.a!==a||VF.k!==key){const L=[];a.scan(k=>{L[k]={f:calc(1.5),t:!!e.c.querySelector('.term:not(.paso)')}});
@@ -2065,7 +2065,7 @@ function simNivHTML(sd){const N=REG.simNiveles,f=sd>=1e9?simNv(sd):0;
 function simHist(h){
   if(!h.length)return'';
   return'<div class="card stack"><h2>Tus últimos simulacros</h2><div class="scroll"><table class="t"><tr><th>Fecha</th><th>Nota</th><th>Tiempo</th></tr>'+h.map(x=>{const d=new Date(x.f);
-    return'<tr><td>'+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+'</td><td>'+(x.res?'<b>'+x.res+'</b> / <b>'+x.expl+'</b>':x.v===1?'<b>Con ayudas</b>':'<b>'+String(x.n).replace('.',',')+'</b> / 10'+(x.v===3?', Reto':''))+'</td><td>'+exMS(x.t)+(x.x>0?' <span class="cno">(+'+exMS(x.x)+')</span>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
+    return'<tr><td>'+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()+'</td><td>'+(x.res?'<b>'+x.res+'</b> / <b>'+x.expl+'</b>':x.v===1&&!REG.simNota1?'<b>Con ayudas</b>':'<b>'+String(x.n).replace('.',',')+'</b> / 10'+(x.v===3?', Reto':x.v===1?', Con ayudas':''))+'</td><td>'+exMS(x.t)+(x.x>0?' <span class="cno">(+'+exMS(x.x)+')</span>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
 /* Enunciados */
 /* Cuerpo del simulacro a partir de REG.simEstructura (lista de secciones) y S.secs (ítems ya generados) */
 const simTexto=()=>'<label class="sim-txt">Tu explicación (aquí o en el cuaderno)<textarea rows="2"></textarea></label>';

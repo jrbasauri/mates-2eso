@@ -217,7 +217,7 @@ svg.recta .ring{fill:none;stroke:var(--ok);stroke-width:4}
 .esq .pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .esq .pasos li{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:.7rem;align-items:start;padding-bottom:1.35rem}
 .esq .pasos li:last-child{padding-bottom:0}
-.esq .pasos .pn{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:var(--ok);color:#fff;font-weight:700;line-height:1}
+.esq .pasos .pn{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:700;line-height:1}
 .esq .pasos li:not(:last-child)::after{content:"↓";position:absolute;left:0;width:2rem;top:2.05rem;text-align:center;color:var(--ok);font-weight:700;line-height:1.1}
 .esq .pasos .pt>p{margin:0;padding-top:.2rem}
 .esq .pasos table.t{margin-top:.35rem}
@@ -225,7 +225,7 @@ svg.recta .ring{fill:none;stroke:var(--ok);stroke-width:4}
 .esq .pq{margin:.1rem 0 0}
 /* Ejemplos de algoritmo: fracción anotada (flecha ← círculo del paso). Numerador en morado y denominador en marrón solo como apoyo en pantalla */
 .esq .ex8n{color:var(--a);font-weight:700}.esq .ex8d{color:var(--b);font-weight:700}
-.esq .ex8c{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ok);color:#fff;font-weight:700;font-size:.82rem;line-height:1;flex:none}
+.esq .ex8c{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:700;font-size:.82rem;line-height:1;flex:none}
 .esq .ex8{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);column-gap:.6rem;align-items:center;font-size:1.2rem}
 .esq .ex8 .dc{grid-row:1/3;font-size:1.4rem;font-weight:700}
 .esq .ex8 .eq{grid-row:1/3;font-weight:700}
@@ -255,8 +255,8 @@ table.guion .esq .ll::before{display:none}
 .regpan{margin-bottom:.5rem}
 .rgclk.ya{background:var(--band);color:var(--band-fg);border-radius:.4rem}
 .rgclk{font-weight:700;color:var(--band);white-space:nowrap;align-self:center;padding:0 .3rem;font-variant-numeric:tabular-nums}
-:root[data-theme="dark"] .rgclk{color:var(--b)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rgclk{color:var(--b)}}
+:root[data-theme="dark"] :is(.rgclk,.rgst){color:var(--b)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.rgclk,.rgst){color:var(--b)}}
 .regrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;border-top:1px solid var(--line);padding-top:.4rem}
 .regrow .grp{display:inline-flex;gap:.3rem}
 .rgok{flex:1 1 100%;text-align:right}
@@ -967,8 +967,8 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 .u5-ya>span,.u5-ya .u5-inc,.u5-ya .u5-ind{color:var(--muted)}
 .u5-act>span{font-weight:700}
 .u5-concl{font-size:1.5rem}
-.u5-tu{display:grid;gap:.75rem;font-size:1.5rem;margin:.5rem 0}
-.u5-tu .u5-sol{margin-left:1.4rem;font-weight:700}
+.u5-tu{display:grid;gap:.75rem;font-size:1.5rem;margin:.5rem 0;padding-left:1.6em}
+.u5-tu .u5-sep{display:inline-block;width:1.4rem}.u5-tu .u5-sol{font-weight:700;display:inline-block}
 @media (max-width:640px){
   .u5-lineas{grid-template-columns:auto auto auto;font-size:1.2rem;column-gap:.35rem}
   .u5-et{grid-column:1/-1;font-size:1rem;text-align:left;padding:0;margin-top:.35rem}
@@ -990,3 +990,8 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 /* un hueco de pantalla sin contenido no ocupa sitio */
 .rev:empty{display:none}
 .cj-ecu .cj-eq{width:100%;max-width:22em}
+
+/* el temporizador de la copia mide al menos 44 px aunque la pantalla se ajuste */
+.pbody [data-tm="go"]{min-height:calc(45px / var(--fit,1))}
+/* el botón de la explicación se ve pequeño, pero se pulsa en 44 px */
+.voz .btn{position:relative}.voz .btn::after{content:"";position:absolute;inset:-9px -6px -7px}

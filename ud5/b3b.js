@@ -39,7 +39,7 @@ UDH.bloque({id:'b3b',etq:'Bloque 3b: Ecuaciones con paréntesis',etqCopia:'Al cu
    g:['Votación rápida: Alma o Bruno.','Un número decide. Con 10 las cuentas son fáciles.','El menos es un −1 que multiplica a los dos términos.'],
    cuerpo:r=>PR('Alma y Bruno quitan el paréntesis de '+m('3x-(x-4)')+'. ¿Quién tiene razón?')+DOS(r)+
      hid(r>=1,'<p class="xl u5-ln">Con x = 10: '+m('3·10-(10-4) = 24')+'</p>')+
-     hid(r>=2,'<div class="b3b-centro">'+FLE([['3x','x']].concat(MENOS),[[1,[3,5]]])+'<p class="box">El menos afecta a todos.</p></div>'),
+     hid(r>=2,'<div class="b3b-centro">'+FLE([['3x','x'],['−',''],['(',''],['x','x'],['−',''],['4','n'],[')','']],[[1,[3,5]]])+'<p class="box">El menos afecta a todos.</p></div>'),
    rev:['',''],
    nota:V+' Con x = 10, 3x − (x − 4) vale 24; 3x − x + 4 también, y 3x − x − 4 vale 16.'},
 

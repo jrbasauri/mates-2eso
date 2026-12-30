@@ -24,7 +24,7 @@ const mas=(t)=>/^-/.test(t)?t:'+'+t;
 const p=h=>'<p>'+h+'</p>';
 const eqp=t=>'<p class="xl">'+m(t)+'</p>';
 /* pasos: [etiqueta, ecuación en texto (o html si empieza por «<»)] */
-const PS=L=>L.map(x=>(x[0]?'<span class="muted">'+x[0]+':</span> ':'')+(x[1]?(x[1][0]==='<'?x[1]:m(x[1])):''));
+const PS=L=>L.filter((x,i)=>!i||!x[1]||x[1]!==L[i-1][1]).map(x=>(x[0]?'<span class="muted">'+x[0]+':</span> ':'')+(x[1]?(x[1][0]==='<'?x[1]:m(x[1])):''));
 function EN(sol,L){const r=[];L.forEach(([v,msg])=>{if(Number.isFinite(v)&&v!==sol&&!r.some(x=>x.v===v))r.push({v,m:msg})});return r}
 const num=(q,sol,errs,pasos,dat)=>({kind:'num',sol,solTxt:sg(sol),errs:EN(sol,errs),q:()=>q,pasos:PS(pasos),dat});
 /* L = [[texto, es la correcta, mensaje si se elige], …]; se barajan salvo que fijo */
@@ -35,7 +35,8 @@ const txtSols=S=>S.length?S.map(v=>'x = '+sg(v)).join(' y '):'ninguna solución'
 function sols(q,sol,errs,pasos,dat){const eq=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x)),E=[];
   errs.forEach(([v,msg])=>{v=[...new Set(v)];if(!eq(v,sol)&&!E.some(e=>eq(e.v,v)))E.push({v,m:msg})});
   return{kind:'sols',sol,solTxt:txtSols(sol),errs:E,noeq:'Sustituye tu respuesta en la ecuación y compruébalo.',q:()=>q,pasos:PS(pasos),dat}}
-const ecu=(q,sol,pasos,dat)=>({kind:'ecu',sol,solTxt:m(sol),errs:[],q:()=>q,pasos:PS(pasos),dat});
+/* sol: una ecuación, o varias si el alumno elige qué es la x (la primera es la que se enseña) */
+const ecu=(q,sol,pasos,dat)=>({kind:'ecu',sol,solTxt:m([].concat(sol)[0]),errs:[],q:()=>q,pasos:PS(pasos),dat});
 const escribe=(q,solTxt,modelo,checks,dat)=>({kind:'escribe',sol:'',solTxt,errs:[],modelo,checks,q:()=>q,pasos:[],dat});
 
 /* ---------- mensajes de los errores típicos ---------- */
@@ -143,7 +144,7 @@ G.completa=sub=>{const z=Math.random(),tipo=sub||(z<.15?'nada':z<.3?'una':''),d=
 G.incompleta=sub=>{sub=sub||(Math.random()<.1?'cero':pick(['nob','nada','noc','iguala']));const a=N3(1,ent(1,5),pick([-3,-2,2,3])),k=ent(2,N3(6,9,12));
   if(sub==='cero'){const ec=a===1?'x^2 = 0':sg(a)+'x^2 = 0';return sols(p('Resuelve:')+eqp(ec.replace('−','-')),['0'],[[[],'x = 0 la cumple: cero al cuadrado es cero.']],[['despejo x²','x^2 = 0'],['','x = 0']],{ec})}
   if(sub==='nob'||sub==='nada'){const no=sub==='nada',ec=cuad(a,0,(no?1:-1)*a*k*k)+' = 0',S=no?[]:[String(k),String(-k)];
-    return sols(p('Resuelve:')+eqp(ec),S,[[[String(k)],E_DOS],[no?[String(k),String(-k)]:[String(k*k),String(-k*k)],no?'x² no puede ser negativo: ningún número la cumple.':'Falta la raíz cuadrada.']],
+    return sols(p('Resuelve:')+eqp(ec),S,no?[[k],[-k],[k,-k]].map(v=>[v.map(String),'x² no puede ser negativo: ningún número la cumple.']):[[[String(k)],E_DOS],[[String(k*k),String(-k*k)],'Falta la raíz cuadrada.']],
       [['despejo x²','x^2 = '+(no?-k*k:k*k)],['',no?'<span>no hay ningún número con cuadrado negativo</span>':'<b>x = '+k+' y x = −'+k+'</b>']],{ec})}
   const r=pick([-1,1])*k;
   const ec=sub==='noc'?cuad(a,-a*r,0)+' = 0':T([[a,'x^2']])+' = '+T([[a*r,'x']]),S=['0',String(r)];
@@ -169,48 +170,48 @@ const NOM=()=>shuf(['Nora','Hugo','Alma','Bruno']);
 const VECES={2:'el doble de',3:'el triple de',4:'el cuádruple de',5:'cinco veces el número de'};
 const llama=x=>('Llama x a '+x).replace(' a el ',' al ');
 const PL={
- 1:()=>{const s=ent(3,14),d=ent(1,6),M=ent(2,5),n=ent(2,5),t=M*(s+d)+n*s;return{s,en:'Una libreta cuesta '+d+' € más que un bolígrafo. '+M+' libretas y '+n+' bolígrafos cuestan '+t+' €.',x:'el precio de un bolígrafo',ec:M+'(x+'+d+')+'+n+'x = '+t,pr:'¿Cuánto cuesta una libreta?',v:s+d,mal:[[M+'x+'+d+'+'+n+'x',0]],u:'€'}},
- 2:()=>{const s=ent(5,20),d=ent(2,9),t=2*s+d;return{s,en:'Dos hermanas se llevan '+d+' años y entre las dos suman '+t+' años.',x:'la edad de la menor',ec:'x+(x+'+d+') = '+t,pr:'¿Cuántos años tiene la mayor?',v:s+d,u:'años'}},
- 3:()=>{let a,b,k,s,i=0;do{k=ent(2,3);s=ent(3,15);b=ent(5,30);a=k*(b+s)-s}while((a<30||a>75)&&++i<500);const[n1,n2]=NOM();return{s,en:n1+' tiene '+a+' años y '+n2+', '+b+'.',x:'los años que tienen que pasar',ec:a+'+x = '+k+'('+b+'+x)',pr:'¿Dentro de cuántos años '+n1+' tendrá '+k+' veces la edad de '+n2+'?',v:s,u:'años'}},
+ 1:()=>{const s=ent(3,14),d=ent(1,6),M=ent(2,5),n=ent(2,5),t=M*(s+d)+n*s;return{s,en:'Una libreta cuesta '+d+' € más que un bolígrafo. '+M+' libretas y '+n+' bolígrafos cuestan '+t+' €.',x:'el precio de un bolígrafo',ec:M+'(x+'+d+')+'+n+'x = '+t,al:[M+'x+'+n+'(x-'+d+') = '+t],pr:'¿Cuánto cuesta una libreta?',v:s+d,mal:[[M+'x+'+d+'+'+n+'x',0]],u:'€'}},
+ 2:()=>{const s=ent(5,20),d=ent(2,9),t=2*s+d;return{s,en:'Dos hermanas se llevan '+d+' años y entre las dos suman '+t+' años.',x:'la edad de la menor',ec:'x+(x+'+d+') = '+t,al:['x+(x-'+d+') = '+t],pr:'¿Cuántos años tiene la mayor?',v:s+d,u:'años'}},
+ 3:()=>{let a,b,k,s,i=0;do{k=ent(2,3);s=ent(3,15);b=ent(5,30);a=k*(b+s)-s}while((a<30||a>75)&&++i<500);const[n1,n2]=NOM();return{s,en:n1+' tiene '+a+' años y '+n2+', '+b+'. Dentro de unos años, '+n1+' tendrá '+k+' veces la edad de '+n2+'.',x:'los años que tienen que pasar',ec:a+'+x = '+k+'('+b+'+x)',pr:'¿Cuántos años tienen que pasar?',v:s,u:'años'}},
  4:()=>{const s=ent(2,9),f=ent(10,45),q=ent(12,35),t=f+q*s;return{s,en:'Un taller cobra '+f+' € por la visita y '+q+' € por cada hora de trabajo. Una reparación ha costado '+t+' €.',x:'las horas de trabajo',ec:f+'+'+q+'x = '+t,pr:'¿Cuántas horas han trabajado?',v:s,u:'horas'}},
- 5:()=>{const s=ent(5,30),k=ent(2,5),t=(k+1)*s;return{s,en:'En un refugio hay '+t+' animales entre perros y gatos. El número de gatos es '+VECES[k]+(k<5?'l':'')+(k<5?' de perros':' perros')+'.',x:'el número de perros',ec:'x+'+k+'x = '+t,pr:'¿Cuántos gatos hay?',v:k*s,u:'gatos'}},
- 6:()=>{const s=ent(8,40),t=3*s+3;return{s,en:'Tres números consecutivos suman '+t+'.',x:'el menor de los tres',ec:'x+(x+1)+(x+2) = '+t,pr:'¿Cuál es el mayor?',v:s+2,u:''}},
- 7:()=>{const s=ent(8,30),d=ent(3,15),q=4*s+2*d;return{s,en:'Un marco rectangular mide '+d+' cm más de largo que de ancho y su perímetro es de '+q+' cm.',x:'el ancho, en cm',ec:'2x+2(x+'+d+') = '+q,pr:'¿Cuánto mide el largo?',v:s+d,u:'cm'}},
- 8:()=>{const s=ent(3,12),d=ent(2,7),Ar=s*(s+d);return{s,en:'Un cartel rectangular mide '+d+' dm más de largo que de ancho y su área es de '+Ar+' dm².',x:'el ancho, en dm',ec:'x(x+'+d+') = '+Ar,pr:'¿Cuánto mide el largo?',v:s+d,u:'dm'}},
+ 5:()=>{const s=ent(5,30),k=ent(2,5),t=(k+1)*s;return{s,en:'En un refugio hay '+t+' animales entre perros y gatos. El número de gatos es '+VECES[k]+(k<5?'l':'')+(k<5?' de perros':' perros')+'.',x:'el número de perros',ec:'x+'+k+'x = '+t,al:['x+x/'+k+' = '+t],pr:'¿Cuántos gatos hay?',v:k*s,u:'gatos'}},
+ 6:()=>{const s=ent(8,40),t=3*s+3;return{s,en:'Tres números consecutivos suman '+t+'.',x:'el menor de los tres',ec:'x+(x+1)+(x+2) = '+t,al:['(x-1)+x+(x+1) = '+t,'(x-2)+(x-1)+x = '+t],pr:'¿Cuál es el mayor?',v:s+2,u:''}},
+ 7:()=>{const s=ent(8,30),d=ent(3,15),q=4*s+2*d;return{s,en:'Un marco rectangular mide '+d+' cm más de largo que de ancho y su perímetro es de '+q+' cm.',x:'el ancho, en cm',ec:'2x+2(x+'+d+') = '+q,al:['2x+2(x-'+d+') = '+q],pr:'¿Cuánto mide el largo?',v:s+d,u:'cm'}},
+ 8:()=>{const s=ent(3,12),d=ent(2,7),Ar=s*(s+d);return{s,en:'Un cartel rectangular mide '+d+' dm más de largo que de ancho y su área es de '+Ar+' dm².',x:'el ancho, en dm',ec:'x(x+'+d+') = '+Ar,al:['x(x-'+d+') = '+Ar],pr:'¿Cuánto mide el largo?',v:s+d,u:'dm'}},
  9:()=>{const s=ent(4,15),q=s*(s+1);return{s,en:'El producto de dos números naturales consecutivos es '+q+'.',x:'el menor de los dos',ec:'x(x+1) = '+q,pr:'¿Cuál es el mayor?',v:s+1,u:''}},
  10:()=>{const k=ent(2,6),s=ent(k+2,15),c=s*s-k*s;return{s,en:'Si al cuadrado de un número positivo le restas '+k+' veces ese número, quedan '+c+'.',x:'el número',ec:'x^2-'+k+'x = '+c,pr:'¿Qué número es?',v:s,u:''}},
  11:()=>{const n=ent(2,9),s=6*n;return{s,en:'En una caja, la mitad de las cosas son lápices, un tercio son ceras y el resto son '+n+' gomas.',x:'el número de cosas de la caja',ec:'x/2+x/3+'+n+' = x',pr:'¿Cuántos lápices hay?',v:s/2,u:'lápices'}},
  12:()=>{const P=pick([10,20,25,40,50]),s=20*ent(2,15),q=s-P*s/100;return{s,en:'Tras una rebaja del '+P+' %, unas zapatillas cuestan '+q+' €.',x:'el precio antes de la rebaja',ec:'x-('+P+'/100)x = '+q,pr:'¿Cuánto se ha rebajado, en euros?',v:s-q,u:'€'}}
 };
 const pl=k=>PL[k||pick(Object.keys(PL))]();
-G.plantea=(sub,sinx)=>{const d=pl(sub);return ecu(p(d.en)+p(sinx?'Elige tú qué es la x y escribe la ecuación. No la resuelvas.':llama(d.x)+'. Escribe la ecuación, sin resolverla.'),d.ec,[['la incógnita','<span>x es '+d.x+'</span>'],['ecuación',d.ec]],{t:d.en})};
+G.plantea=(sub,sinx)=>{const d=pl(sub);return ecu(p(d.en)+p(sinx?'Elige tú qué es la x y escribe la ecuación. No la resuelvas.':llama(d.x)+'. Escribe la ecuación, sin resolverla.'),sinx?[d.ec].concat(d.al||[]):d.ec,[['la incógnita','<span>x es '+d.x+'</span>'],['ecuación',d.ec]],{t:d.en})};
 G.problema=(sub,ayuda)=>{const d=pl(sub),it=num(p(d.en)+p(d.pr)+(ayuda?p(llama(d.x)+'.'):''),d.v,d.v!==d.s?[[d.s,'Ese es el valor de x ('+d.x+'), pero te preguntan otra cantidad.']]:[],
   [['x es','<span>'+d.x+'</span>'],['ecuación',d.ec],['resuelvo','x = '+d.s],['respuesta','<b>'+d.v+(d.u?' '+d.u:'')+'</b>']],{t:d.en});it.unit=d.u;return it};
 
 /* ---------- encuentra el error ---------- */
 const lineas=L=>'<ol class="ud4-pasos">'+L.map(x=>'<li>'+m(x)+'</li>').join('')+'</ol>';
 const ERRO={
- E2:()=>{const s=ent(2,9),a=ent(2,9),b=ent(2,12),c=a*s+b;return{L:[lin(a,b)+' = '+c,a+'x = '+c+'+'+b,a+'x = '+(c+b),'x = '+fr(c+b,a)],i:2,por:E_SIGNO,bien:['x = '+s]}},
- E7:()=>{const s=ent(2,9),a=ent(2,6),b=ent(2,8),c=a*(s+b);return{L:[a+'(x+'+b+') = '+c,a+'x+'+b+' = '+c,a+'x = '+(c-b),'x = '+fr(c-b,a)],i:2,por:E_PAR,bien:['x = '+s]}},
- E8:()=>{const s=ent(3,9),a=ent(4,9),b=ent(2,3),c=ent(1,8),r=a*s-(b*s-c);return{L:[a+'x-('+lin(b,-c)+') = '+r,a+'x-'+b+'x-'+c+' = '+r,lin(a-b,0)+' = '+(r+c),'x = '+fr(r+c,a-b)],i:2,por:E_MENOS,bien:['x = '+s]}},
- E9:()=>{const n=ent(2,6),v=ent(2,7),b=ent(2,6);return{L:['x/'+n+'+'+b+' = '+(v+b),'x+'+b+' = '+(n*(v+b)),'x = '+(n*(v+b)-b)],i:2,por:E_DEN,bien:['x = '+(n*v)]}},
- E10:()=>{const s=ent(2,9),b=ent(1,7);let x=2*s+b;const k=(x-b)/2;return{L:['x-(x-'+b+')/2 = '+(x-k),'2x-x-'+b+' = '+(2*(x-k)),'x = '+(2*(x-k)+b)],i:2,por:E_RAYA,bien:['x = '+x]}},
- E13:()=>{const k=ent(2,9);return{L:['x^2 = '+(k*k),'x = '+k],i:2,por:'Falta la solución negativa: (−'+k+')² también vale '+(k*k)+'.',bien:['x = '+k+' y x = −'+k]}},
- E14:()=>{const k=ent(2,9),a=NV===3?-ent(2,5):ent(2,4),r=NV===3?-k:k;return{L:[T([[a,'x^2']])+' = '+T([[a*r,'x']]),(a===1?'x':fuera(a)+'x')+' = '+(a*r),'x = '+r],i:2,por:'Ha dividido entre x y se ha perdido la solución x = 0.',bien:['x = 0 y x = '+r]}}
+ E2:()=>{const s=ent(2,9),a=ent(2,9),b=ent(2,12),c=a*s+b;return{L:[lin(a,b)+' = '+c,a+'x = '+c+'+'+b,a+'x = '+(c+b),'x = '+fr(c+b,a)],i:2,b:a+'x = '+c+'-'+b,por:E_SIGNO,bien:['x = '+s]}},
+ E7:()=>{const s=ent(2,9),a=ent(2,6),b=ent(2,8),c=a*(s+b);return{L:[a+'(x+'+b+') = '+c,a+'x+'+b+' = '+c,a+'x = '+(c-b),'x = '+fr(c-b,a)],i:2,b:a+'x+'+a*b+' = '+c,por:E_PAR,bien:['x = '+s]}},
+ E8:()=>{const s=ent(3,9),a=ent(4,9),b=ent(2,3),c=ent(1,8),r=a*s-(b*s-c);return{L:[a+'x-('+lin(b,-c)+') = '+r,a+'x-'+b+'x-'+c+' = '+r,lin(a-b,0)+' = '+(r+c),'x = '+fr(r+c,a-b)],i:2,b:a+'x-'+b+'x+'+c+' = '+r,por:E_MENOS,bien:['x = '+s]}},
+ E9:()=>{const n=ent(2,6),v=ent(2,7),b=ent(2,6);return{L:['x/'+n+'+'+b+' = '+(v+b),'x+'+b+' = '+(n*(v+b)),'x = '+(n*(v+b)-b)],i:2,b:'x+'+n*b+' = '+n*(v+b),por:E_DEN,bien:['x = '+(n*v)]}},
+ E10:()=>{const s=ent(2,9),b=ent(1,7);let x=2*s+b;const k=(x-b)/2;return{L:['x-(x-'+b+')/2 = '+(x-k),'2x-x-'+b+' = '+(2*(x-k)),'x = '+(2*(x-k)+b)],i:2,b:'2x-x+'+b+' = '+2*(x-k),por:E_RAYA,bien:['x = '+x]}},
+ E13:()=>{const k=ent(2,9);return{L:['x^2 = '+(k*k),'x = '+k],i:2,b:'x = ±'+k,por:'Falta la solución negativa: (−'+k+')² también vale '+(k*k)+'.',bien:['x = '+k+' y x = −'+k]}},
+ E14:()=>{const k=ent(2,9),a=NV===3?-ent(2,5):ent(2,4),r=NV===3?-k:k;return{L:[T([[a,'x^2']])+' = '+T([[a*r,'x']]),(a===1?'x':fuera(a)+'x')+' = '+(a*r),'x = '+r],i:2,b:T([[a,'x^2'],[-a*r,'x']])+' = 0',por:'Ha dividido entre x y se ha perdido la solución x = 0.',bien:['x = 0 y x = '+r]}}
 };
 G.error=(sub,dice)=>{sub=sub||pick(Object.keys(ERRO));const e=ERRO[sub](),bien=e.bien[0];
   return escribe(p('Esta resolución tiene un error'+(dice?' en la línea '+e.i:'')+'. Encuéntralo, explícalo y escribe la solución correcta.')+lineas(e.L),'',
-    '<p>El error está en la línea '+e.i+'. '+e.por+'</p><p>Correcto: <b>'+m(bien.split(' y ')[0])+(bien.includes(' y ')?' y '+m(bien.split(' y ')[1]):'')+'</b></p>',
+    '<p>El error está en la línea '+e.i+'. '+e.por+'</p><p>Bien escrita: '+m(e.b)+'</p><p>Correcto: <b>'+m(bien.split(' y ')[0])+(bien.includes(' y ')?' y '+m(bien.split(' y ')[1]):'')+'</b></p>',
     [dice?'El motivo del error, con tus palabras':'La línea del error',dice?'La línea bien escrita':'El motivo del error, con tus palabras','La solución correcta'],{sub,L:e.L})};
 
 /* ---------- ¿vale la solución? ---------- */
 const SIT={
- longitud:()=>{const s=ent(3,9),d=ent(2,7),Ar=s*(s+d);return{en:'El ancho de un rectángulo es x metros y el largo, x + '+d+'. Su área es de '+Ar+' m². La ecuación '+m('x(x+'+d+') = '+Ar)+' tiene las soluciones x = '+s+' y x = −'+(s+d)+'.',pr:'¿Puede el ancho medir −'+(s+d)+' m?',si:false,por:'Una longitud no puede ser negativa: solo vale x = '+s+'.'}},
- entero:()=>{const c=pick([4,5,6,8]),q=ent(3,9),N=c*q+ent(1,c-1);return{en:'En cada mesa caben '+c+' personas. Van '+N+'. La ecuación '+m(c+'x = '+N)+' tiene la solución x = '+String(N/c).replace('.',',')+'.',pr:'¿Vale esa solución como número de mesas?',si:false,por:'Las mesas no se parten: hacen falta '+(q+1)+' mesas.'}},
+ longitud:()=>{const s=ent(3,9),d=ent(2,7),Ar=s*(s+d);return{en:'El ancho de un rectángulo es x metros y el largo, x + '+d+'. Su área es de '+Ar+' m². La ecuación '+m('x(x+'+d+') = '+Ar)+' tiene las soluciones x = '+s+' y x = −'+(s+d)+'.',pr:'¿Puede el ancho medir −'+(s+d)+' m?',duda:'¿Valen las dos soluciones en el problema? Explícalo.',si:false,por:'Una longitud no puede ser negativa: solo vale x = '+s+'.'}},
+ entero:()=>{const c=pick([4,5,8]),q=ent(3,9),N=c*q+ent(1,c-1);return{en:'En cada caja caben '+c+' libros y hay '+N+' libros. La ecuación '+m(c+'x = '+N)+' tiene la solución x = '+String(N/c).replace('.',',')+'.',pr:'¿Vale esa solución como número de cajas?',si:false,por:'Las cajas no se parten: hacen falta '+(q+1)+' cajas.'}},
  negativo:()=>{const a=ent(2,7),b=a+ent(3,9);return{en:'Hace '+m('x')+' grados de temperatura. Si sube '+b+' grados, habrá '+a+'. La ecuación '+m('x+'+b+' = '+a)+' tiene la solución x = −'+(b-a)+'.',pr:'¿Puede ser esa la temperatura?',si:true,por:'Una temperatura sí puede ser negativa: había '+(b-a)+' grados bajo cero.'}}
 };
 G.sentido=(sub,pregunta)=>{sub=sub||pick(Object.keys(SIT));const s=SIT[sub]();
-  return escribe(p(s.en)+p(pregunta?s.pr:'¿Vale esa solución en el problema? Explícalo.'),s.si?'Sí':'No','<p><b>'+(s.si?'Sí':'No')+'.</b> '+s.por+'</p>',['«Sí» o «no», igual que en el modelo','El porqué, explicado con la situación'],{sub})};
+  return escribe(p(s.en)+p(pregunta?s.pr:s.duda||'¿Vale esa solución en el problema? Explícalo.'),s.si?'Sí':'No','<p><b>'+(s.si?'Sí':'No')+'.</b> '+s.por+'</p>',['«Sí» o «no», igual que en el modelo','El porqué, explicado con la situación'],{sub})};
 
 /* ---- valores reservados: solo se guarda la huella [longitud, hash de 16 bits] ---- */
 const HU=[[5,30629],[6,58668],[9,2013],[9,11381],[9,18502],[9,34878],[9,58629],[10,10557],[10,42128],[10,56172],[10,61821],[11,26832],[11,35496],[11,62557],[12,21629],[17,9392],[18,7842]];
@@ -219,7 +220,7 @@ const h16=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=
 const HS=new Set(HU.map(x=>x[0]+':'+x[1])),LN=[...new Set(HU.map(x=>x[0]))];
 function reservado(s){const n=norm(s);for(const L of LN)for(let i=0;i+L<=n.length;i++){
     if(i&&/[\d^,]/.test(n[i-1]))continue;if(/[\dx^]/.test(n[i+L]||''))continue;if(HS.has(L+':'+h16(n.substr(i,L))))return true}return false}
-const textos=it=>[it.q(),it.solTxt,String(it.sol)].concat(it.ops||[],it.opM||[],it.pasos,it.errs.map(e=>String(e.v))).filter(x=>x!=null);
+const textos=it=>[it.q(),it.solTxt,String(it.sol),it.modelo].concat(it.ops||[],it.opM||[],it.pasos,it.errs.map(e=>String(e.v))).filter(x=>x!=null);
 function dibuja(id,a,b){for(let i=0;i<300;i++){const it=G[id](a,b);if(!textos(it).some(reservado))return it}throw new Error('banco UD5: sin ejercicio libre en '+id)}
 window.UD5BANCO={G,dibuja,textos,reservado,PL};
 
@@ -261,7 +262,7 @@ if(H.simulacro)H.simulacro({simGen,simAps,simEstructura:EST,simTot:46,simNota1:t
   simCorto:'<b>Simulacro de 45 minutos</b> con 7 ejercicios y 17 apartados. Cada vez salen números distintos. Eliges nivel: Con ayudas, Tipo examen o Reto.',
   simNiveles:{1:{nom:'Con ayudas',desc:'Una pista 💡 en cada apartado y números más sencillos.'},2:{nom:'Tipo examen',desc:'7 ejercicios sin ayudas, con nota sobre 10.'},3:{nom:'Reto',desc:'Más difícil a propósito: soluciones negativas, denominadores más grandes y la incógnita la eliges tú.'},
     sube:'Vas bien: ya puedes probar el nivel Tipo examen, sin pistas.',repite:'Repite el simulacro fijándote en tus fallos.',practica:'Practica por tipo los ejercicios que has fallado y vuelve a intentarlo.',
-    aReto:'Buen resultado. ¿Quieres probar el Reto? Es más difícil a propósito.',avisoReto:'El Reto es más difícil a propósito: úsalo para ver qué te falta.',sinNota:'Nota con ayudas: sirve para practicar con apoyo, no para saber cómo irías sin él.'},
+    aReto:'Buen resultado. ¿Quieres probar el Reto? Es más difícil a propósito.',avisoReto:'El Reto es más difícil a propósito: úsalo para ver qué te falta.',aviso:'Si dudas, empieza por Con ayudas.',sinNota:'Nota con ayudas: sirve para practicar con apoyo, no para saber cómo irías sin él.'},
   simDesc:'7 ejercicios y 17 apartados. 45 minutos.',
   simIntro:'<ul class="uso"><li>Haz las operaciones en el cuaderno, <b>sin apuntes</b> y con calculadora.</li><li>Puedes escribir cada respuesta <b>sobre la marcha o al final</b>, como prefieras. Se guardan solas.</li><li>Cuando termines, o se acabe el tiempo, pulsa «He terminado»: se para el reloj y puedes completar lo que falte.</li><li>Las explicaciones las comparas con una respuesta modelo y marcas lo que has puesto.</li><li>El reloj sigue aunque cambies de pantalla. Al llegar a 0 te avisa, pero puedes seguir: se anota el tiempo extra.</li></ul>',
   simAviso:'La nota es orientativa y no se registra: las explicaciones las marcas tú.'});

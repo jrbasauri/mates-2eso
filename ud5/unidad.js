@@ -80,7 +80,7 @@ U5.bisagra=o=>{const opc=o.opc,p=Object.assign({solo:1,parte:1,titulo:'Pregunta 
 /* ---------- «Ahora tú»: ejercicios = ['3x-5 = 10', …] (o html si o.html); sols = ['x = 5', …] salen en la segunda pulsación ---------- */
 U5.tu=o=>{const E=o.ejercicios,S=o.sols,p=Object.assign({solo:1,parte:1,titulo:'Ahora tú',min:8,rev:[''],
     cuerpo:r=>U5.preg(o.enun||'Resuelve en tu cuaderno y comprueba.')+'<ol class="u5-tu" type="a">'+E.map((e,k)=>'<li><span class="u5-enun">'+(o.html?e:m(e))+'</span>'+
-      (S?U5.si_(r>=1,'<span class="u5-sol">'+S[k]+'</span>'):'')+'</li>').join('')+'</ol>'},o);
+      (S?U5.si_(r>=1,'<span class="u5-sep"></span><span class="u5-sol">'+S[k]+'</span>'):'')+'</li>').join('')+'</ol>'},o);
   ['ejercicios','sols','enun','html'].forEach(k=>delete p[k]);return p};
 
 /* ---------- Portada de bloque: índice de la unidad, copias y deberes del libro ---------- */

@@ -44,7 +44,7 @@ const REGLA=r=>'<div class="b3-regla"><div class="card"><p class="muted">Con tod
 const COLS=(r)=>'<div class="b3-semanas" role="img" aria-label="Ahorro de Nora y de Hugo por semanas">'+[0,1,2,3,4,5,6].map(s=>{const ver=s===0||(r>=1&&s<=2),
     c=(v,cl)=>'<div class="b3-col '+cl+'"><span>'+v+' €</span><i style="height:'+(v*.22).toFixed(2)+'rem"></i></div>';
     return'<div class="b3-sem"><div class="b3-par">'+(ver?c(20+3*s,'nora')+c(4+7*s,'hugo'):'')+'</div><b>'+s+'</b></div>'}).join('')+'</div>'+
-  '<p class="b3-leyenda"><span class="nora">Nora (lisa): 20 € y 3 € más cada semana</span><span class="hugo">Hugo (rayada): 4 € y 7 € más cada semana</span></p>';
+  '<p class="b3-leyenda"><span class="nora">Nora (lisa): 20 € y 3 € más cada semana</span><span class="hugo">Hugo (rayada): 4 € y 7 € más cada semana</span></p>';
 
 /* Error de Bruno: los dos términos movidos se marcan */
 const MAL=r=>{const x=h=>r>=1?'<span class="b3-marca">'+h+'</span><span class="u5-no">✗</span>':h;
@@ -109,7 +109,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3: Ecuaciones de primer grado',etqCopia:'Al cuad
    nota:NOTA}),
 
   {id:'b3-abre2',sub:'3.2',ep:'3.2',parte:1,kick:K2,titulo:'¿Cuándo tendrán lo mismo?',min:4,solo:1,
-   g:['Que apuesten por una semana y la escriban.','Cada semana, 4 € menos de diferencia. Alguno lo resolverá así: perfecto.',
+   g:['Que apuesten por una semana y la escriban.','Cada semana, 4 € menos de diferencia. Alguno lo resolverá así: perfecto.',
       'Ahora hay x en los dos miembros. ¿Cómo se despeja? No lo resuelvas todavía.'],
    cuerpo:r=>PR('¿En qué semana tendrán lo mismo Nora y Hugo?')+COLS(r)+
      hid(r>=2,'<p class="xl b3-rot">Con x semanas: '+m('20+3x = 4+7x',{col:true})+'</p>'),
@@ -118,13 +118,13 @@ UDH.bloque({id:'b3',etq:'Bloque 3: Ecuaciones de primer grado',etqCopia:'Al cuad
 
   U5.cadena({id:'b3-dos',sub:'3.2',ep:'3.2',marca:'3.2.1',kick:K2,titulo:'Las x a un lado, los números al otro',min:5,cmin:3,cuad:CUAD2,
    pasos:[['7x-4 = 3x+20'],['7x-3x = 20+4','− 3x y + 4 en los dos'],['4x = 24','reduzco'],['x = 24/4',': 4 en los dos'],['x = 6','calculo']],
-   concl:comp(m('7 · 6 - 4 = 38 = 3 · 6 + 20'))+'<br>38 = 38',
+   concl:comp(m('7 · 6 - 4 = 38 = 3 · 6 + 20')),
    g:['Dos movimientos: resto 3x en los dos y sumo 4 en los dos. Lo que no se mueve no cambia de signo.','Se comprueba en la primera línea, no en la última.','Al cuaderno, tres minutos.'],
    nota:NOTA}),
 
   U5.cadena({id:'b3-ej3',sub:'3.2',ep:'3.2',kick:K2,titulo:'La semana de Nora y Hugo',min:3,
    pasos:[['20+3x = 4+7x'],['20-4 = 7x-3x','− 3x y − 4 en los dos'],['16 = 4x','reduzco'],['x = 4',': 4 en los dos']],
-   concl:'En la semana 4, los dos tienen 32 €.<br>'+comp(m('20+3 · 4 = 32 = 4+7 · 4')),
+   concl:'En la semana 4, los dos tienen 32 €.<br>'+comp(m('20+3 · 4 = 32 = 4+7 · 4')),
    g:['Aquí conviene dejar las x a la derecha: hay más y no salen negativos.','Vuelve a la apuesta de cada uno.'],
    nota:NOTA}),
 

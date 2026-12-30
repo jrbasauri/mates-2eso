@@ -9,7 +9,7 @@ const V='Verificado: cuentas con código.';
 const o_=' &nbsp;o&nbsp; ';
 
 const CUAD1=CP(COP1,[['Despejo x²'],['Si es positivo, x = ± su raíz'],['Si es negativo, no tiene solución']],
-  F5.recta(-8,8,[-7,7])+'<p>'+m('2x^2-98 = 0')+'</p><p>'+m('x^2 = 49')+'</p><p>'+m('x = ±7')+'</p>');
+  '<div class="b4b-rec">'+F5.recta(-8,8,[-7,7])+'</div><p>'+m('2x^2-98 = 0')+'</p><p>'+m('x^2 = 49')+'</p><p>'+m('x = ±7')+'</p>');
 const CUAD2=CP(COP2,[['Todo a un miembro'],['Saco factor común la x'],['Igualo a 0 cada factor']],
   F5.cajas('3x','x + 4',2)+'<p>'+m('3x^2+12x = 0')+'</p><p>'+m('3x(x+4) = 0')+'</p><p>'+m('x = 0')+' o '+m('x = -4')+'</p>');
 
@@ -61,7 +61,7 @@ UDH.bloque({id:'b4b',etq:'Bloque 4b: Segundo grado incompletas',etqCopia:'Al cua
   {id:'b4b-error',sub:'4.2',ep:'4.2',parte:1,kick:K,titulo:'El atajo de Bruno',min:3,solo:1,
    g:['Que comprueben el 8: funciona. ¿Entonces?','No se puede dividir entre algo que quizá sea 0.','Nunca se tacha la x: se lleva todo a un lado.'],
    cuerpo:r=>PR('El 8 está bien. ¿Qué falla?')+'<div class="u5-cadenas"><div><p><b>Bruno</b></p>'+
-     F5.lineas([['x^2 = 8x'],['x = 8','divido entre x']],{mal:r>=1?1:null})+
+     F5.lineas([['x^2 = 8x'],['x = 8','divido entre x']],{mal:null})+
      hid(r>=1,'<p class="xl u5-ln">'+U5.no('x podría ser 0')+'</p>')+'</div><div>'+
      hid(r>=2,'<p><b>Sin perder ninguna</b> '+U5.si('')+'</p>'+F5.lineas([['x^2 = 8x'],['x^2-8x = 0','− 8x en los dos'],['x(x-8) = 0','factor común'],['x = 0','primera caja'],['x = 8','x − 8 = 0']]))+'</div></div>',
    rev:['',''],
