@@ -1,0 +1,35 @@
+/* UD5 · bloque 4 */
+.b4-a{color:var(--ca)}.b4-b{color:var(--cb)}.b4-c{color:var(--cc)}
+.b4-centro{text-align:center}
+.b4-cuadr,.pant svg.b4-cuadr{display:block;width:100%!important;max-width:17rem;height:auto;margin:0 auto}
+.b4-cuadr rect{fill:var(--surface);stroke:currentColor;stroke-width:3}
+.b4-cuadr text{font-size:28px;font-weight:700;fill:currentColor;text-anchor:middle}
+.b4-cuadr.tenue{opacity:.4}
+.b4-abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:1rem 2rem;align-items:center}
+.b4-pm{display:flex;justify-content:center;align-items:flex-start;gap:.6rem;font-size:2rem}
+.b4-nota{display:inline-flex;flex-direction:column;align-items:center}
+.b4-nota small{font-size:1rem;text-align:center;line-height:1.2}
+.b4-huecos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 2rem;margin:.6rem 0;font-size:2rem;font-weight:700}
+.b4-hueco>span{display:inline-block;min-width:3rem;text-align:center;border:3px solid currentColor;border-radius:.4rem;padding:0 .3rem}
+.b4-form{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 3rem;align-items:center;font-size:1.5rem}
+.b4-form>div:last-child{max-width:100%}
+.b4-form>div:first-child{display:grid;gap:.8rem;justify-content:center}
+.b4-caminos{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;font-size:1.5rem}
+.b4-caminos .card{margin:.3rem 0;padding:.4rem 1rem}
+.b4-oc{visibility:hidden}.b4-act{font-weight:700}
+.b4-ya,.b4-ya b{color:var(--muted)}
+.b4-mal{display:inline-block;border:3px solid var(--no);border-radius:.4rem;padding:0 .3rem;color:var(--no);font-weight:700}
+.b4-quien{text-align:center;margin:.2rem 0}
+.b4-bien{text-align:center}.b4-bien p{margin:.2rem 0}
+.b4-peq{font-size:1.1rem}
+.b4-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;text-align:center}
+.b4-tres .card{margin:0;padding:.4rem .8rem}.b4-tres p{margin:.2rem 0}
+.b4-una{width:100%;max-width:36rem;margin:0 auto}
+.b4-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;text-align:center}
+.b4-mini>div{width:14rem;max-width:100%;flex:0 0 auto}
+.b4-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;text-align:center}
+.b4-dos .card{margin:0;padding:.4rem .8rem}.b4-dos p{margin:.2rem 0}.b4-dos .u5-recta text{font-size:36px}
+.b4-mini small{display:block;line-height:1.1}.b4-mini .u5-recta{margin-top:-.5rem}
+.b4-tres .u5-recta text,.b4-mini .u5-recta text{font-size:40px}
+.b4-sol{display:inline-block}
+@media (max-width:640px){.b4-abre,.b4-tres,.b4-dos{grid-template-columns:1fr}.b4-form,.b4-caminos{font-size:1.2rem}.b4-pm,.b4-huecos{font-size:1.5rem}}
