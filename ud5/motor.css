@@ -989,3 +989,4 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 
 /* un hueco de pantalla sin contenido no ocupa sitio */
 .rev:empty{display:none}
+.cj-ecu .cj-eq{width:100%;max-width:22em}

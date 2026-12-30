@@ -167,6 +167,7 @@ G.desordenada=()=>{let r,s,P,q,t,i=0;do{r=nz(-6,8);s=nz(-6,8);q=nz(-6,6);P=q-(r+
 /* ---------- problemas: 12 plantillas. Cada una: texto, incógnita, ecuación, pregunta y valor pedido ---------- */
 const NOM=()=>shuf(['Nora','Hugo','Alma','Bruno']);
 const VECES={2:'el doble de',3:'el triple de',4:'el cuádruple de',5:'cinco veces el número de'};
+const llama=x=>('Llama x a '+x).replace(' a el ',' al ');
 const PL={
  1:()=>{const s=ent(3,14),d=ent(1,6),M=ent(2,5),n=ent(2,5),t=M*(s+d)+n*s;return{s,en:'Una libreta cuesta '+d+' € más que un bolígrafo. '+M+' libretas y '+n+' bolígrafos cuestan '+t+' €.',x:'el precio de un bolígrafo',ec:M+'(x+'+d+')+'+n+'x = '+t,pr:'¿Cuánto cuesta una libreta?',v:s+d,mal:[[M+'x+'+d+'+'+n+'x',0]],u:'€'}},
  2:()=>{const s=ent(5,20),d=ent(2,9),t=2*s+d;return{s,en:'Dos hermanas se llevan '+d+' años y entre las dos suman '+t+' años.',x:'la edad de la menor',ec:'x+(x+'+d+') = '+t,pr:'¿Cuántos años tiene la mayor?',v:s+d,u:'años'}},
@@ -182,8 +183,8 @@ const PL={
  12:()=>{const P=pick([10,20,25,40,50]),s=20*ent(2,15),q=s-P*s/100;return{s,en:'Tras una rebaja del '+P+' %, unas zapatillas cuestan '+q+' €.',x:'el precio antes de la rebaja',ec:'x-('+P+'/100)x = '+q,pr:'¿Cuánto se ha rebajado, en euros?',v:s-q,u:'€'}}
 };
 const pl=k=>PL[k||pick(Object.keys(PL))]();
-G.plantea=(sub,sinx)=>{const d=pl(sub);return ecu(p(d.en)+p(sinx?'Elige tú qué es la x y escribe la ecuación. No la resuelvas.':'Llama x a '+d.x+'. Escribe la ecuación, sin resolverla.'),d.ec,[['la incógnita','<span>x es '+d.x+'</span>'],['ecuación',d.ec]],{t:d.en})};
-G.problema=(sub,ayuda)=>{const d=pl(sub),it=num(p(d.en)+p(d.pr)+(ayuda?p('Llama x a '+d.x+'.'):''),d.v,d.v!==d.s?[[d.s,'Ese es el valor de x ('+d.x+'), pero te preguntan otra cantidad.']]:[],
+G.plantea=(sub,sinx)=>{const d=pl(sub);return ecu(p(d.en)+p(sinx?'Elige tú qué es la x y escribe la ecuación. No la resuelvas.':llama(d.x)+'. Escribe la ecuación, sin resolverla.'),d.ec,[['la incógnita','<span>x es '+d.x+'</span>'],['ecuación',d.ec]],{t:d.en})};
+G.problema=(sub,ayuda)=>{const d=pl(sub),it=num(p(d.en)+p(d.pr)+(ayuda?p(llama(d.x)+'.'):''),d.v,d.v!==d.s?[[d.s,'Ese es el valor de x ('+d.x+'), pero te preguntan otra cantidad.']]:[],
   [['x es','<span>'+d.x+'</span>'],['ecuación',d.ec],['resuelvo','x = '+d.s],['respuesta','<b>'+d.v+(d.u?' '+d.u:'')+'</b>']],{t:d.en});it.unit=d.u;return it};
 
 /* ---------- encuentra el error ---------- */

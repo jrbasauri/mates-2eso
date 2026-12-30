@@ -7,10 +7,25 @@ const $=(s,r)=>(r||document).querySelector(s);
 
 /* ---------- datos del modo: tipo → [nivel 1-3, segundos de resolver, segundos de corregir] [VERIFICAR con clase real] ---------- */
 const TIPOS={
- 'clasif':[1,45,20],'grado':[1,30,15],'comprueba':[1,75,30],'unpaso':[1,45,20],'dosmiembros':[1,90,35],'metodo':[1,40,20],'factores':[1,60,25],
- 'parentesis':[2,120,40],'cuantas':[2,90,35],'discriminante':[2,75,30],'completa':[2,150,50],'incompleta':[2,90,35],'plantea':[2,90,35],'error':[2,120,45],'sentido':[2,90,40],
- 'denominadores':[3,150,50],'desordenada':[3,180,55],'problema':[3,180,50]};
-const NUCLEO=[['comprueba','unpaso','dosmiembros'],['grado','unpaso','parentesis']];
+ 'clasif':[1,45,20],
+ 'grado':[1,45,20],
+ 'comprueba':[1,60,25],
+ 'unpaso':[1,40,20],
+ 'dosmiembros':[1,75,30],
+ 'cuantas':[2,75,30],
+ 'discriminante':[2,75,30],
+ 'metodo':[2,40,20],
+ 'factores':[2,60,25],
+ 'incompleta':[2,90,30],
+ 'parentesis':[2,110,40],
+ 'plantea':[2,90,35],
+ 'error':[2,120,45],
+ 'sentido':[2,90,40],
+ 'denominadores':[3,150,45],
+ 'completa':[3,150,45],
+ 'desordenada':[3,180,50],
+ 'problema':[3,180,50]};
+const NUCLEO=[['comprueba','unpaso','dosmiembros'],['parentesis','incompleta','plantea']];
 const RONDAS=[[1,1,1,2],[1,2,1,3],[1,2,2,3],[2,2,3,3],[2,3,3,3]];
 const DURS=[15,30,45,60];
 const EXTRA_RETO=25,MIN_TRAB=120,MAX_RONDAS=12;
