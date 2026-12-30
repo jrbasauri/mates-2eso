@@ -2169,7 +2169,9 @@ function simNota(cur,S,A){
       if(!c){r.est='blanco'}else if(n===c.length){r.est='ok';r.pts=a.max}else{r.est=n?'parte':'mal';r.pts=a.max*n/c.length;r.nota='Te ha faltado: '+a.ex.checks.filter((_,i)=>!c[i]).join('; ')+'.'}r.esc=1}
     else if(a.k==='x'){const v=exLeeX(box,a.ex);r.cor=a.ex.solTxt||(a.ex.kind==='poly'?UDH.A.fmt(a.ex.sol):a.ex.kind==='sols'||a.ex.kind==='ecu'?exShowX(a.ex,a.ex.kind==='sols'?[a.ex.sol.length].concat(a.ex.sol).join(';'):a.ex.sol):a.ex.solTxt);
       if(v===''){r.est='blanco';r.resp=''}else if(v.fmt){r.est='fmt';r.resp='(no válido)';r.nota=v.fmt}
-      else{r.resp=exShowX(a.ex,v);const c=exCheck(a.ex,v);if(c.st==='ok'){r.est='ok';r.pts=a.max}else{r.est='mal';r.nota=c.m||'';r.cod=exCod(c.m)}}}
+      else{r.resp=exShowX(a.ex,v);const c=exCheck(a.ex,v);if(c.st==='ok'){r.est='ok';r.pts=a.max}else{r.est='mal';r.nota=c.m||'';r.cod=exCod(c.m);
+        /* tablas: cada casilla bien cuenta su parte */
+        const n=c.marcas?c.marcas.filter(Boolean).length:0;if(n){r.est='parte';r.pts=a.max*n/c.marcas.length}}}}
     else{const t0=box.querySelector('input[type=text]').value,vn=exParseNum(t0,a.ex);r.cor=(a.ex.solTxt||String(a.ex.sol))+(a.ex.unit&&!a.ex.solTxt?' '+a.ex.unit:'');
       if(vn===null){r.est='blanco';r.resp=''}else if(Number.isNaN(vn)){r.est='fmt';r.resp='(no válido)'}
       else{r.resp=String(vn).replace('.',',');const c=exCheck(a.ex,vn);if(c.st==='ok'){r.est='ok';r.pts=a.max}else{r.est='mal';r.nota=c.m||'';r.cod=exCod(c.m)}}}
