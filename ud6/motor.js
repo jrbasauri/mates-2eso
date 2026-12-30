@@ -760,6 +760,9 @@ const CAJA={
     if(tipo==='poly')return CAJA.poly();
     if(tipo==='sols')return CAJA.sols(o.id);
     if(tipo==='ecu')return CAJA.ecu();
+    if(tipo==='par')return CAJA.par(o.rot);
+    if(tipo==='casillas')return CAJA.casillas(o.cas);
+    if(tipo==='sis')return CAJA.sis();
     return''},
   bind(root){root.querySelectorAll('[data-cjsgi]').forEach(b=>b.onclick=()=>{const n=b.nextElementSibling,v=n.value.trim().replace(/[−–]/g,'-');
       n.value=v.charAt(0)==='-'?v.slice(1):'-'+v;n.focus();n.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -779,6 +782,8 @@ const CAJA={
     /* UD6: sols → «n;v1;v2» (null si falta algo); ecu → el texto */
     const sl=root.querySelector('[data-sols]');if(sl){const r=$('input[type=radio]:checked',sl),v=[...sl.querySelectorAll('.cj-sol')].map(x=>x.value.trim());
       if(!r)return v.some(x=>x)?null:'';const n=+r.value,u=v.slice(0,n);return u.some(x=>!x)?null:[n].concat(u).join(';')}
+    /* UD6: par, casillas y sis → los textos separados por «;» ('' si no hay nada) */
+    const vs=root.querySelector('[data-varias]');if(vs){const v=[...vs.querySelectorAll('input')].map(x=>x.value.trim().replace(/;/g,' '));return v.some(x=>x)?v.join(';'):''}
     const eq=root.querySelector('.cj-eq');if(eq)return eq.value.trim();
     if(root.querySelector('.opc')){const r=root.querySelector('.opc input:checked');return r?r.value:''}
     const fr=root.querySelector('.cj-frac');
@@ -800,6 +805,7 @@ const DEB={
   check(it,t){
     if(it.tipo==='poly')return UDH.A.check(t,it.sol,it).c||'fmt';
     if(it.tipo==='sols'||it.tipo==='ecu'){const r=it.tipo==='sols'?solsCorrige(solsDe(t),it):window.U6R.ecu(t,it.sol,UDH.A);return r.st==='ok'?'ok':r.st==='fmt'?'fmt':it.tipo+(r.st==='casi'?'casi':'mal')}
+    if(VARIAS(it.tipo)){const r=window.U6R[it.tipo](t,it,UDH.A);return r.st==='ok'?'ok':r.st==='fmt'?'fmt':r.cod}
     if(it.tipo==='num'){const v=DEB.num(t);if(v===null)return'fmt';if(Math.abs(v-it.sol)<1e-9)return'ok';for(const[a,c]of(it.trn||[]))if(Math.abs(v-a)<1e-9)return c;return'mal'}
     if(it.tipo==='opc'){const v=parseInt(t,10);return isNaN(v)?'fmt':v===it.sol?'ok':(it.oc&&it.oc[v])||'mal'}
     /* entre: cualquier fracción estrictamente entre las dos (denominador positivo) */
@@ -832,7 +838,7 @@ const DEB={
     if(it.tipo==='lista'){const x=(String(t).match(/-?\d+/g)||[]).map(Number);if(!x.length)return'fmt';
       const a=[...new Set(x)].sort((p,q)=>p-q),b=[...new Set(it.sol)].sort((p,q)=>p-q);return a.length===b.length&&a.every((v,j)=>v===b[j])?'ok':'mal'}
     return'fmt'},
-  fmt:{sols:'Di cuántas soluciones hay y rellena sus casillas.',ecu:'Escribe una ecuación con un solo signo =.',opc:'Elige una de las opciones.',num:'Escribe solo el número.',frac:'Rellena las dos cajas: el numerador arriba y el denominador abajo.',sino:'Escribe sí o no.',lista:'Escribe los números separados por comas.',
+  fmt:{par:'Rellena las dos casillas: la solución son dos números.',casillas:'Rellena todas las casillas con números.',sis:'Escribe las dos ecuaciones, cada una con un signo =.',sols:'Di cuántas soluciones hay y rellena sus casillas.',ecu:'Escribe una ecuación con un solo signo =.',opc:'Elige una de las opciones.',num:'Escribe solo el número.',frac:'Rellena las dos cajas: el numerador arriba y el denominador abajo.',sino:'Escribe sí o no.',lista:'Escribe los números separados por comas.',
     pot:'Escribe la base en la caja grande y el exponente en la pequeña.',potn:'Rellena las dos cajas: la base y el exponente. Si alguno es negativo, pulsa ± delante de esa caja.',fact:'Escribe cada factor en una caja grande y su exponente en la pequeña. Si no hay exponente, déjala vacía.'},
   /* Respuestas a medio camino: cuentan como intento, pero no como fallo (no llevan al procedimiento) */
   casi:{solscasi:'Falta algo: comprueba cuántas soluciones hay y cada una.',casi:'Es equivalente, pero todavía se puede simplificar más.',
@@ -1068,7 +1074,7 @@ function deberesDia(d){
       const x=e.it[it.id]||(e.it[it.id]={n:0,f:0});if(x.ok)return;
       x.n=(x.n||0)+1;x.u=r;if(d.gen||d.fijo)DT.marca(e,x);
       if(r==='ok'){x.ok=1;if(x.n===1)x.ok1=1}
-      else{if(!x.r){x.r=DEB.limpia(it.tipo==='sols'?v.replace(/;/g,'x'):it.tipo==='ecu'?v.replace(/=/g,'Q').replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z'):it.tipo==='poly'?v.replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z').replace(/²/g,'^2').replace(/³/g,'^3'):v);if(r!=='mal')x.ec=r}if(r==='mal'||r==='otroden'||(it.esc&&r==='casi')||DEB.fallo[r]||(it.msg&&it.msg[r])||(it.tipo==='poly'&&/^pe\d/.test(r))){x.f=(x.f||0)+1;if(x.f>=(it.esc||2))x.p=1}}
+      else{if(!x.r){x.r=DEB.limpia(VARIAS(it.tipo)?v.replace(/;/g,'Y').replace(/=/g,'Q').replace(/\+/g,'p'):it.tipo==='sols'?v.replace(/;/g,'x'):it.tipo==='ecu'?v.replace(/=/g,'Q').replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z'):it.tipo==='poly'?v.replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z').replace(/²/g,'^2').replace(/³/g,'^3'):v);if(r!=='mal')x.ec=r}if(r==='mal'||r==='otroden'||(it.esc&&r==='casi')||DEB.fallo[r]||(it.msg&&it.msg[r])||(it.tipo==='poly'&&/^pe\d/.test(r))){x.f=(x.f||0)+1;if(x.f>=(it.esc||2))x.p=1}}
       toca();LS.set(APP.pre+'deb',EST);pinta(sec,it,x);estado()})});
   $('#deb-volver').onclick=()=>deberes();
   [['#deb-enviar',false],['#deb-parcial',true]].forEach(([sel,par])=>$(sel).addEventListener('click',ev=>{const nom=par?'Empezar entrega parcial':'Empezar entrega';modoP=par;
@@ -1827,7 +1833,7 @@ function exLeeFr(root){
   return[+n,dd]}
 
 /* ---------- Respuestas con forma propia: pot (aⁿ), nc (a·10ⁿ), pm (±n), rr (raíz y resto), opc (elegir una) ---------- */
-const EXK=k=>k==='pot'||k==='nc'||k==='pm'||k==='rr'||k==='opc'||k==='poly'||k==='multi'||k==='sols'||k==='ecu';
+const EXK=k=>k==='pot'||k==='nc'||k==='pm'||k==='rr'||k==='opc'||k==='poly'||k==='multi'||k==='sols'||k==='ecu'||VARIAS(k);
 /* «escribe»: explicación en el cuaderno, respuesta modelo y autocorrección con casillas */
 function escHTML(ex,pract){return'<div class="ud4-esc"><p class="presets"><button type="button" class="btn'+(pract?' pri':'')+'" data-esc-ver>Ya lo he escrito: ver la respuesta modelo</button></p><div class="stack" data-esc hidden><div class="box">'+ex.modelo+'</div><p><b>Compara con tu cuaderno y marca solo lo que has escrito:</b></p>'+ex.checks.map((c,i)=>'<label class="ud4-chk"><input type="checkbox" data-chk="'+i+'"><span>'+c+'</span></label>').join('')+(pract?'<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p>':'')+'</div></div>'}
 function escBind(root){root.querySelectorAll('[data-esc-ver]').forEach(b=>b.onclick=()=>{const w=b.closest('.ud4-esc');$('[data-esc]',w).hidden=false;b.parentNode.hidden=true})}
@@ -1838,6 +1844,15 @@ const exNorm=t=>String(t==null?'':t).replace(/[−–—]/g,'-').replace(/[  
 function exParseNum(t,ex){let s=exNorm(t).replace(/\s+/g,'').replace(/^\+/,'');if(!s)return null;
   if(ex&&Number.isInteger(ex.sol)&&/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
   s=s.replace(',','.');return/^-?\d+(\.\d+)?$/.test(s)?+s:NaN}
+/* UD6 · «par»: x e y · «casillas»: varios números con rótulo · «sis»: dos ecuaciones */
+function VARIAS(k){return k==='par'||k==='casillas'||k==='sis'}
+const cjNum=rot=>'<span class="cj-val"><span>'+rot+'</span><button type="button" class="btn cj-sg" data-solsg aria-label="Cambiar el signo">±</button><input type="text" class="cj-sol" inputmode="decimal" autocomplete="off" aria-label="'+String(rot).replace(/<[^>]+>/g,'').replace(/"/g,'')+'"></span>';
+CAJA.par=rot=>'<div class="cj-vals" data-varias>'+(rot?rot.map(r=>cjNum(r+':')):['x =','y ='].map(cjNum)).join('')+'</div>';
+CAJA.casillas=cas=>'<div class="cj-vals" data-varias>'+cas.map(c=>cjNum(c.rot)).join('')+'</div>';
+const cjTeclas=()=>'<span class="cj-teclas">'+['x','y','=','+','−','·','/','(',')'].map(k=>'<button type="button" class="btn cj-k" data-ecuk="'+k+'" aria-label="Escribir '+({x:'x',y:'y','=':'igual','+':'más','−':'menos','·':'por','/':'entre','(':'abrir paréntesis',')':'cerrar paréntesis'}[k])+'">'+k+'</button>').join('')+'</span>';
+CAJA.sis=()=>'<div class="cj-sis" data-varias>'+['①','②'].map((n,i)=>'<span class="cj cj-ecu"><span aria-hidden="true">'+n+'</span><input type="text" class="cj-eq" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Ecuación '+(i+1)+'">'+cjTeclas()+'</span>').join('')+'</div>';
+/* marca cada casilla de una tabla: signo además de color */
+CAJA.marca=(root,marcas)=>{if(!marcas)return;root.querySelectorAll('[data-varias] .cj-val').forEach((v,i)=>{const z=v.querySelector('.cj-m')||v.appendChild(document.createElement('b'));z.className='cj-m '+(marcas[i]?'cok':'cno');z.textContent=marcas[i]?'✓':'✗'})};
 /* UD6 · «sols»: primero cuántas soluciones, luego sus casillas. «ecu»: una ecuación escrita */
 let SOLS_N=0;
 CAJA.sols=id=>{const g='sols-'+(id==null?'u':id)+'-'+(++SOLS_N);return'<div class="cj-sols" data-sols><div class="cj-nsol" role="radiogroup" aria-label="Cuántas soluciones">'+
@@ -1856,6 +1871,9 @@ function solsCorrige(a,ex){const r=window.U6R.sols(a,ex.sol);if(r.st==='ok'||r.s
   const e=(ex.errs||[]).find(x=>x.v.length===a.n&&window.U6R.sols(a,x.v).st==='ok');return e?{st:'mal',m:e.m}:r}
 function exRespX(ex,uid){
   if(ex.kind==='sols')return'<div class="cjw"><span>Tu respuesta</span>'+CAJA.sols(uid)+'</div><p class="muted">Primero di cuántas soluciones tiene. Las fracciones se escriben con / (3/4).</p>';
+  if(ex.kind==='par')return'<div class="cjw"><span>Tu solución</span>'+CAJA.par(ex.rot)+'</div>';
+  if(ex.kind==='casillas')return CAJA.casillas(ex.cas);
+  if(ex.kind==='sis')return'<div class="cjw"><span>Tus dos ecuaciones</span>'+CAJA.sis()+'</div><p class="muted">Una en cada casilla, sin resolver.</p>';
   if(ex.kind==='ecu')return'<div class="cjw"><span>Tu ecuación</span>'+CAJA.ecu()+'</div><p class="muted">Escribe la ecuación del enunciado, sin resolverla. La incógnita es x.</p>';
   if(ex.kind==='pot')return'<div class="cjw"><span>Tu respuesta (una sola potencia)</span>'+CAJA.html('potn')+'</div><p class="muted">Escribe la base y el exponente. El botón ± cambia el signo; un exponente sin signo es positivo.</p>';
   if(ex.kind==='nc')return'<label class="exnum">Tu respuesta <input type="text" class="xnc-m" inputmode="decimal" autocomplete="off" aria-label="Número de delante"> · 10<sup><input type="text" class="xnc-e" inputmode="text" autocomplete="off" aria-label="Exponente" style="width:4.5rem;font-size:1.05rem"></sup> '+(ex.unit||'')+'</label>';
@@ -1869,6 +1887,7 @@ function exBindX(root){root.querySelectorAll('[data-xpm]').forEach(b=>b.onclick=
 {const b0=CAJA.bind;CAJA.bind=function(r){b0.call(CAJA,r);exBindX(r);if(CAJA.bindPoly)CAJA.bindPoly(r);solsBind(r)}}
 /* Lee la respuesta: '' si está en blanco, {fmt} si no se entiende, o el valor (pot [b,e] · nc {m,e} · pm {pos,neg,v} · rr [r,s] · opc índice) */
 function exLeeX(root,ex){
+  if(VARIAS(ex.kind)){const t=CAJA.leer(root);if(t==='')return'';const r=window.U6R[ex.kind](t,ex,UDH.A);return r.st==='fmt'?{fmt:r.m}:t}
   if(ex.kind==='sols'||ex.kind==='ecu'){const t=CAJA.leer(root);if(t==='')return'';if(t===null)return{fmt:'Falta algo: di cuántas soluciones hay y rellena sus casillas.'};
     const r=ex.kind==='sols'?solsCorrige(solsDe(t),ex):window.U6R.ecu(t,ex.sol,UDH.A);return r.st==='fmt'?{fmt:r.m}:t}
   if(ex.kind==='multi'){const v=[];let vacios=0,mal='';ex.fields.forEach((f,i)=>{const w=$('[data-f="'+i+'"]',root),t=$(f.kind==='poly'?'.cj-p':'input',w).value.trim();
@@ -1896,6 +1915,10 @@ function exLeeX(root,ex){
   return''}
 /* Cómo se muestra lo que ha escrito (resultado del simulacro) */
 function exShowX(ex,a){
+  if(VARIAS(ex.kind)){const v=String(a).replace(/&/g,'&amp;').replace(/</g,'&lt;').split(';').map(z=>z.replace(/-/g,'−'));
+    if(ex.kind==='sis')return v.join(' ; ');
+    if(ex.kind==='casillas')return v.join(' | ');
+    return ex.rot?ex.rot[0]+': '+v[0]+', '+ex.rot[1]+': '+v[1]:'x = '+v[0]+', y = '+v[1]}
   if(ex.kind==='sols'){const s=solsDe(a);return s.n===0?'ninguna solución':s.v.map(v=>'x = '+v.replace('-','−')).join(' y ')}
   if(ex.kind==='ecu')return String(a).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/-/g,'−');
   if(ex.kind==='multi')return a.map((v,i)=>ex.fields[i].kind==='poly'?UDH.A.fmt(v):String(v).replace('-','−')).join(' | ');
@@ -1909,6 +1932,7 @@ function exShowX(ex,a){
 const exPow=(b,e)=>Math.pow(b,e);
 function exCheckX(ex,a){
   const nok=ex.noeq;
+  if(VARIAS(ex.kind))return window.U6R[ex.kind](a,ex,UDH.A);
   if(ex.kind==='sols')return solsCorrige(solsDe(a),ex);
   if(ex.kind==='ecu')return window.U6R.ecu(a,ex.sol,UDH.A);
   if(ex.kind==='multi'){let casi=null;for(let i=0;i<ex.fields.length;i++){const f=ex.fields[i],lab=f.lab.replace(/<[^>]+>/g,'');
@@ -1996,6 +2020,7 @@ function exTipo(id){
       else if(ex.kind==='frac'){a=exLeeFr(form);if(a===''){msg('hint','Escribe tu respuesta antes de comprobar.');return}if(a.fmt){msg('hint',a.fmt);return}}
       else{a=exParseNum($('#ex-in').value,ex);if(a===null){msg('hint','Escribe tu respuesta antes de comprobar.');return}if(Number.isNaN(a)){msg('hint','Escribe solo un número.');return}}
       const r=exCheck(ex,a);
+      CAJA.marca(form,r.marcas);
       if(r.st==='ok'){hecho=true;form.querySelectorAll('input,button').forEach(x=>x.disabled=true);
         stats(p=>{p.n++;p.l='ok';if(!vistos&&!ints)exAcierto(p)});
         msg('good','Correcto.'+(ints?'':' A la primera.'));$('.muted',zona).innerHTML=racha()+'. Hazlo en el cuaderno y escribe aquí el resultado.';$('#ex-ver').hidden=false;$('#ex-ver').textContent='Ver cómo se hace';return}
