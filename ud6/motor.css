@@ -956,8 +956,8 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 .u6-v{font-style:italic;font-family:"Cambria Math",Cambria,"Times New Roman",serif}
 .u6-inc{color:var(--inc)}.u6-ind{color:var(--ind)}.u6-y{color:var(--cb)}
 /* sistema de ecuaciones: llave a la izquierda; no se parte */
-.u6-sis{display:inline-flex;align-items:stretch;gap:.45rem;white-space:nowrap;vertical-align:middle;text-align:left}
-.u6-llave{width:.7em;flex:none;align-self:stretch;height:auto;overflow:visible}
+.u6-sis{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:middle;text-align:left;font-size:max(1em,1.5rem);position:relative;padding-left:1.15em}
+.u6-sis>svg.u6-llave{position:absolute;left:0;top:0;width:.7em!important;min-width:0!important;max-width:.7em!important;height:100%!important;margin:0;overflow:visible}
 .u6-llave path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
 .u6-sisg{display:grid;grid-template-columns:auto auto auto;column-gap:.35em;row-gap:.3rem;align-items:center;padding:.15rem 0}
 .u6-sisg.num{grid-template-columns:auto auto auto auto}
