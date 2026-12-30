@@ -971,7 +971,7 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 .u5-tu .u5-sol{margin-left:1.4rem;font-weight:700}
 @media (max-width:640px){
   .u5-lineas{grid-template-columns:auto auto auto;font-size:1.2rem;column-gap:.35rem}
-  .u5-et{grid-column:1/-1;text-align:left;padding:0;margin-top:.35rem}
+  .u5-et{grid-column:1/-1;font-size:1rem;text-align:left;padding:0;margin-top:.35rem}
   .u5-cadenas,.u5-concl,.u5-tu{font-size:1.2rem}
 }
 /* UD5 · bloque 1: máquinas y tiras */
