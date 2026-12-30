@@ -117,8 +117,8 @@ const comps=(c,v)=>U6.si_(v,'<p class="u6-comp">'+c.map(x=>U6.si(m(x))).join(' <
 U6.res=o=>{const n=o.pasos.length,p=Object.assign({solo:1,parte:1},o,{
     ej:[{q:sis(o.sist),pasos:o.pasos.map(x=>x[1]||'')}],ejHasta:0,rev:[''],
     cuerpo:(r,st)=>{const v=r>=1?n:(st?st.n[0]:0);
-      return(o.preg?U6.preg(o.preg):'')+'<div class="u6-res"><div class="u6-fijo">'+sis(o.sist)+'</div><div class="u6-cad" data-ek="0">'+cadena(o.pasos,v)+'</div></div>'+
+      return(o.preg?(o.preg.length>90?'<p class="u6-largo">'+o.preg+'</p>':U6.preg(o.preg)):'')+'<div class="u6-res"><div class="u6-fijo">'+sis(o.sist)+(o.fig?'<div>'+o.fig+'</div>':'')+'</div><div class="u6-cad" data-ek="0">'+cadena(o.pasos,v)+'</div></div>'+
         comps(o.comp||[],r>=1)+(o.concl?U6.si_(r>=1,'<p class="box u6-concl">'+o.concl+'</p>'):'')}});
-  ['sist','pasos','comp','concl','preg'].forEach(k=>delete p[k]);return p};
+  ['sist','pasos','comp','concl','preg','fig'].forEach(k=>delete p[k]);return p};
 U6.cad=cadena;U6.comps=comps;U6.s=sis;
 })();

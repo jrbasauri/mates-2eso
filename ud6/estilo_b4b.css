@@ -1,0 +1,4 @@
+.b4b-carteles{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;text-align:center}
+.b4b-cartel p{margin:.2rem 0}
+.b4b-cop{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center}
+.b4b-c{text-align:center}
