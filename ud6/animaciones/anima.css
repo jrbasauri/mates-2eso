@@ -1,0 +1,27 @@
+/* UD6: animaciones y juegos. Colores, de motor.css. */
+/* raya de fracción tan larga como lo más ancho de las dos partes (la fórmula de segundo grado) */
+.u6-m .fr>span+span{align-self:stretch;text-align:center}
+.u6-an,.u6-juego{display:grid;gap:.75rem}
+.u6-an.anda [data-fin]{visibility:hidden}
+.u6-lado{display:grid}.u6-lado>*{grid-area:1/1}.u6-lado>.u6-aviso{align-self:end}
+.u6-dos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;align-items:center}
+.u6-juego .u6-dos{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.u6-esc svg{display:block;width:100%;height:auto}.u6-esc.ancha{max-width:52rem;width:100%;margin:0 auto}
+.u6-juego .u6-esc>.u6-pie{min-height:0}
+.u6-pie{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;font-size:.85rem;min-height:2.6rem;margin:0}
+.u6-pie .btn{font-size:1rem}
+.u6-an .u6-lineas{font-size:1.9rem}
+.u6-an .u6-et{font-size:1rem}
+.pbody:has(.u6-an) .rev:empty{display:none}
+.u6-aviso{font-size:1.5rem;text-align:center;margin:0}
+.u6-juego .btn{min-height:2.6rem;font-size:1.05rem}.u6-juego .btn[aria-pressed=true]:disabled{opacity:1}
+.u6-juego .btn.pri .u6-m{color:inherit}
+.u6-panel{display:grid;gap:.4rem}.u6-tit{font-weight:700;font-size:1.2rem;margin:.2rem 0 0}
+.u6-msg{min-height:7.4rem;font-size:1.2rem}.u6-msg p{margin:0 0 .4rem}
+.u6-marca{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:0;border-top:1px solid var(--line);padding-top:.35rem}
+.u6-izd{display:grid;gap:.75rem;justify-items:start;align-content:start}
+@media (max-width:640px){
+  .u6-juego .btn,.u6-pie .btn{min-height:44px;min-width:44px}
+  .pbody:has(.u6-juego)>*{zoom:1!important}.u6-juego .u6-dos{display:block}.u6-juego .u6-esc{position:sticky;top:0;z-index:1;background:var(--bg)}
+  .u6-juego .btn{padding:.3rem .55rem;font-size:1rem}.u6-msg{min-height:6.2rem;font-size:1rem}
+}
