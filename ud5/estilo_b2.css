@@ -1,0 +1,14 @@
+/* UD5 · bloque 2 */
+.b2-piezas{display:block;width:100%;max-width:46rem;margin:0 auto}
+.b2-une{display:block;width:100%;max-width:42rem;margin:0 auto}
+.b2-tarj{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.b2-cajas{display:flex;gap:1rem;align-items:center;justify-content:center;text-align:center;flex-wrap:wrap}
+.b2-cajas .card{min-width:10rem}
+.b2-igq{font-size:2rem}
+.b2-prueba{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:center}
+.b2-tabla{font-size:1.2rem}.b2-tabla td,.b2-tabla th{white-space:nowrap}
+.b2-tabla tr.si{background:var(--ok-bg)}
+.b2-lado{text-align:center;max-width:24rem}
+.b2-diana{width:7rem;height:7rem}
+@media (max-width:640px){.b2-tabla{font-size:1rem}}
+.ej .b2-piezas{max-width:26rem}
