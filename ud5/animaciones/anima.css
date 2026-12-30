@@ -39,7 +39,7 @@ svg.u5-bal,svg.u5-recta{width:100%;height:auto;overflow:visible}
 .u5-marca{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:0;border-top:1px solid var(--line);padding-top:.35rem}
 .u5-hist .u5-lineas{font-size:1.35rem}
 .u5-izd{display:grid;gap:.75rem;justify-items:start;align-content:start}
-@media (min-width:900px){.u5-juego.dos{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem}}.u5-juego.dos .u5-ecg{font-size:2.2rem}
+@media (min-width:900px){.u5-juego.dos:has(>.u5-izd+.u5-izd){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem}}.u5-juego.dos .u5-ecg{font-size:2.2rem}
 .u5-comp{display:grid;grid-template-columns:repeat(2,auto);gap:1rem;align-items:start}
 .u5-res{margin:.35rem 0 0;padding-left:1.6rem;display:grid;gap:.45rem;font-size:1.2rem}
 @media (max-width:640px){
