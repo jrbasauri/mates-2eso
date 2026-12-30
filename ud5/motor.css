@@ -985,3 +985,4 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 .u5-tira.uno{background:var(--inc)}.u5-tira.dos{background:var(--ind)}
 .u5-val{font-size:.85rem}.u5-rot{font-weight:700;font-size:1.2rem}
 @media (max-width:640px){.u5-tres{grid-template-columns:1fr}}
+.sim-txt{display:flex;flex-direction:column;gap:.35rem;color:var(--muted)}.sim-txt textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:.45rem;padding:.4rem .6rem;width:100%;box-sizing:border-box;resize:vertical}
