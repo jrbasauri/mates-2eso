@@ -25,9 +25,12 @@ const dice=q=>[q.x?q.x+(q.x===1?' bolsa':' bolsas'):'',q.n?q.n+(q.n===1?' canica
 const svg=(E,alt)=>'<svg class="u5-bal" viewBox="-300 66 600 264" role="img" aria-label="'+alt+'">'+pinta(E)+'</svg>';
 const ang=i=>i==='der'?ALA:i==='izq'?-ALA:0;
 const F5=window.F5=window.F5||{};
-F5.balanza=o=>{const q=o.quita||{},pz=l=>{const L=sitio(o[l]),n=q[l]||0;return L.map((p,i)=>i>=L.length-n?Object.assign(p,{f:1}):p)};
-  return svg({th:ang(o.inclina),izq:pz('izq'),der:pz('der'),rot:{izq:q.izq?'− '+q.izq:'',der:q.der?'− '+q.der:''}},
-    'Balanza. Izquierda: '+dice(o.izq)+'. Derecha: '+dice(o.der)+'. '+(o.inclina?'Cae a la '+(o.inclina==='der'?'derecha':'izquierda'):'En equilibrio')+(q.izq||q.der?'. Se quitan '+(q.izq||0)+' canicas de la izquierda y '+(q.der||0)+' de la derecha':'')+'.')};
+/* quita: cuántas canicas (número) o {x,n} */
+F5.balanza=o=>{const Q=l=>{const v=(o.quita||{})[l]||0;return typeof v==='number'?{x:0,n:v}:{x:v.x||0,n:v.n||0}},q={izq:Q('izq'),der:Q('der')};
+  const pz=l=>{const P=o[l],nx=P.x||0;return sitio({x:nx,n:P.n||0}).map((p,i)=>(p.k==='x'?i>=nx-q[l].x:i-nx>=(P.n||0)-q[l].n)?Object.assign(p,{f:1}):p)};
+  const rot=l=>q[l].x||q[l].n?'− '+[q[l].x?(q[l].x>1?q[l].x:'')+'x':'',q[l].n||''].filter(Boolean).join(' − '):'';
+  return svg({th:ang(o.inclina),izq:pz('izq'),der:pz('der'),rot:{izq:rot('izq'),der:rot('der')}},
+    'Balanza. Izquierda: '+dice(o.izq)+'. Derecha: '+dice(o.der)+'. '+(o.inclina?'Cae a la '+(o.inclina==='der'?'derecha':'izquierda'):'En equilibrio')+(rot('izq')||rot('der')?'. Se quita de la izquierda: '+dice(q.izq)+'; de la derecha: '+dice(q.der):'')+'.')};
 
 /* Movimiento */
 const B=3.2,W=9;
@@ -53,7 +56,7 @@ U5.anima['b3-balanza']={dur:[0,2.2,3,2.8],
     U5.bal.pon(el,E)},
   fin(el,r){const F=FIN[r];U5.bal.pon(el,{th:ang(F.inclina),izq:sitio(F.izq),der:sitio(F.der)})}};
 U5.ANIM['b3-balanza']=r=>{U5.arranca();const v=U5.si_;
-  return'<div class="u5-an" data-an="b3-balanza" data-r="'+r+'">'+U5.preg('¿Qué quitarías para saber cuánto pesa una bolsa?')+
+  return'<div class="u5-an" data-an="b3-balanza" data-r="'+r+'">'+U5.preg('¿Qué quitarías para saberlo?')+
    '<div class="u5-dos"><div class="u5-esc">'+F5.balanza(FIN[r])+'<p class="u5-pie"><span class="muted">El ángulo no está a escala.</span>'+U5.repetir(r)+'</p></div>'+
    '<div class="u5-lado">'+F5.lineas([['2x+3 = 11',''],['2x = 8','− 3 en los dos'],['x = 4','la mitad de cada uno']],{n:r<2?1:r,col:1})+
    '<p class="u5-aviso" data-fin>'+v(r===1,U5.m('2x',{col:1})+' ≠ '+U5.m('11',{col:1})+' &nbsp;'+U5.no('Ya no vale'))+'</p></div></div></div>'};
