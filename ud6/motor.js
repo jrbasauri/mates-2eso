@@ -1915,7 +1915,7 @@ function exLeeX(root,ex){
   return''}
 /* Cómo se muestra lo que ha escrito (resultado del simulacro) */
 function exShowX(ex,a){
-  if(VARIAS(ex.kind)){const v=String(a).replace(/&/g,'&amp;').replace(/</g,'&lt;').split(';').map(z=>z.replace(/-/g,'−'));
+  if(VARIAS(ex.kind)){const v=String(a).split(';').map(z=>z.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/-/g,'−'));
     if(ex.kind==='sis')return v.join(' ; ');
     if(ex.kind==='casillas')return v.join(' | ');
     return ex.rot?ex.rot[0]+': '+v[0]+', '+ex.rot[1]+': '+v[1]:'x = '+v[0]+', y = '+v[1]}
