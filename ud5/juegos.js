@@ -69,12 +69,12 @@ const pol=(a,b,c)=>cf(a,'x^2')+(b?(b>0?'+':'')+cf(b,'x'):'')+(c?sg(c):'');
 const sol=L=>L.length?L.map(v=>m('x = '+v)).join(' &nbsp;o&nbsp; '):'<b>No tiene solución.</b>';
 /* La fórmula, en líneas. pre: lo que hay que escribir antes */
 function formula(a,b,c,S,pre){const D=b*b-4*a*c,r=Math.sqrt(D),L=(pre||[]).map(x=>m(x));
-  L.push('<span class="u5-m">'+['a = '+a,'b = '+b,'c = '+c].join(', ').replace(/-/g,'−')+'</span>');
+  L.push('<span class="u5-m">'+[['a',a],['b',b],['c',c]].map(z=>'<b style="color:var(--c'+z[0]+')">'+z[0]+' = '+String(z[1]).replace('-','−')+'</b>').join(', ')+'</span>');
   L.push(m('x = ('+(-b||0)+'±√('+par(b)+'^2-4·'+a+'·'+par(c)+'))/(2·'+a+')'));
   L.push(m('x = ('+(-b||0)+'±√('+D+'))/'+2*a));
   if(D>0)L.push(m('x = ('+(-b||0)+'±'+r+')/'+2*a));
   L.push(D<0?'La raíz de un negativo no existe. '+sol([]):sol(S));return L}
-const NOP={cero:'No es un producto igual a 0.',x2:'Hay un término con x: no puedes despejar x².',comun:'El número no lleva x: no hay factor común.'};
+const NOP={cero:'No es un producto igual a 0.',x2:'Hay un término con x: no puedes despejar x².',comun:'El número no lleva x: no puedes sacar la x factor común.'};
 /* Las diez. [tipo, enunciado, a, b, c, soluciones, líneas del camino corto, lo que va antes de la fórmula] */
 const DIEZ=[
  ['x2','3x^2-75 = 0',3,0,-75,[5,-5],['3x^2 = 75','x^2 = 25']],
@@ -89,7 +89,7 @@ const DIEZ=[
  ['formula','x^2+2x+6 = 0',1,2,6,[]]].map(e=>({tipo:e[0],q:e[1],a:e[2],b:e[3],c:e[4],S:e[5],corto:e[6],pre:e[7]}));
 /* Líneas de un camino, o {no:motivo} si por ahí no se puede */
 function camino(E,k){if(k==='formula')return{L:formula(E.a,E.b,E.c,E.S,E.pre)};
-  if(k!==E.tipo){if(E.tipo==='cero')return{no:k==='x2'?'Al quitar los paréntesis sale un término con x: no puedes despejar x².':'Ya es un producto. Los dos factores no tienen nada en común.'};
+  if(k!==E.tipo){if(E.tipo==='cero')return{no:k==='x2'?'Al quitar los paréntesis sale un término con x: no puedes despejar x².':'Ya es un producto: no hay nada que sacar fuera.'};
     if(E.tipo==='comun'&&k==='cero')return{no:'Todavía no es un producto: antes hay que sacar factor común.'};
     return{no:NOP[k]}}
   return{L:E.corto.map(x=>x.split('|').map(y=>m(y)).join(' &nbsp;o&nbsp; ')).concat(k==='x2'&&!E.S.length?'Un cuadrado no puede ser negativo. '+sol([]):sol(E.S))}}

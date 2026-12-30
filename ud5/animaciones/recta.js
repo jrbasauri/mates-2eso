@@ -4,7 +4,7 @@
 const F5=window.F5=window.F5||{},AN=600,MAR=34,Y=70;
 const num=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−');
 /* Contenido del svg. puntos: número o [número, etiqueta]. o.centro: marca un punto y las dos distancias iguales hasta él */
-function pinta(a,b,puntos,o){o=o||{};const X=v=>MAR+(v-a)*(AN-2*MAR)/(b-a),paso=b-a>12?Math.ceil((b-a)/10):1;
+function pinta(a,b,puntos,o){o=o||{};const X=v=>MAR+(v-a)*(AN-2*MAR)/(b-a),paso=b-a>16?Math.ceil((b-a)/10):1;
   const P=(puntos||[]).map(p=>Array.isArray(p)?p:[p,null]);let h='<path class="eje" d="M8 '+Y+'H'+(AN-8)+'M'+(AN-20)+' '+(Y-7)+'L'+(AN-8)+' '+Y+'L'+(AN-20)+' '+(Y+7)+'"/>';
   for(let v=Math.ceil(a);v<=b;v++){if((v%paso)&&!P.some(p=>p[0]===v))continue;h+='<path class="eje" d="M'+X(v)+' '+(Y-8)+'V'+(Y+8)+'"/><text class="num'+(P.some(p=>p[0]===v)?' on':'')+'" x="'+X(v)+'" y="'+(Y+36)+'">'+num(v)+'</text>'}
   if(o.centro!=null&&P.length===2)h+=P.map(p=>'<path class="dis" d="M'+X(o.centro).toFixed(1)+' '+(Y-30)+'H'+X(p[0]).toFixed(1)+'"/>').join('')+'<path class="cen" d="M'+X(o.centro)+' '+(Y-38)+'V'+(Y-8)+'"/>';
