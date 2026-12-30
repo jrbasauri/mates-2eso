@@ -48,7 +48,7 @@ reg('1.1','rec',()=>{const k=pick([4,6,8,12]),c=pick([['cajas','botellas'],['bol
     t('Un número: la cantidad de '+c[0],'',''),
     [t('La palabra «'+c[0].replace(/s$/,'')+'»','letraObjeto','La letra no es un objeto ni una abreviatura: representa un número.'),
      t('Siempre el número '+k,'letraFija',k+' es lo que hay en cada una. La x puede cambiar: cuenta cuántas hay.')],
-    'La letra es un número que puede cambiar.',{k:'txt'})});
+    'La x cuenta algo que puede cambiar: el número de '+c[0]+'.',{k:'txt'})});
 
 reg('1.1','trad',()=>{const k=pick([4,5,7,8,9]),f=pick(['dobleMas','dobleSuma','mitadSuma','terceraMenos']);
   if(f==='dobleMas')return mk('1.1','trad','«El doble de un número, más '+k+'». ¿Qué expresión es?',O('2x+'+k),
@@ -159,7 +159,7 @@ reg('4.1','rec',()=>mk('4.1','rec','Al ordenar un polinomio ya reducido, ¿qué 
     t('El de mayor grado','',''),
     [t('El de coeficiente más grande','porCoef','Se ordena por el grado, no por el tamaño del coeficiente.'),
      t('El término independiente','indep','El término independiente tiene grado 0: va el último.')],
-    'Primero se juntan semejantes y después se ordena de mayor a menor grado.',{k:'txt'}));
+    'Va delante el término con el exponente más alto.',{k:'txt'}));
 
 reg('4.1','reduce',()=>{const a=rnd(2,6),b=rnd(2,8),c=rnd(2,8),d=pick([1,3,7,9].filter(z=>z!==b)),f=rnd(2,6);
   /* b·x − f + a·x³ − (b+d)·x + x² */
@@ -188,7 +188,7 @@ reg('5.1','rec',()=>mk('5.1','rec','Para restar un polinomio, ¿qué signos camb
     t('Los de todos los términos del que se resta','',''),
     [t('Solo el del primer término del que se resta','soloPrimero','El menos afecta a todo el paréntesis, no solo al primer término.'),
      t('Los de todos los términos de los dos','losDos','El primer polinomio no cambia: solo el que se resta.')],
-    'El menos multiplica a todo el paréntesis.',{k:'txt'}));
+    'El menos está delante de todo el paréntesis.',{k:'txt'}));
 
 reg('5.1','resta',()=>{const a=rnd(6,9),b=rnd(5,7),c=rnd(6,9),d=rnd(2,4),f=rnd(2,4);
   const P=S([[a,'x^2'],[-b,'x'],[c,'']]),R=S([[d,'x^2'],[-f,'x'],[1,'']]),e='('+P+')-('+R+')';
@@ -312,7 +312,7 @@ reg('7.1','rec',()=>mk('7.1','rec','¿Cómo se sabe qué hace un programa de cá
     t('Escribiéndolo con x y simplificando','',''),
     [t('Probándolo con un solo número','unNumero','Un número solo da un caso: no dice qué pasa con todos.'),
      t('Sumando los números que aparecen en los pasos','sumaPasos','El orden y el tipo de operación importan: no basta sumar.')],
-    'Se escribe con x, paso a paso, y se simplifica.',{k:'txt'}));
+    'La x representa cualquier número: lo que salga vale para todos.',{k:'txt'}));
 
 reg('7.1','prog',()=>{const k=pick([4,5,7,8,9]),m=rnd(3,6),e=m+'(x+'+k+')-'+m*k;
   return mk('7.1','prog','Piensa x, súmale '+k+', multiplica por '+m+' y réstale '+m*k+'. ¿Qué queda?',O(m+'x'),
@@ -327,7 +327,7 @@ reg('7.2','rec',()=>{const c=pick([['el número de entradas vendidas','Un númer
     t(c[1],'',''),
     [t(c[2],'sinContexto','La expresión admite cualquier número, pero la situación no.'),
      t(c[3],'malTipo','Piensa qué cantidad representa x: ese valor no encaja en la situación.')],
-    'La situación limita los valores de la letra.',{k:'txt'})});
+    'Es el único de los tres que puede darse de verdad en esa situación.',{k:'txt'})});
 
 reg('7.2','dep',()=>{const q=pick([3,4,5,6]),h=rnd(4,8),L=q*h;
   return mk('7.2','dep','Un depósito de '+L+' litros pierde '+q+' por hora: quedan '+Q(L+'-'+q+'h')+'. ¿Qué valor de h NO tiene sentido?',n(h+rnd(1,3)),
@@ -350,7 +350,48 @@ const TCLS={'1.1|rec':'rec','1.2|rec':'rec','1.2|val':'c2','2.1|rec':'rec','2.2|
   '5.5|rec':'rec','5.5|saca':'c2','6.1|rec':'rec','6.1|cuad':'c2','6.2|rec':'rec','6.2|cuad':'c2','6.3|rec':'rec','6.4|rec':'rec','6.4|patron':'c2',
   '7.1|rec':'rec','7.1|prog':'c2','7.2|rec':'rec'};
 
-const API={EPS:EPS,ETQ:ETQ,GEN:GEN,TCLS:TCLS,pick:pick,shuf:shuf};
+/* La regla que se recuerda en el recuadro de la clave, por tipo. Es lo copiado en el cuaderno, en corto. */
+const TEO={
+  '1.1|rec':'en álgebra una letra es un <b>número</b> que no conocemos o que puede cambiar. No es un objeto ni una palabra abreviada.',
+  '1.1|trad':'doble es 2 · n, triple 3 · n, mitad n/2, tercera parte n/3. «De la suma» o «de la resta» obliga a poner paréntesis.',
+  '1.2|rec':'para sustituir, el número va <b>entre paréntesis</b>, y el exponente afecta solo a lo que tiene justo debajo.',
+  '1.2|val':'sustituye entre paréntesis; primero potencias, después productos y al final sumas y restas.',
+  '1.3|prog':'cada paso se aplica a <b>todo</b> lo anterior: si se multiplica una suma, va entre paréntesis.',
+  '2.1|rec':'el coeficiente es el número que multiplica a las letras, con su signo. El 1 no se escribe.',
+  '2.1|grado':'el grado de un monomio es la <b>suma</b> de los exponentes de sus letras. Una letra sin exponente tiene un 1.',
+  '2.2|semej':'son semejantes si tienen la <b>misma parte literal</b>: mismas letras con los mismos exponentes, en cualquier orden.',
+  '2.2|opuesto':'el opuesto tiene la misma parte literal y el coeficiente cambiado de signo. La suma de los dos es 0.',
+  '3.1|rec':'solo se suman monomios semejantes: se suman los coeficientes y la parte literal se queda igual.',
+  '3.1|suma':'solo se suman monomios semejantes: se suman los coeficientes y la parte literal se queda igual.',
+  '3.2|rec':'al multiplicar, coeficientes por coeficientes y, en cada letra, se <b>suman</b> los exponentes.',
+  '3.2|prod':'al multiplicar, coeficientes por coeficientes y, en cada letra, se <b>suman</b> los exponentes.',
+  '4.1|rec':'reducir es juntar los términos semejantes; ordenar es escribirlos de mayor a menor grado.',
+  '4.1|reduce':'junta solo los términos semejantes, cada uno con su signo, y ordena de mayor a menor grado.',
+  '4.2|rec':'P(a) es el valor del polinomio cuando x = a.',
+  '4.2|val':'sustituye x entre paréntesis. Un negativo al cubo es negativo; al cuadrado, positivo.',
+  '5.1|rec':'restar un polinomio es sumar su opuesto: cambian <b>todos</b> sus signos.',
+  '5.1|resta':'cambia <b>todos</b> los signos del segundo polinomio y después junta los semejantes.',
+  '5.2|rec':'el monomio multiplica a <b>todos</b> los términos del paréntesis (propiedad distributiva).',
+  '5.2|mono':'el monomio multiplica a <b>todos</b> los términos; en la misma letra se suman los exponentes.',
+  '5.3|rec':'<b>cada</b> término del primer polinomio multiplica a <b>todos</b> los del segundo.',
+  '5.3|prod':'<b>cada</b> término del primero multiplica a todos los del segundo y después se juntan los semejantes.',
+  '5.4|div':'se divide <b>cada término</b>: coeficientes entre sí y exponentes restados. Salen tantos términos como había.',
+  '5.5|rec':'sacar factor común del todo es sacar el mayor número y las letras comunes con el menor exponente.',
+  '5.5|saca':'saca el mayor número y la letra con el menor exponente. Al multiplicar debe salir la expresión inicial.',
+  '6.1|rec':'(a + b)² = a² + 2ab + b².',
+  '6.1|cuad':'(a + b)² = a² + 2ab + b².',
+  '6.2|rec':'(a − b)² = a² − 2ab + b².',
+  '6.2|cuad':'(a − b)² = a² − 2ab + b².',
+  '6.3|rec':'(a + b) · (a − b) = a² − b².',
+  '6.3|spd':'(a + b) · (a − b) = a² − b².',
+  '6.4|rec':'a² + 2ab + b² = (a + b)² y a² − 2ab + b² = (a − b)².',
+  '6.4|patron':'a² ± 2ab + b² = (a ± b)² (tres términos); a² − b² = (a + b) · (a − b) (dos términos que se restan).',
+  '7.1|rec':'para saber qué hace un programa con cualquier número, se escribe con x y se simplifica.',
+  '7.1|prog':'escribe cada paso con x, con paréntesis al multiplicar, y simplifica.',
+  '7.2|rec':'el valor de la letra tiene que poder existir en la situación: personas y objetos, solo enteros; longitudes, mayores que 0.',
+  '7.2|dep':'un resultado solo vale si puede existir en la situación: no hay litros negativos.'};
+
+const API={EPS:EPS,ETQ:ETQ,GEN:GEN,TCLS:TCLS,TEO:TEO,pick:pick,shuf:shuf};
 root.RPREG=Object.assign(root.RPREG||{},API);
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);
