@@ -101,3 +101,24 @@ U6.ANIM={};U6.JUEGO={};
 U6.hueco=o=>{const base=o.cuerpo||'',reg=()=>U6.ANIM[o.id]||U6.JUEGO[o.id];
   return Object.assign({solo:1,parte:1},o,{cuerpo:r=>reg()?reg()(r):(typeof base==='function'?base(r):base)})};
 })();
+
+/* UD6 Mt · piezas compartidas por los bloques 3 a 5: ejercicio resuelto con el sistema a la vista. */
+(function(){
+'use strict';
+const m=U6.m,S=U6.sis;
+/* «[ec1; ec2]» dibuja un sistema; lo demás, una línea de la cadena */
+const sis=(t,o)=>{const p=t.replace(/^\[|\]$/g,'').split(';');return S(p[0].trim(),p[1].trim(),o)};
+const linea=(t,o)=>t.charAt(0)==='['?sis(t,o):m(t,o);
+/* Cadena fija, sin «Paso ▶»: se ven las n primeras líneas. pasos = [[texto, etiqueta]] */
+const cadena=(pasos,n)=>'<ol class="u6-pasos">'+pasos.map((p,k)=>'<li class="'+(k<n?'':'u6-oc')+'"><span class="u6-et">'+(p[1]||'')+'</span><span class="u6-der">'+linea(p[0])+'</span></li>').join('')+'</ol>';
+/* Comprobaciones finales */
+const comps=(c,v)=>U6.si_(v,'<p class="u6-comp">'+c.map(x=>U6.si(m(x))).join(' <span class="u6-sep"></span> ')+'</p>');
+/* Ejercicio con «Paso ▶»: o.sist = sistema fijo, o.pasos = cadena, o.comp = comprobaciones */
+U6.res=o=>{const n=o.pasos.length,p=Object.assign({solo:1,parte:1},o,{
+    ej:[{q:sis(o.sist),pasos:o.pasos.map(x=>x[1]||'')}],ejHasta:0,rev:[''],
+    cuerpo:(r,st)=>{const v=r>=1?n:(st?st.n[0]:0);
+      return(o.preg?U6.preg(o.preg):'')+'<div class="u6-res"><div class="u6-fijo">'+sis(o.sist)+'</div><div class="u6-cad" data-ek="0">'+cadena(o.pasos,v)+'</div></div>'+
+        comps(o.comp||[],r>=1)+(o.concl?U6.si_(r>=1,'<p class="box u6-concl">'+o.concl+'</p>'):'')}});
+  ['sist','pasos','comp','concl','preg'].forEach(k=>delete p[k]);return p};
+U6.cad=cadena;U6.comps=comps;U6.s=sis;
+})();
