@@ -5,7 +5,7 @@ const REG=window.RPREG||{};
 const eps=()=>(REG.EPS||[]).filter(e=>typeof e==='string'&&e.charAt(0)!=='R');
 const clsDe=it=>REG.TCLS[it.ep+'|'+it.tp]||'c1';
 const T0={rec:60,c1:100,c2:150},CL={rec:'Reconocer',c1:'Cálculo 1 paso',c2:'Cálculo 2+ pasos'};
-const T_LEE=15,T_TRANS=30,T_REEX=90,T_MIN=20,T_AVISO=90,N_CAL=5;
+const T_LEE=15,T_TRANS=30,T_REEX=90,T_MIN=20,N_CAL=5;
 
 /* Genera un ítem del epígrafe ep evitando los tipos ya usados (cls: solo tipos de esa clase y sin repetir tipo) */
 function gen(ep,usados,cls){const L=REG.GEN[ep];if(!L)return null;usados=usados||[];
@@ -13,23 +13,27 @@ function gen(ep,usados,cls){const L=REG.GEN[ep];if(!L)return null;usados=usados|
     for(let t=0;t<60;t++){const it=REG.pick(pool).f();if(it)return it}}
   return null}
 
-/* RP de duración seg (segundos): candidatos = epígrafes desde el primero hasta «hasta» (último, penúltimo, resto barajado; al agotarse se repite desde el último).
-   Coste de un ítem = T_LEE + tResp(clase) + T_TRANS; si no cabe se prueba un ítem 'rec' del mismo epígrafe; se para cuando nada cabe en dos vueltas. Mínimo 1, máximo 6.
-   tr (opcional): función clase → segundos de respuesta (por defecto, los tiempos iniciales T0) */
-const N_MAX=6;
-function armar(hasta,seg,tr){tr=tr||(c=>T0[c]);
-  const el=eps(),i=el.indexOf(hasta),cand=el.slice(0,i<0?el.length:i+1);if(!cand.length)return[];
-  const cola=[cand[cand.length-1]];if(cand.length>1)cola.push(cand[cand.length-2]);
-  REG.shuf(cand.slice(0,Math.max(0,cand.length-2))).forEach(e=>cola.push(e));
-  const coste=it=>T_LEE+tr(clsDe(it))+T_TRANS,used=[],out=[];let gastado=0,sin=0,k=0;
-  while(out.length<N_MAX&&sin<2*cola.length){const ep=cola[k++%cola.length];
-    let it=gen(ep,used);
-    if(!(it&&gastado+coste(it)<=seg))it=gen(ep,used,'rec');
-    if(it&&gastado+coste(it)<=seg){gastado+=coste(it);used.push(it.tp);out.push(it);sin=0}else sin++}
-  if(!out.length){const it=gen(cand[cand.length-1],[],'rec')||gen(cand[cand.length-1],[]);if(it)out.push(it)}
-  return REG.shuf(out)}
+/* El número de preguntas no se fija al empezar: se piden una a una mientras quede tiempo (ver «cabe»), hasta N_MAX.
+   fuente(hasta): epígrafes desde el primero hasta «hasta», en este orden: último, penúltimo y resto barajado; al agotarse, vuelta a empezar.
+   siguiente(soloRec) devuelve un ítem que no haya salido ya, o null si no quedan (soloRec: solo de la clase «reconocer»). */
+const N_MAX=15;
+function fuente(hasta){const el=eps(),i=el.indexOf(hasta),cand=el.slice(0,i<0?el.length:i+1),cola=[],tps=[],vistos={};
+  if(cand.length){cola.push(cand[cand.length-1]);if(cand.length>1)cola.push(cand[cand.length-2]);
+    REG.shuf(cand.slice(0,Math.max(0,cand.length-2))).forEach(e=>cola.push(e))}
+  let k=0;
+  return function(soloRec){
+    for(let v=0;v<cola.length;v++){const ep=cola[k%cola.length];k++;
+      for(let t=0;t<8;t++){const it=gen(ep,tps,soloRec?'rec':undefined)||(soloRec?gen(ep,[],'rec'):null);if(!it)break;
+        const id=it.q+'|'+it.o.find(o=>o.ok).p;if(vistos[id])continue;vistos[id]=1;tps.push(it.tp);return it}}
+    return null}}
+/* Segundos previstos para una pregunta antes de saber el ritmo de la clase: leer, pensar, votar y corregir */
+const coste=(cl,tr)=>T_LEE+(tr?tr(cl):T0[cl])+T_TRANS;
+/* Ritmo de esta RP: lo que han tardado las preguntas hechas entre lo que estaba previsto para ellas */
+const ritmo=(real,prev)=>prev>0?Math.min(1.5,Math.max(0.15,real/prev)):1;
+/* ¿Cabe otra de la clase cl en los segundos que quedan? Se admite pasarse hasta un 20 % de esa pregunta */
+const cabe=(cl,resto,r,tr)=>resto>0&&coste(cl,tr)*r*0.8<=resto;
 
-const API={EPS:REG.EPS,ETQ:REG.ETQ,GEN:REG.GEN,gen:gen,armar:armar,clsDe:clsDe,T0:T0};
+const API={EPS:REG.EPS,ETQ:REG.ETQ,GEN:REG.GEN,gen:gen,fuente:fuente,coste:coste,ritmo:ritmo,cabe:cabe,N_MAX:N_MAX,clsDe:clsDe,T0:T0};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 root.RPMOD=API;
 
@@ -73,7 +77,9 @@ function ui(H){
   '.rp-oh .tx{flex:1;font-size:2.25em;line-height:1.25;overflow-wrap:anywhere;text-align:center}'+
   '.rp-o.ok{border-color:var(--ok);background:var(--ok-bg)}.rp-o.ok .rp-oh>b{background:var(--ok)}'+
   '.rp-o.no{border-color:var(--no);background:var(--no-bg)}.rp-o.no .rp-oh>b{background:var(--no)}'+
-  '.rp-wy{font-size:.92em;line-height:1.3}'+
+  '.rp-ex{border:2px solid var(--rule);border-radius:.6em;padding:.45em .8em;background:var(--bg);font-size:1.05em}'+
+  '.rp-ex ul{list-style:none;margin:.3em 0 0;padding:0;display:flex;flex-direction:column;gap:.2em}'+
+  '.rp-ex li.ok b{color:var(--ok)}.rp-ex li.no b{color:var(--no)}'+
   '.rp-nn{font-size:.95em;font-variant-numeric:tabular-nums}'+
   '.rp-bar{height:.45em;background:var(--line);border-radius:.3em;overflow:hidden;margin-top:.15em}.rp-bar i{display:block;height:100%;background:var(--band)}'+
   '.rp-o.ok .rp-bar i{background:var(--ok)}.rp-o.no .rp-bar i{background:var(--no)}'+
@@ -111,11 +117,21 @@ function ui(H){
   function tickAll(){if(!ov||!st||!st.t0)return;const n=Date.now(),gc=ov.querySelector('#rp-gc');
     if(gc&&st.pb){const rest=st.pb-ub(),cls=rest<=0?'rojo':rest<=st.pb*0.2?'amb':'';
       gc.className='rp-gc '+cls;
-      gc.textContent='RP: '+(rest>=0?'quedan '+fmt(rest):'+'+fmt(-rest)+' sobre el presupuesto')+(st.dq>30?', retraso +'+fmt(st.dq):'')}
+      gc.textContent='RP: '+(rest>=0?'quedan '+fmt(rest):'+'+fmt(-rest)+' sobre el presupuesto')}
+    const nx=ov.querySelector('#rp-nx');
+    if(nx&&st.step==='k'){const txt=hayOtra()?'Siguiente →':'Resumen';if(nx.textContent!==txt)nx.textContent=txt}
     const tt=ov.querySelector('#rp-tt');
     if(tt&&st.step==='q'){const el=st.acum+(st.pausa?0:n-st.last),tot=st.pvq+st.extra,rem=tot-el/1000;
       if(rem>0){tt.className='rp-t cd'+(rem<=Math.max(10,tot*0.2)?' amb':'');tt.textContent=(st.pausa?'En pausa: ':'Tiempo para pensar: ')+fmt(Math.ceil(rem))}
       else{tt.className='rp-t cd rojo';tt.textContent='Tiempo: +'+fmt(Math.floor(-rem));if(!st.beeped){st.beeped=true;try{H.exBeep()}catch(e){}}}}}
+  /* ¿queda tiempo y sitio para otra? El ritmo incluye la pregunta en curso, con la lectura de la explicación */
+  const ritmoAhora=()=>{const it=st.items[st.i],d=Math.max(0,ub()-st.ini);return ritmo(st.real+d,st.prev+coste(clsDe(it),tResp))};
+  const hayOtra=()=>st.items.length<N_MAX&&cabe('rec',st.pb-ub(),ritmoAhora(),tResp);
+  /* pide la siguiente pregunta; si la que toca es larga y ya no cabe, busca una de reconocer */
+  function otra(){const r=ritmoAhora(),resto=st.pb-ub();if(!hayOtra())return false;
+    let it=st.sig(false);if(!it||!cabe(clsDe(it),resto,r,tResp))it=st.sig(true);
+    if(!it)return false;
+    st.real+=Math.max(0,ub()-st.ini);st.prev+=coste(clsDe(st.items[st.i]),tResp);st.items.push(it);return true}
   function close(){stop();if(ov){ov.remove();ov=null}st=null;document.removeEventListener('keydown',key,true);window.removeEventListener('resize',encaja);
     if(location.hash==='#rp')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function key(e){if(!ov)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;
@@ -149,27 +165,27 @@ function ui(H){
     '<div><p class="rp-m">Contenido dado hasta (inclusive)</p><div class="rp-row"><select id="rp-h">'+eps().map(e=>'<option value="'+e+'"'+(e===hd.val?' selected':'')+'>'+e+' '+REG.ETQ[e]+'</option>').join('')+'</select>'+
     '<span class="rp-m" id="rp-hs">'+(hd.sug?'Propuesto por el registro de clase.':'Elígelo a mano.')+'</span></div></div>'+
     '<p class="rp-m">Tiempo por pregunta (inicial → medido): '+['rec','c1','c2'].map(c=>CL[c]+' '+T0[c]+' s → '+(calN(c)>=N_CAL?tResp(c)+' s (n='+calN(c)+')':'sin calibrar (n='+calN(c)+'/'+N_CAL+')')).join('; ')+'</p>'+(H.TEST||!H.getReg()?'<p class="rp-warn">Esta sesión no guarda en el registro (modo prueba o navegador sin marcar como docente).</p>':'')+
+    '<p class="rp-m">Las preguntas no se fijan al empezar: salen de una en una mientras quede tiempo, hasta '+N_MAX+'. Cuanto antes se responda, más salen.</p>'+
     '</div><div class="rp-nav">'+[5,10].map(m=>'<button type="button" class="'+(m===dur?'rp-main':'rp-sec')+'" id="rp-go'+m+'"'+(st.g?'':' disabled style="opacity:.5"')+'>RP '+m+' min</button>').join('')+'</div>';
     enlaza();
     ov.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.g=b.dataset.g;setup()});
     const lanza=m=>{if(!st.g)return;const n=Math.max(1,Math.min(60,parseInt(ov.querySelector('#rp-n').value,10)||nDef(st.g))),h=ov.querySelector('#rp-h').value;
       LS.set(PRE+'rp-n-'+gid(st.g),n);LS.set(PRE+'rp-h-'+gid(st.g),h);LS.set(PRE+'rp-d-'+gid(st.g),m);
-      st.pr=n;st.hasta=h;st.dur=m;st.items=armar(h,m*60,tResp);st.i=0;st.res=[];st.t0=Date.now();
-      st.tre=0;st.salto=0;st.re=false;st.dq=0;st.pv=st.items.map(it=>tResp(clsDe(it)));let ac=0;st.ec=st.pv.map(p=>{const e=ac;ac+=T_LEE+p+T_TRANS;return e});st.pb=m*60;
+      st.pr=n;st.hasta=h;st.dur=m;st.sig=fuente(h);const p=st.sig(false);st.items=p?[p]:[];st.i=0;st.res=[];st.t0=Date.now();
+      st.tre=0;st.salto=0;st.re=false;st.real=0;st.prev=0;st.pb=m*60;
       if(!st.items.length){ov.querySelector('#rp-hs').textContent='No se ha podido generar la RP; prueba con otro epígrafe.';return}
       st.step='q';pinta()};
     [5,10].forEach(m=>{const b=ov.querySelector('#rp-go'+m);if(b)b.onclick=()=>lanza(m)})}
 
-  function cabq(sub){return cab('RP de inicio: '+esc(st.g),'Pregunta '+(st.i+1)+' de '+st.items.length+', ep. '+st.items[st.i].ep+(sub?', '+sub:''))}
+  function cabq(sub){return cab('RP de inicio: '+esc(st.g),'Pregunta '+(st.i+1)+', ep. '+st.items[st.i].ep+(sub?', '+sub:''))}
 
-  function paso_q(){const it=st.items[st.i],cl=clsDe(it);st.tq=Date.now();st.pvq=tResp(cl);st.extra=0;st.pausa=false;st.acum=0;st.last=Date.now();st.beeped=false;st.dq=Math.round(ub()-st.ec[st.i]);
-    ov.innerHTML=cabq('')+'<div class="rp-body"><div class="rp-q">'+it.q+'</div><div class="rp-t cd" id="rp-tt"></div><div class="rp-row" style="justify-content:center"><button type="button" class="rp-sec rp-sm" id="rp-ps">Pausa</button><button type="button" class="rp-sec rp-sm" id="rp-p30">+30 s</button></div>'+(st.i>0&&st.i===st.items.length-1&&st.dq>T_AVISO?'<div class="rp-re" style="text-align:center">Retraso de <b>+'+fmt(st.dq)+'</b>: puede que la última pregunta no quepa. <button type="button" class="rp-sec rp-sm" id="rp-sk">Saltar y ir al resumen</button></div>':'')+'</div>'+
+  function paso_q(){const it=st.items[st.i],cl=clsDe(it);st.ini=ub();st.pvq=tResp(cl);st.extra=0;st.pausa=false;st.acum=0;st.last=Date.now();st.beeped=false;
+    ov.innerHTML=cabq('')+'<div class="rp-body"><div class="rp-q">'+it.q+'</div><div class="rp-t cd" id="rp-tt"></div><div class="rp-row" style="justify-content:center"><button type="button" class="rp-sec rp-sm" id="rp-ps">Pausa</button><button type="button" class="rp-sec rp-sm" id="rp-p30">+30 s</button></div>'+'</div>'+
     '<div class="rp-nav"><button type="button" class="rp-main" id="rp-nx">Mostrar opciones</button><span class="rp-m">Espacio / → para avanzar</span></div>';
     enlaza();const tt=ov.querySelector('#rp-tt');
-    const ps=ov.querySelector('#rp-ps'),p30=ov.querySelector('#rp-p30'),sk=ov.querySelector('#rp-sk');
+    const ps=ov.querySelector('#rp-ps'),p30=ov.querySelector('#rp-p30');
     ps.onclick=()=>{const n=Date.now();if(st.pausa){st.pausa=false;st.last=n;ps.textContent='Pausa'}else{st.acum+=n-st.last;st.pausa=true;ps.textContent='Seguir'}tickAll()};
     p30.onclick=()=>{st.extra+=30;st.beeped=false;tickAll()};
-    if(sk)sk.onclick=()=>{st.salto=1;st.step='sum';pinta()};
     ov.querySelector('#rp-nx').onclick=()=>{const n=Date.now();if(!st.pausa)st.acum+=n-st.last;st.pausa=true;st.sec=Math.round(st.acum/1000);calibra(cl,st.sec);st.cnt=[0,0,0];st.step='c';pinta()}}
 
   const opcs=(it,fn)=>'<div class="rp-os">'+it.o.map((o,j)=>fn(o,j)).join('')+'</div>';
@@ -204,26 +220,33 @@ function ui(H){
   const fallan=r=>r.pr-r.n[r.ci];
   const reexp=r=>r.pr>0&&fallan(r)/r.pr>=0.25;
   const masElegido=(it,r)=>{let mx=-1;it.o.forEach((o,j)=>{if(!o.ok&&r.n[j]>0&&(mx<0||r.n[j]>r.n[mx]))mx=j});return mx};
+  /* Recuadro que sale siempre al descubrir la clave, aunque acierten todos: la regla, por qué la correcta lo es y por qué no las otras */
+  function explica(it){const ci=it.o.findIndex(o=>o.ok),teo=(REG.TEO||{})[it.ep+'|'+it.tp];
+    const li=(j,cls,tit,tx)=>'<li class="'+cls+'"><b>'+LET[j]+' '+tit+'</b> '+tx+'</li>';
+    return'<div class="rp-ex">'+(teo?'<p><b>Recuerda:</b> '+teo+'</p>':'')+'<ul>'+li(ci,'ok','sí.',it.pasos)+
+      it.o.map((o,j)=>o.ok?'':li(j,'no','no.',o.w)).join('')+'</ul></div>'}
   function paso_k(){const it=st.items[st.i],r=st.res[st.i],tot=r.n[0]+r.n[1]+r.n[2],bad=fallan(r),re=reexp(r),mx=masElegido(it,r),sinMas=r.n[3]>(mx>=0?r.n[mx]:0);st.re=re&&tot>0;st.kt0=Date.now();
     const cifras='Aciertan <b>'+r.n[r.ci]+'</b> de '+r.pr+' ('+pct(r.n[r.ci],r.pr)+' %); sin respuesta <b>'+r.n[3]+'</b> ('+pct(r.n[3],r.pr)+' %)';
     ov.innerHTML=cabq('clave')+'<div class="rp-body"><div class="rp-qs">'+it.q+'</div>'+
     opcs(it,(o,j)=>'<div class="rp-o '+(o.ok?'ok':'no')+'">'+cabO(o,j)+
       '<div class="rp-nn">'+r.n[j]+' ('+pct(r.n[j],r.pr)+' %)<div class="rp-bar"><i style="width:'+pct(r.n[j],r.pr)+'%"></i></div></div>'+
-      (o.ok?'<div class="rp-wy"><b>Correcta.</b></div>':'<div class="rp-wy">'+o.w+'</div>')+'</div>')+
+      '</div>')+explica(it)+
     (tot===0?'<p class="rp-m">No has anotado respuestas: este ítem no se guarda.</p>':
      re?'<div class="rp-re"><b>Reexplicar</b>: '+cifras+'; fallan o no responden '+pct(bad,r.pr)+' % (umbral 25 %). Colchón previsto: '+fmt(T_REEX)+' (no cuenta contra el presupuesto de la RP).'+
-       (mx>=0&&!sinMas?' Error más elegido: <b>'+LET[mx]+'</b>.':' La mayoría no responde: probablemente no saben por dónde empezar.')+'<br>'+it.pasos+'</div>':
+       (mx>=0&&!sinMas?' Error más elegido: <b>'+LET[mx]+'</b>.':' La mayoría no responde: probablemente no saben por dónde empezar.')+'</div>':
      '<div class="rp-ok2"><b>Seguir</b>: '+cifras+'; fallan o no responden '+pct(bad,r.pr)+' % (por debajo del 25 %).</div>')+
-    '</div><div class="rp-nav"><button type="button" class="rp-main" id="rp-nx">'+(st.i+1<st.items.length?'Siguiente →':'Resumen')+'</button></div>';
+    '</div><div class="rp-nav"><button type="button" class="rp-main" id="rp-nx">'+'Siguiente →</button><button type="button" class="rp-sec" id="rp-fin">Terminar la RP</button></div>';
     enlaza();
-    ov.querySelector('#rp-nx').onclick=()=>{if(st.re){const d=Date.now()-st.kt0;st.tre+=d;r.rx=Math.round(d/1000);guardaItem()}st.re=false;if(st.i+1<st.items.length){st.i++;st.step='q'}else st.step='sum';pinta()}}
+    const sale=sigue=>{if(st.re){const d=Date.now()-st.kt0;st.tre+=d;r.rx=Math.round(d/1000);guardaItem()}st.re=false;if(sigue&&otra()){st.i++;st.step='q'}else st.step='sum';pinta()};
+    ov.querySelector('#rp-nx').onclick=()=>sale(true);
+    ov.querySelector('#rp-fin').onclick=()=>{st.salto=hayOtra()?1:0;sale(false)}}
 
   function cierraRP(u,n){if(H.TEST||!H.getReg()||!st.reg)return;try{const o=LS.get(PRE+'reg',{}),d=o[st.reg];if(!d)return;d.rps=(d.rps||[]).filter(x=>x.k!==st.rid);d.rps.push({k:st.rid,pb:st.pb,t:u,rx:Math.round(st.tre/1000),sk:st.salto?1:0,n:n,d:st.dur});d.mod=Date.now();d.fin=Date.now();o[st.reg]=d;LS.set(PRE+'reg',o)}catch(e){}}
   function resumen(){const rs=st.res.filter(Boolean),min=Math.round((Date.now()-st.t0)/60000),ubs=Math.round(((Date.now()-st.t0)-st.tre)/1000);cierraRP(ubs,rs.length);
     let rec=null,link='';
     if(!H.TEST&&H.getReg()&&st.reg){try{rec=LS.get(PRE+'reg',{})[st.reg]}catch(e){}}
     if(rec&&H.RG){try{link=H.RG.enlace(rec)}catch(e){}}
-    ov.innerHTML=cab('RP de inicio: '+esc(st.g),'Resumen')+'<div class="rp-body"><h1>Resumen: '+min+' min de aula</h1><p class="rp-m">Presupuesto '+fmt(st.pb)+', usado '+fmt(ubs)+(st.tre?', reexplicación '+fmt(st.tre/1000):'')+(st.salto?', se saltó la última pregunta':'')+'</p>'+
+    ov.innerHTML=cab('RP de inicio: '+esc(st.g),'Resumen')+'<div class="rp-body"><h1>Resumen: '+min+' min de aula</h1><p class="rp-m">Presupuesto '+fmt(st.pb)+', usado '+fmt(ubs)+(st.tre?', reexplicación '+fmt(st.tre/1000):'')+(st.salto?', terminada antes de tiempo':'')+'</p>'+
     '<table class="rp-tb"><tr><th>#</th><th>Epígrafe</th><th>Aciertan</th><th>Sin respuesta</th><th>Error más elegido</th><th>Decisión</th><th>Tiempo real / prev.</th></tr>'+
     rs.map((r,i)=>{const it=st.items[i],mx=masElegido(it,r),re=reexp(r)&&(r.n[0]+r.n[1]+r.n[2]>0);
       return'<tr class="'+(re?'re':'')+'"><td>'+(i+1)+'</td><td>'+r.ep+' '+REG.ETQ[r.ep]+'</td><td>'+pct(r.n[r.ci],r.pr)+' %</td><td>'+pct(r.n[3],r.pr)+' %</td><td>'+(mx>=0?esc(it.o[mx].c):'—')+'</td><td>'+(r.n[0]+r.n[1]+r.n[2]===0?'sin datos':re?'Reexplicar':'Seguir')+'</td><td>'+r.s+' s / '+(r.pv!=null?r.pv:'—')+' s</td></tr>'}).join('')+'</table>'+
