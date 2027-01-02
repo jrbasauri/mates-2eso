@@ -78,6 +78,6 @@ UDH.bloque({id:'b4c',etq:'Bloque 4c: Método de reducción',etqCopia:'Al cuadern
 
   U6.hueco({id:'b4c-juego',sub:'4.3',ep:'4.3',kick:K,titulo:'Haz desaparecer una letra',min:3,
     g:['Si falta tiempo, esta pantalla va entera a casa. Toda la clase predice antes de cada jugada. El resto de rondas, para casa.'],
-    cuerpo:()=>PR('¿Por qué número multiplicas cada ecuación?')+MU('Predice qué letra se irá antes de calcular.'),nota:NOTA})
+    nota:NOTA})
  ]});
 })();

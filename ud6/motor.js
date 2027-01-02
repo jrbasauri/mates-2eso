@@ -1074,7 +1074,7 @@ function deberesDia(d){
       const x=e.it[it.id]||(e.it[it.id]={n:0,f:0});if(x.ok)return;
       x.n=(x.n||0)+1;x.u=r;if(d.gen||d.fijo)DT.marca(e,x);
       if(r==='ok'){x.ok=1;if(x.n===1)x.ok1=1}
-      else{if(!x.r){x.r=DEB.limpia(VARIAS(it.tipo)?v.replace(/;/g,'Y').replace(/=/g,'Q').replace(/\+/g,'p'):it.tipo==='sols'?v.replace(/;/g,'x'):it.tipo==='ecu'?v.replace(/=/g,'Q').replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z'):it.tipo==='poly'?v.replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z').replace(/²/g,'^2').replace(/³/g,'^3'):v);if(r!=='mal')x.ec=r}if(r==='mal'||r==='otroden'||(it.esc&&r==='casi')||DEB.fallo[r]||(it.msg&&it.msg[r])||(it.tipo==='poly'&&/^pe\d/.test(r))){x.f=(x.f||0)+1;if(x.f>=(it.esc||2))x.p=1}}
+      else{if(!x.r){x.r=DEB.limpia(VARIAS(it.tipo)?v.replace(/;/g,'Y').replace(/=/g,'Q').replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z'):it.tipo==='sols'?v.replace(/;/g,'x'):it.tipo==='ecu'?v.replace(/=/g,'Q').replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z'):it.tipo==='poly'?v.replace(/\+/g,'p').replace(/\(/g,'A').replace(/\)/g,'Z').replace(/²/g,'^2').replace(/³/g,'^3'):v);if(r!=='mal')x.ec=r}if(r==='mal'||r==='otroden'||(it.esc&&r==='casi')||DEB.fallo[r]||(it.msg&&it.msg[r])||(it.tipo==='poly'&&/^pe\d/.test(r))){x.f=(x.f||0)+1;if(x.f>=(it.esc||2))x.p=1}}
       toca();LS.set(APP.pre+'deb',EST);pinta(sec,it,x);estado()})});
   $('#deb-volver').onclick=()=>deberes();
   [['#deb-enviar',false],['#deb-parcial',true]].forEach(([sel,par])=>$(sel).addEventListener('click',ev=>{const nom=par?'Empezar entrega parcial':'Empezar entrega';modoP=par;

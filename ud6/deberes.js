@@ -22,7 +22,8 @@ const PISTA={completapar:'Sustituye la letra que te dan y despeja la otra.',tabl
 /* del ejercicio del banco al de deberes */
 function conv(tipo,x){const proc=Array.isArray(x.pasos)&&x.pasos.length?'<ol><li>'+x.pasos.join('</li><li>')+'</li></ol>':'<p>'+x.solTxt+'</p>';
   const base={et:x.q(),pista:PISTA[tipo],proc},msg={};
-  if(x.kind==='escribe'){const si=x.solTxt==='Sí';msg.u_no='Piensa qué representa la x en la situación.';
+  if(tipo==='dibujo'&&x.kind==='escribe')return conv('dibujo',{kind:'par',sol:x.xy.map(String),solTxt:x.solTxt,errs:[],q:()=>x.q(),pasos:[x.modelo]});
+  if(x.kind==='escribe'){const si=/^Sí/.test(x.solTxt);msg.u_no='Piensa qué mide cada letra en esa situación.';
     return Object.assign(base,{tipo:'opc',ops:['Sí','No'],sol:si?0:1,oc:{[si?1:0]:'u_no'},msg,proc:x.modelo})}
   if(x.kind==='opc'){const oc={};x.ops.forEach((o,i)=>{if(i!==x.sol){oc[i]='u_'+i;msg['u_'+i]=x.opM[i]}});return Object.assign(base,{tipo:'opc',ops:x.ops,sol:x.sol,oc,msg})}
   if(x.kind==='sols'){msg.solsmal='Sustituye tus soluciones en la ecuación y compruébalas.';return Object.assign(base,{tipo:'sols',sol:x.sol,errs:x.errs,msg})}

@@ -7,15 +7,6 @@ const C1='4.1.1 Sustitución';
 const K='4.1 Sustitución';
 const NOTA='Verificado: cuentas con código.';
 
-/* Tres x, tres paquetes. r: 0 a 3 (dibujo quieto; la animación lo sustituye) */
-const PAQ=r=>{const p='<span class="b4-paq">(5 − <span class="u6-y">y</span>)</span>',x='<span class="u6-inc">x</span>';
-  return'<div class="b4-anim">'+S('x + y = 5','3x + y = 11')+
-    '<p class="xl">De la primera: '+m('x = 5 - y')+'</p>'+
-    '<p class="b4-fila">'+(r<1?x+' + '+x+' + '+x:p+' + '+p+' + '+p)+' + <span class="u6-y">y</span> = 11</p>'+
-    '<p class="b4-fila">'+hid(r>=2,m('5 + 5 + 5 - y - y - y = 15 - 3y'))+'</p>'+
-    '<p>'+hid(r>=2,U6.clave('3(5 − y): el 3, a todo'))+'</p>'+
-    '<p class="b4-fila">'+hid(r>=3,m('15 - 3y + y = 11'))+'</p></div>'};
-
 const CUAD=CP(C1,[['Despejo una letra.'],['La sustituyo en la otra ecuación, con paréntesis.'],['Resuelvo.'],['Calculo la otra letra.'],['Compruebo.']],
   '<div><p>'+m('x = 1 + 2y')+'</p><p>↓</p><p>'+m('3(1 + 2y) + y = 17')+'</p><p>y = 2, x = 5</p></div>');
 
@@ -46,7 +37,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4: Método de sustitución',etqCopia:'Al cuadern
   U6.hueco({id:'b4-anim',sub:'4.1',ep:'4.1',kick:K,titulo:'Lo que entra, entra entero',min:3,rev:['','',''],
     g:['Tres x son x + x + x. Hay que cambiar las tres.','En el sitio de cada x entra el paquete completo.',
        '¿Cuántos 5 hay? ¿Y cuántos −y? Por eso hace falta el paréntesis.','Queda una ecuación con una sola letra.'],
-    cuerpo:PAQ,nota:NOTA}),
+    nota:NOTA}),
 
   {id:'b4-modelo',sub:'4.1',ep:'4.1',parte:1,marca:'4.1.1',solo:1,kick:K,titulo:'Los pasos de la sustitución',min:5,
    g:['La x de la primera o la y de la segunda: no llevan número delante. Elijo la x.','En la OTRA ecuación. En la misma saldría 1 = 1, que no sirve.',

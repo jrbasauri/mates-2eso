@@ -21,8 +21,8 @@ window.UDH.voz({
  'b4-err':{v:['Compara lo que ha escrito con lo que debería haber entrado. Cuenta a cuántos términos multiplica el dos.',
    'Con el paréntesis, el dos llega a los dos términos. Además, equis e y pueden valer lo mismo.']},
  'b4-bis':{v:['Escribe el paréntesis antes de quitarlo. El menos que hay delante afecta a todo lo que entra.',MAL]},
- 'b4-tu':{v:['Resuélvelos en tu cuaderno antes de pasar la página. Comprueba cada pareja en las dos ecuaciones del principio.',
-   '¿Alguna no coincide? Sustituye tus dos números línea a línea, empezando por la última. El fallo está donde deja de cumplirse.']},
+ 'b4-tu':{v:['Resuélvelo en tu cuaderno antes de pasar la página. Comprueba tu pareja en las dos ecuaciones del principio.',
+   '¿No coincide? Sustituye tus dos números línea a línea, empezando por la última. El fallo está donde deja de cumplirse.']},
  'b4-casa':{v:['Despeja la letra que va sola y no olvides el paréntesis. Después destapa los pasos uno a uno.',
    'Si te ha salido otro número, compara línea a línea. Al dividir menos trece entre menos trece queda uno.']}
 });

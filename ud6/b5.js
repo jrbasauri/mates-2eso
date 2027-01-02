@@ -15,6 +15,9 @@ const MOD=[['y = 24 − 2x','despejo y'],['3x + 2(24 − 2x) = 39','sustituyo'],
 const HUERTO='<svg class="b5-huerto" viewBox="0 0 320 210" role="img" aria-label="Rectángulo con x en el lado largo e y en el corto" fill="none" stroke="currentColor" stroke-width="4"><rect x="20" y="20" width="240" height="140" rx="4"/>'+
   '<text x="140" y="200" text-anchor="middle" font-size="30" font-style="italic" fill="var(--inc)" stroke="none">x</text><text x="290" y="100" text-anchor="middle" font-size="30" font-style="italic" fill="var(--cb)" stroke="none">y</text></svg>';
 
+/* Edades: la segunda columna se llena con el planteo */
+const EDAD=v=>'<div class="b5-edad">'+F6.tabla({cab:{rot:'',vals:['ahora','dentro de 5 años']},filas:[{rot:'ella',vals:['x',v>=1?'x + 5':'']},{rot:'él',vals:['y',v>=1?'y + 5':'']}]})+'</div>';
+
 /* ¿Puede ser? tres casos */
 const CASO=(n,texto,letras,a,b,sol,veredicto,v)=>'<div class="b5-caso"><p><b>'+n+'.</b> '+texto+'</p><p class="muted">'+letras+'</p>'+S(a,b)+'<p class="xl">'+sol+'</p><p>'+hid(v,veredicto)+'</p></div>';
 
@@ -49,7 +52,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Problemas con sistemas',etqCopia:'Al cuaderno
 
   U6.res({id:'b5-ej1',sub:'5.1',ep:'5.1',kick:K,titulo:'Pasan los años para los dos',min:4,
     preg:'Una entrenadora tiene cuatro veces la edad de un jugador. Dentro de 5 años, la edad de ella será el triple de la de él. ¿Cuántos años tiene cada uno?<br><span class="muted">x, edad de ella ahora; y, edad de él ahora, en años.</span>',
-    sist:'[x = 4y; x + 5 = 3(y + 5)]',
+    plantea:1,fig:EDAD,sist:'[x = 4y; x + 5 = 3(y + 5)]',
     pasos:[['4y + 5 = 3(y + 5)','sustituyo'],['4y + 5 = 3y + 15','multiplico'],['y = 10','reduzco'],['x = 4 · 10','la otra letra'],['x = 40, y = 10','solución']],
     comp:['40 = 4 · 10','40 + 5 = 3 · (10 + 5)'],concl:'Ella tiene 40 años y él, 10.',
     g:['La tabla, primero. ¿Quién cumple años? Los dos.','El triple es de la edad que él tendrá, no de la que tiene.'],
@@ -57,7 +60,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Problemas con sistemas',etqCopia:'Al cuaderno
 
   U6.res({id:'b5-ej2',sub:'5.1',ep:'5.1',kick:K,titulo:'Un huerto rectangular',min:4,
     preg:'Un huerto rectangular mide 3 m más de largo que de ancho y su perímetro es de 26 m. ¿Cuánto mide cada lado?<br><span class="muted">x, largo; y, ancho, en metros.</span>',fig:HUERTO,
-    sist:'[x − y = 3; 2x + 2y = 26]',
+    plantea:1,sist:'[x − y = 3; 2x + 2y = 26]',
     pasos:[['[2x − 2y = 6; 2x + 2y = 26]','la primera · 2'],['4x = 32','sumo'],['x = 8',': 4'],['8 − y = 3','en la primera'],['x = 8, y = 5','solución']],
     comp:['8 - 5 = 3','2 · 8 + 2 · 5 = 26'],concl:'Mide 8 m de largo y 5 m de ancho.',
     g:['Prueba con un número: si el ancho fuera 10, ¿cuánto mediría el largo?','El perímetro son los cuatro lados. Quien haya sustituido llega igual.'],
@@ -91,7 +94,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Problemas con sistemas',etqCopia:'Al cuaderno
 
   U6.res({id:'b5-casa',sub:'5.1',ep:'5.1',kick:K,titulo:'¿Dice la verdad el cartel?',min:0,alu:1,
     preg:'Un cartel: «Los melocotones y los kiwis cuestan lo mismo». Dos compras: 2 kg de melocotones y 1 kg de kiwis, 9 €; 1 kg de melocotones y 3 kg de kiwis, 12 €. ¿Es verdad?<br><span class="muted">x, precio de 1 kg de melocotones; y, precio de 1 kg de kiwis, en euros.</span>',
-    sist:'[2x + y = 9; x + 3y = 12]',
+    plantea:1,sist:'[2x + y = 9; x + 3y = 12]',
     pasos:[['y = 9 − 2x','despejo y'],['x + 3(9 − 2x) = 12','sustituyo'],['x + 27 − 6x = 12','multiplico'],['−5x = −15','reduzco'],['x = 3',': −5'],['y = 9 − 2 · 3','la otra letra'],['x = 3, y = 3','solución']],
     comp:['2 · 3 + 3 = 9','3 + 3 · 3 = 12'],concl:'Sí: los dos cuestan 3 € el kilo.',
     g:['Para casa.','Para casa.'],

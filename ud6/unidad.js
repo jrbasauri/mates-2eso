@@ -113,12 +113,13 @@ const linea=(t,o)=>t.charAt(0)==='['?sis(t,o):m(t,o);
 const cadena=(pasos,n)=>'<ol class="u6-pasos">'+pasos.map((p,k)=>'<li class="'+(k<n?'':'u6-oc')+'"><span class="u6-et">'+(p[1]||'')+'</span><span class="u6-der">'+linea(p[0])+'</span></li>').join('')+'</ol>';
 /* Comprobaciones finales */
 const comps=(c,v)=>U6.si_(v,'<p class="u6-comp">'+c.map(x=>U6.si(m(x))).join(' <span class="u6-sep"></span> ')+'</p>');
-/* Ejercicio con «Paso ▶»: o.sist = sistema fijo, o.pasos = cadena, o.comp = comprobaciones */
-U6.res=o=>{const n=o.pasos.length,p=Object.assign({solo:1,parte:1},o,{
-    ej:[{q:sis(o.sist),pasos:o.pasos.map(x=>x[1]||'')}],ejHasta:0,rev:[''],
+/* Ejercicio con «Paso ▶»: o.sist = sistema fijo, o.pasos = cadena, o.comp = comprobaciones.
+   o.plantea: el sistema no se ve hasta el primer paso (en los problemas, escribirlo es el ejercicio) · o.fig: html o v=>html (v, pasos vistos) */
+U6.res=o=>{const e=o.plantea?1:0,n=o.pasos.length+e,p=Object.assign({solo:1,parte:1},o,{
+    ej:[{q:sis(o.sist),pasos:(e?['planteo']:[]).concat(o.pasos.map(x=>x[1]||''))}],ejHasta:0,rev:[''],
     cuerpo:(r,st)=>{const v=r>=1?n:(st?st.n[0]:0);
-      return(o.preg?(o.preg.length>90?'<p class="u6-largo">'+o.preg+'</p>':U6.preg(o.preg)):'')+'<div class="u6-res"><div class="u6-fijo">'+sis(o.sist)+(o.fig?'<div>'+o.fig+'</div>':'')+'</div><div class="u6-cad" data-ek="0">'+cadena(o.pasos,v)+'</div></div>'+
+      return(o.preg?(o.preg.length>90?'<p class="u6-largo">'+o.preg+'</p>':U6.preg(o.preg)):'')+'<div class="u6-res"><div class="u6-fijo">'+U6.si_(v>=e,sis(o.sist))+(o.fig?'<div>'+(typeof o.fig==='function'?o.fig(v):o.fig)+'</div>':'')+'</div><div class="u6-cad" data-ek="0">'+cadena(o.pasos,v-e)+'</div></div>'+
         comps(o.comp||[],r>=1)+(o.concl?U6.si_(r>=1,'<p class="box u6-concl">'+o.concl+'</p>'):'')}});
-  ['sist','pasos','comp','concl','preg','fig'].forEach(k=>delete p[k]);return p};
+  ['sist','pasos','comp','concl','preg','fig','plantea'].forEach(k=>delete p[k]);return p};
 U6.cad=cadena;U6.comps=comps;U6.s=sis;
 })();
