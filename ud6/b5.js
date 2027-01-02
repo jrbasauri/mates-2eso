@@ -68,7 +68,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5: Problemas con sistemas',etqCopia:'Al cuaderno
 
   {id:'b5-sentido',sub:'5.1',ep:'5.1',parte:1,solo:1,kick:K,titulo:'¿Puede ser?',min:4,
    g:['El sistema está bien resuelto. ¿Entonces?','Mano arriba quien se lo crea.','¿Y este negativo? Mano arriba quien crea que puede ser.','Vale. Se decide leyendo el enunciado, no por el signo.'],
-   cuerpo:r=>PR('¿Puede ser?')+'<div class="b5-tres">'+
+   cuerpo:r=>PR('La cuenta está bien. ¿Vale la solución?')+'<div class="b5-tres">'+
      CASO(1,'Seis equipos, unos de 3 y otros de 5, con 23 personas.','x, número de equipos de 3; y, de equipos de 5.','x + y = 6','3x + 5y = 23','x = 3,5, y = 2,5',U6.no('no hay medio equipo'),r>=1)+
      hid(r>=1,CASO(2,'Dos llaveros y tres postales, 5 €; un llavero y una postal, 4 €.','x, precio de un llavero; y, de una postal, en euros.','2x + 3y = 5','x + y = 4','x = 7, y = −3',U6.no('un precio no es negativo: algún dato está mal'),r>=2))+
      hid(r>=2,CASO(3,'Los números de dos plantas de un edificio suman 1, y la diferencia es 5.','x, la planta más alta; y, la más baja.','x + y = 1','x − y = 5','x = 3, y = −2',U6.si('la planta −2 es un sótano'),r>=3))+
