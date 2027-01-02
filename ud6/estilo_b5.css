@@ -1,0 +1,14 @@
+.b5-barcas{width:100%;max-width:34rem;margin:0 auto}
+.b5-c{text-align:center}
+.b5-fila{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center}
+.b5-dos{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:center}
+.b5-datos{width:100%;max-width:32rem}
+.b5-cop{max-width:24rem}.b5-cop .u6-datos{font-size:1rem}.b5-cop .u6-datos th,.b5-cop .u6-datos td{padding:.15rem .4rem}
+.b5-huerto{display:block;width:8rem!important;height:auto!important;margin:.6rem auto 0}
+.b5-tres{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:center;text-align:center}
+.b5-caso{flex:1 1 16rem;max-width:24rem}.b5-caso p{margin:.4rem 0}
+.b5-tu{display:flex;flex-wrap:wrap;gap:1rem 3rem;padding-left:1.4rem}.b5-tu li{flex:1 1 26rem}
+.b5-tu .u6-pasos{font-size:1.2rem}.b5-tu .u6-pasos .u6-et{min-width:7rem}.b5-tu .u6-pasos .u6-der{min-width:9rem}.b5-tu .u6-sis{font-size:1.2rem}.b5-tu .u6-comp{font-size:1.2rem}
+.b5-datos .u6-datos{font-size:1.1rem}.b5-datos .u6-datos th,.b5-datos .u6-datos td{padding:.25rem .5rem}.b5-dos .u6-pasos{font-size:1.25rem}.b5-dos .u6-pasos li{margin:.1rem 0}
+.b5-edad .f6-tabla,.b5-edad table{font-size:1rem}.b5-edad th,.b5-edad td{padding:.15rem .6rem}
+.b5-edad{margin-top:.5rem}

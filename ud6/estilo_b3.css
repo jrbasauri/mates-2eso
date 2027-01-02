@@ -1,0 +1,8 @@
+.b3-dos{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center;justify-content:center}
+.b3-lado{text-align:center;margin:0 auto}
+.b3-plano{width:100%;max-width:22rem}
+.b3-cop{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center}
+.b3-mini{width:10rem}
+.b3-tres{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:center;align-items:flex-start;text-align:center}
+.b3-caso{max-width:20rem}.b3-caso p{margin:.4rem 0}
+.b3-peq{width:12rem;margin:0 auto}

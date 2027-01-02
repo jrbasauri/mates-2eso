@@ -1,0 +1,8 @@
+.b4c-tiques{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center}
+.b4c-tique{width:100%;max-width:22rem}
+.b4c-cop{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center}
+.b4c-c{text-align:center}
+.b4c-col{font-size:2rem;border-collapse:separate;border-spacing:.4rem}.b4c-col td{text-align:right;white-space:nowrap}
+.b4c-rod{border:3px solid var(--ca);border-radius:999px;padding:0 .4rem}
+.b4c-q{font-size:1.1rem;color:var(--muted)}
+@media (max-width:640px){.b4c-col{font-size:1.4rem}}

@@ -1,0 +1,15 @@
+.b2-pista{text-align:center;font-size:1.5rem;margin:.2rem 0}
+.b2-tarj{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;text-align:center}
+.b2-compra{min-width:9rem}.b2-compra p{margin:.15rem 0}
+.b2-compra.si{border:4px solid var(--ca)}
+.b2-compra.fuera{border-style:dashed}
+.b2-junta{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:center;margin-top:1rem}
+.b2-dos{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center;justify-content:center}
+.b2-lado{text-align:center}
+.b2-conj{width:100%;max-width:33rem}
+.b2-mini{max-width:14rem;margin:0 auto}
+.b2-arriba{text-align:center}
+.b2-cajas{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;text-align:center;margin-top:.6rem}
+.b2-cajas .card{min-width:18rem;box-sizing:border-box}
+.b2-n{font-size:1.5rem;margin:0}
+@media (max-width:640px){.b2-pista{font-size:1.15rem}.b2-compra{min-width:7rem}.b2-cajas .card{min-width:0;width:100%}}
