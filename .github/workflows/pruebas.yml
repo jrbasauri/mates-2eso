@@ -37,3 +37,24 @@ jobs:
           /tmp/v/bin/python pruebas/ud5.py b3b,b3c,b5 & b=$!
           /tmp/v/bin/python pruebas/ud5.py b4,b4b,practica & c=$!
           r=0; wait $a || r=1; wait $b || r=1; wait $c || r=1; exit $r
+  # La unidad 6, en los dos modos y en tres partes a la vez; si ud6/ no está en la rama, no hace nada
+  ud6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-crosextra-carlito
+      - run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q playwright
+          /tmp/v/bin/playwright install --with-deps chromium
+      - run: |
+          for modo in "" --alumno; do
+            /tmp/v/bin/python pruebas/ud6.py b1,b2,b3 $modo & a=$!
+            /tmp/v/bin/python pruebas/ud6.py b4,b4d $modo & b=$!
+            /tmp/v/bin/python pruebas/ud6.py b4b,b4c,b5 $modo & c=$!
+            r=0; wait $a || r=1; wait $b || r=1; wait $c || r=1; [ $r = 0 ] || exit 1
+          done
+      - run: /tmp/v/bin/python pruebas/ud6.py practica

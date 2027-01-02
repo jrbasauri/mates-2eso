@@ -3,7 +3,7 @@
 Sitio estático, sin compilar. Fusionar en `main` publica al momento, así que solo se fusiona con el visto bueno del responsable.
 
 ## Dónde está cada cosa
-- `index.html`: portada. `ud3/`, `ud4/`, `ud5/`: una carpeta por unidad, con su `config.js`, su contenido (`bN.js`, `banco.js`), su `motor.js` y su `motor.css`.
+- `index.html`: portada. `ud3/`, `ud4/`, `ud5/`, `ud6/`: una carpeta por unidad, con su `config.js`, su contenido (`bN.js`, `banco.js`), su `motor.js` y su `motor.css`.
 - `actual.json`: número de la unidad que se está dando. Es el único sitio donde se cambia: lo leen `actual.js` (resalta la tarjeta en la portada y avisa al entrar en una unidad sin empezar) y `tempo/index.html`.
 - En la raíz: `formulas.js`, `chuleta.js` y `chuleta.html`, comunes e idénticos en las apps de FyQ y Matemáticas. Si cambias uno, cambia el otro.
 - `ud4/voz_bN.js`: explicaciones para casa. `ud4/fuera.js`: quita epígrafes desde la configuración.
@@ -14,8 +14,8 @@ Sitio estático, sin compilar. Fusionar en `main` publica al momento, así que s
 
 ## Probar
 - `python3 pruebas/basico.py --base origin/main`: segundos, siempre.
-- `python3 pruebas/ud4.py b3 /tmp/s --capturas`: el bloque tocado, a 1905 y 393 px. Mira las capturas: la prueba no ve títulos cortados ni dibujos mal colocados.
-- El recorrido completo lo pasa GitHub en cada propuesta (`pruebas/ud4.py todos`); no hace falta repetirlo.
+- `python3 pruebas/ud4.py b3 /tmp/s --capturas` (o `ud5.py`, `ud6.py`, que admite `--alumno`): el bloque tocado, a 1905 y 393 px. Mira las capturas: la prueba no ve títulos cortados ni dibujos mal colocados.
+- El recorrido completo lo pasa GitHub en cada propuesta (`pruebas/ud4.py`, `ud5.py` y `ud6.py`); no hace falta repetirlo.
 - La UD3 no tiene recorrido automático: comprueba a mano la pantalla tocada.
 
 ## Reglas
