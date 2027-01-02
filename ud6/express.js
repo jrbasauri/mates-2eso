@@ -146,7 +146,7 @@ function pantallaIni(){
   const B=((window.APP||{}).indice)||[],sel=B.length?'<label class="xp-tope">¿Hasta dónde habéis llegado en clase? <select id="xp-tope"><option value="">Toda la unidad</option>'+B.slice(2,-1).map(b=>'<option value="'+b[0]+'"'+(tope()===b[0]?' selected':'')+'>Bloque '+b[1]+': '+b[2]+'</option>').join('')+'</select></label>':'';
   $('#xp').innerHTML='<div class="xp-top"><span class="xp-rl">Repaso exprés</span><span style="flex:1"></span><button class="xp-btn" id="xp-x">Salir</button></div>'+
    '<div class="xp-ini"><h1 style="margin:0">¿Cuánto tiempo tienes?</h1>'+
-   '<p style="max-width:40em;margin:0">Rondas de 3 ejercicios mezclados y un reto. Se hace todo <b>en el cuaderno</b>: al acabar el tiempo sale la corrección paso a paso y la marcas con otro color.</p>'+
+   '<p style="max-width:40em;margin:0">Rondas de 2 o 3 ejercicios mezclados y un reto. Se hace todo <b>en el cuaderno</b>: al acabar el tiempo sale la corrección paso a paso y la marcas con otro color.</p>'+
    sel+'<div class="xp-durs">'+P.map((p,i)=>'<button class="xp-dur" data-i="'+i+'"><b>'+p.min+' min</b><span>'+p.rondas.length+' rondas, ~'+Math.round(p.seg/60)+' min</span></button>').join('')+'</div>'+
    '<p class="xp-hint" style="text-align:center;margin:0">Espacio: pausa. N: siguiente fase. Esc: salir.</p></div>';
   $('#xp-x').onclick=cierra;
@@ -189,7 +189,7 @@ function chips(){return S.items.map((it,k)=>{
 function pinta(){
   const o=$('#xp'),it=S.items[S.i],trab=S.fase==='trab';
   const ult=S.i===S.items.length-1,hayReto=S.items.length>S.n;
-  const ron='Ronda '+(S.r+1)+' de '+S.plan.rondas.length+(S.R.nucleo?' (núcleo)':'');
+  const ron='Ronda '+(S.r+1)+' de '+S.plan.rondas.length+(S.R.nucleo?' (lo básico)':'');
   const barra='<div class="xp-bar"><span class="xp-clk" id="xp-clk"></span><div class="xp-prog" aria-hidden="true"><i id="xp-pb"></i>'+S.ticks.map(t=>'<b style="left:'+(t*100).toFixed(1)+'%"></b>').join('')+'</div>'+
    (trab?'<button class="xp-btn" id="xp-mas">+1 min</button>':'')+'<button class="xp-btn" id="xp-pa">⏸ Pausa</button><button class="xp-btn pri" id="xp-nx">'+(trab?'Ir a corrección':(S.r+1<S.plan.rondas.length?'Siguiente ronda':'Terminar'))+'</button><button class="xp-btn" id="xp-x">Salir</button></div>';
   if(trab){
@@ -232,7 +232,7 @@ function inserta(){
   const app=$('#app');if(!app||$('#xp-card',app))return;
   const h=$('#ex-sim-h',app)||[...app.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Entender');if(!h||!app.querySelector('[data-ex]'))return;
   const w=document.createElement('div');w.id='xp-card';
-  w.innerHTML='<h2>2. Repaso exprés</h2><div class="card stack"><p><b>Sesiones de 15, 30, 45 o 60 minutos</b> en el cuaderno: rondas de 3 ejercicios mezclados y un reto, con reloj; al acabar el tiempo sale la corrección paso a paso.</p><p class="presets"><button type="button" class="btn pri" id="xp-go">Empezar un repaso exprés</button></p></div>';
+  w.innerHTML='<h2>2. Repaso exprés</h2><div class="card stack"><p><b>Sesiones de 15, 30, 45 o 60 minutos</b> en el cuaderno: rondas de 2 o 3 ejercicios mezclados y un reto, con reloj; al acabar el tiempo sale la corrección paso a paso.</p><p class="presets"><button type="button" class="btn pri" id="xp-go">Empezar un repaso exprés</button></p></div>';
   h.parentNode.insertBefore(w,h);$('#xp-go',w).onclick=abre}
 const obs=new MutationObserver(()=>{try{inserta()}catch(e){}});
 function init(){const app=$('#app');if(!app)return;obs.observe(app,{childList:true,subtree:true});inserta()}

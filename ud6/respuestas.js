@@ -7,7 +7,7 @@
 const R = window.U6R;
 /* Número escrito (entero, decimal con coma o fracción) → [num, den] o null */
 function num(t) {
-  const m = String(t == null ? '' : t).replace(/[−–]/g, '-').replace(/\s/g, '').match(/^([+-]?)(\d+(?:[.,]\d+)?)(?:\/(\d+))?$/);
+  const m = String(t == null ? '' : t).replace(/[−–]/g, '-').replace(/\s/g, '').match(/^([+-]?)(\d+(?:[.,]\d+)?|[.,]\d+)(?:\/(\d+))?$/);
   if (!m) return null;
   const p = m[2].split(/[.,]/), dec = p[1] || '', n = Number(p[0] + dec) * (m[1] === '-' ? -1 : 1), d = Math.pow(10, dec.length) * (m[3] === undefined ? 1 : Number(m[3]));
   return d && Number.isSafeInteger(n) && Number.isSafeInteger(d) ? [n, d] : null;

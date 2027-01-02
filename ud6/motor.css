@@ -1018,3 +1018,5 @@ svg.ud4-area{display:block;width:100%;max-width:38rem;height:auto;margin:.4rem 0
 .u6-largo{font-size:1.35rem;margin:.2rem 0}
 @media (max-width:640px){.u6-pasos{font-size:1.1rem}.u6-pasos li{flex-direction:column;gap:0;align-items:center}.u6-pasos .u6-et,.u6-pasos .u6-der{min-width:0;text-align:center}.u6-comp{font-size:1.1rem}}
 .u6-modplano{max-width:22rem;margin:.6rem auto}
+details.pista>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.cjw .cj-vals{font-size:1rem;color:var(--fg)}
