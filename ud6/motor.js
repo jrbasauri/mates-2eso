@@ -1917,7 +1917,7 @@ function exLeeX(root,ex){
 function exShowX(ex,a){
   if(VARIAS(ex.kind)){const v=String(a).split(';').map(z=>z.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/-/g,'−'));
     if(ex.kind==='sis')return v.join(' ; ');
-    if(ex.kind==='casillas')return v.join(' | ');
+    if(ex.kind==='casillas')return v.join('; ');
     return ex.rot?ex.rot[0]+': '+v[0]+', '+ex.rot[1]+': '+v[1]:'x = '+v[0]+', y = '+v[1]}
   if(ex.kind==='sols'){const s=solsDe(a);return s.n===0?'ninguna solución':s.v.map(v=>'x = '+v.replace('-','−')).join(' y ')}
   if(ex.kind==='ecu')return String(a).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/-/g,'−');
